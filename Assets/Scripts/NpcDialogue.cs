@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Personnage non joueur avec qui le joueur peut parler.
@@ -24,8 +25,10 @@ public class NpcDialogue : MonoBehaviour
     [Tooltip("Distance a laquelle le joueur peut parler au PNJ.")]
     public float interactionRadius = 2.5f;
 
+    // Etait un KeyCode : voir le commentaire de DialogueUI.advanceKey. KeyCode.E (101) relu
+    // comme Key vaut F8 — la valeur serialisee a donc ete reecrite via le CLI sur les 7 PNJ.
     [Tooltip("Touche pour parler.")]
-    public KeyCode talkKey = KeyCode.E;
+    public Key talkKey = Key.E;
 
     [Tooltip("Affiche automatiquement le dialogue la premiere fois que le joueur approche.")]
     public bool autoStart = false;
@@ -51,6 +54,15 @@ public class NpcDialogue : MonoBehaviour
 
     private void Update()
     {
+        // Pendant la pause, aucune entree n'est lue : le jeu est fige, la conversation ne doit
+        // pas s'ouvrir par-dessus le menu de pause. L'invite est masquee pour la meme raison —
+        // elle serait dessinee derriere le panneau plein ecran, donc visible sans etre utile.
+        if (PauseMenu.gameIsPaused)
+        {
+            SetPromptVisible(false);
+            return;
+        }
+
         if (DialogueUI.IsOpen)
         {
             // Un dialogue est en cours : plus d'invite et on n'ecoute pas la touche.
@@ -60,7 +72,7 @@ public class NpcDialogue : MonoBehaviour
 
         SetPromptVisible(playerInRange);
 
-        if (playerInRange && Input.GetKeyDown(talkKey))
+        if (playerInRange && TouchesClavier.Enfoncee(talkKey))
         {
             Talk();
         }

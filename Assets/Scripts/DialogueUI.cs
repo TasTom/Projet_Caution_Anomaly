@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
@@ -27,11 +28,16 @@ public class DialogueUI : MonoBehaviour
     [Tooltip("Vitesse d'ecriture du texte, en caracteres par seconde. 0 = instantane.")]
     public float charactersPerSecond = 45f;
 
+    // Ces deux champs etaient des KeyCode. La migration vers l'Input System les passe a Key :
+    // c'est l'enum du nouveau backend, et le seul type que Keyboard accepte. ATTENTION — le
+    // changement de type ne preserve PAS la valeur serialisee : KeyCode.E vaut 101 et Key 101
+    // vaut F8 ; KeyCode.Space vaut 32 et Key 32 vaut R. Les neuf champs de la scene (ce
+    // DialogueUI et les sept PNJ) ont donc ete reecrits via le CLI, puis relus pour verification.
     [Tooltip("Touche pour avancer dans le dialogue.")]
-    public KeyCode advanceKey = KeyCode.E;
+    public Key advanceKey = Key.E;
 
     [Tooltip("Touche pour passer le texte en cours.")]
-    public KeyCode skipKey = KeyCode.Space;
+    public Key skipKey = Key.Space;
 
     /// <summary>Vrai quand une conversation est en cours.</summary>
     public static bool IsOpen { get; private set; }
@@ -70,6 +76,17 @@ public class DialogueUI : MonoBehaviour
             return;
         }
 
+        // Pendant la pause, l'avancement est gele. Sans cette garde, E faisait defiler la
+        // conversation derriere le menu de pause — la boite de dialogue est dessinee
+        // AU-DESSUS de lui (enfant d'index 6 contre 4 dans le Canvas) — et le joueur la
+        // retrouvait a moitie avancee en reprenant, sans avoir rien vu.
+        // Le texte, lui, continue de s'ecrire : TypeLine utilise WaitForSecondsRealtime,
+        // c'est un choix assume de l'auteur, on n'y touche pas.
+        if (PauseMenu.gameIsPaused)
+        {
+            return;
+        }
+
         // La touche qui a ouvert le dialogue ne doit pas le faire avancer aussitot :
         // NpcDialogue lit la touche dans le meme Update que nous. On ignore donc
         // toute entree pendant les deux premieres frames.
@@ -78,14 +95,20 @@ public class DialogueUI : MonoBehaviour
             return;
         }
 
+        // Lectures directes du clavier (Input System). TouchesClavier absorbe les deux pieges :
+        // clavier absent, et valeur hors bornes — l'indexeur de Keyboard LEVE une exception au
+        // lieu de renvoyer null.
+        bool passer = TouchesClavier.Enfoncee(skipKey);
+        bool avancer = TouchesClavier.Enfoncee(advanceKey);
+
         // Space passe le texte en cours d'ecriture.
-        if (typing && Input.GetKeyDown(skipKey))
+        if (typing && passer)
         {
             FinishTyping();
             return;
         }
 
-        if (Input.GetKeyDown(advanceKey) || Input.GetKeyDown(skipKey))
+        if (avancer || passer)
         {
             Next();
         }
@@ -118,6 +141,28 @@ public class DialogueUI : MonoBehaviour
         }
 
         instance.Begin(speaker, lines);
+    }
+
+    /// <summary>
+    /// Ferme la conversation en cours sans passer par le joueur.
+    ///
+    /// Appele a la mort. Une conversation laissee ouverte garde <see cref="IsOpen"/> a true,
+    /// et PlayerMovement, PlayerAttack et OrientationSouris sortent tous en tete tant qu'il
+    /// vaut true : un joueur ranime par « Reprendre » — qui ne recharge pas la scene —
+    /// resterait vivant mais PARALYSE, sans rien pour le lui signaler, et la boite de
+    /// dialogue resterait dessinee par-dessus l'ecran de fin.
+    ///
+    /// La conversation n'est pas perdue : si le joueur ranime reste a portee du PNJ, l'invite
+    /// de dialogue reapparait et E la rouvre depuis le debut.
+    /// </summary>
+    public static void ForceClose()
+    {
+        if (instance == null || !IsOpen)
+        {
+            return;
+        }
+
+        instance.Close();
     }
 
     private void Begin(string speaker, string[] lines)

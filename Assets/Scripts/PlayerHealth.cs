@@ -11,6 +11,10 @@ public class PlayerHealth : MonoBehaviour
     
   
     public float OnHitTime;
+
+    [Tooltip("Duree d'invincibilite accordee apres un coup recu, et a la reapparition. Miroir de MobHealth.hitImmunityDuration : le pendant mobile etait deja devenu un reglage, le joueur ne l'etait pas.")]
+    public float hitImmunityDuration = 0.76f;
+
     // Start is called before the first frame update
     public static PlayerHealth instance;
 
@@ -22,6 +26,19 @@ public class PlayerHealth : MonoBehaviour
 
     // Corrige : empeche Die() de s'executer deux fois (degats multiples sur un joueur deja mort).
     private bool isDead = false;
+
+    /// <summary>
+    /// Vrai entre la mort et la reapparition. Lecture seule, exposee pour que les scripts de
+    /// combat puissent refuser une action tant que l'ecran de fin est affiche.
+    ///
+    /// C'est le drapeau qui fait deja autorite pour TakeDamage et Die : le lire plutot que de
+    /// deduire l'etat de l'ecran de fin evite qu'un gameOverUI mal cable laisse le joueur
+    /// mort continuer a frapper.
+    /// </summary>
+    public bool EstMort
+    {
+        get { return isDead; }
+    }
 
     private void Awake()
     {
@@ -66,7 +83,12 @@ public class PlayerHealth : MonoBehaviour
         {
             healthBar.SetHealth(currentHealth);
         }
-        OnHitTime = 0.76f;
+        // Corrige : 0,76 etait ecrit en dur ici — la derniere duree en dur du projet, alors
+        // que le pendant mobile (MobHealth.hitImmunityDuration = 0,3 s) etait deja devenu un
+        // reglage. Le champ OnHitTime expose a l'inspecteur est une MINUTERIE, pas un
+        // reglage : toute valeur saisie y etait ecrasee des le premier coup recu, sans
+        // aucun message. La valeur est inchangee, seul le point d'ecriture change.
+        OnHitTime = hitImmunityDuration;
 
         // Previent les abonnes (post-traitement, effets sonores...).
         if (Damaged != null)
@@ -125,7 +147,16 @@ public class PlayerHealth : MonoBehaviour
         }
 
         isDead = false;
-        OnHitTime = 0f;
+
+        // Corrige : la reapparition ne donnait AUCUN i-frame (OnHitTime = 0), alors que tout
+        // autre degat en accorde 0,76 s. Sur le chemin « Reprendre », qui ranime le joueur la
+        // ou il est tombe sans recharger la scene, le mob qui a porte le coup fatal est reste
+        // sur le cadavre — l'ecran de fin ne met pas le jeu en pause et MobBasic poursuit la
+        // position du joueur. La capsule se reactivait donc DANS le collider du mob : le
+        // premier pas physique encaissait damageCollision = 10 sans la moindre immunite.
+        // Meme duree qu'un coup normal, sur decision de l'auteur : la reapparition n'est pas
+        // un cas a part, et cette fenetre suffit a sortir du collider.
+        OnHitTime = hitImmunityDuration;
         currentHealth = maxHealth;
 
         if (healthBar != null)

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using UnityEngine.InputSystem;
 
 namespace Cainos.PixelArtTopDown_Basic
 {
@@ -41,7 +42,16 @@ namespace Cainos.PixelArtTopDown_Basic
         public Vector2 bounceDirection;
 
         //Parameter pour OnHit
-        public float hitCooldown = 5f; // Temps de récupération entre chaque coup
+
+        // Corrige : un `hitCooldown` etait declare ici, documente « Temps de recuperation entre
+        // chaque coup », et lu NULLE PART — meme constat que dans MobBasic et MobChomp, ou le
+        // champ portait le meme nom et la meme valeur par defaut. Trois declarations, zero
+        // lecture : le projet affichait un reglage qui ne reglait rien.
+        // La cadence reelle des degats subis par le joueur est `PlayerHealth.hitImmunityDuration`
+        // (0,76 s) : TakeDamage sort en tete tant que OnHitTime > 0. La scene serialisait ce
+        // champ-la a 3, une valeur qui n'a jamais rien gouverne.
+        // Supprime plutot que branche, comme `dodgeDistance` avant lui : le brancher aurait
+        // change le ressenti, et ce n'est pas une reparation mais une decision d'equilibrage.
         SpriteRenderer Sprite;
         public static PlayerMovement instance;
 
@@ -68,12 +78,47 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void FixedUpdate()
         {
-            // Pendant un dialogue, le joueur ne bouge pas : on remet l'animation au repos.
-            if (DialogueUI.IsOpen)
+            // Le joueur n'a la main sur ses actions ni pendant un dialogue, ni une fois mort.
+            // Les deux cas se traitent pareil : animation au repos, esquive abandonnee, et
+            // collider rendu au joueur.
+            bool mainRendue = DialogueUI.IsOpen
+                || (PlayerHealth.instance != null && PlayerHealth.instance.EstMort);
+
+            if (mainRendue)
             {
+                // Corrige : ce `return` sortait AVANT la remise a false de IsDodge (plus bas)
+                // et AVANT le bloc qui rend son collider au joueur (tout en bas de FixedUpdate).
+                // Un dialogue ouvert en plein esquive laissait donc IsDodge a true et le
+                // CapsuleCollider2D desactive pendant TOUTE la conversation, et l'esquive
+                // reprenait ensuite ou elle s'etait arretee. Deux consequences : le joueur
+                // etait invulnerable tant que la boite restait ouverte, et le dodgeTimer
+                // gele decalait la recuperation d'esquive d'autant.
+                //
+                // Decision de l'auteur : la conversation INTERROMPT l'esquive, elle ne la met
+                // pas en attente — comme le deplacement, qui est purement coupe. Le reliquat
+                // d'esquive est donc abandonne, et la capsule rendue immediatement.
+                //
+                // Le cooldown, lui, reste consomme : le rembourser permettrait d'esquiver,
+                // d'ouvrir un dialogue et de recuperer l'esquive, autant de fois qu'on veut.
+                //
+                // La mort est venue se ranger dans le meme cas. Sur l'ecran de fin, Espace
+                // lancait encore une esquive : IsDodge passait a true et la capsule etait
+                // desactivee, si bien que le joueur ressuscitait en plein dodge avec
+                // l'invulnerabilite qui va avec, par-dessus les i-frames de reapparition.
+                // Comme cette garde sort AVANT la lecture d'Espace, aucune esquive ne peut
+                // plus demarrer sur un cadavre.
                 if (animator != null)
                 {
                     animator.SetBool("IsMoving", false);
+                    animator.SetBool("IsDodge", false);
+                }
+                dodgeTimer = 0f;
+
+                // Meme invariant que le bloc de fin de FixedUpdate : la capsule n'est
+                // desactivee que pendant une esquive en cours, et IsDodge vient de retomber.
+                if (collider2d != null)
+                {
+                    collider2d.enabled = true;
                 }
                 return;
             }
@@ -82,34 +127,45 @@ namespace Cainos.PixelArtTopDown_Basic
 
 
 
-                if (Input.GetKey(KeyCode.A))       // DEBUT DE CREATION DU DEPLACEMENT
-                {
+                // L'orientation de l'animator n'est PLUS ecrite ici : elle appartient desormais
+                // a OrientationSouris, qui fait regarder le joueur vers la souris. Deux
+                // ecrivains sur les memes parametres se combattraient — le dernier de la frame
+                // gagnerait, et l'orientation clignoterait entre les deux sources.
+                //
+                // Lectures directes du peripherique (Input System). Un clavier absent ne doit PAS
+                // sortir en tete : le `return` sauterait les minuteries d'esquive et de rebond,
+                // ainsi que le bloc de fin qui rend son collider au joueur — exactement la fuite
+                // d'etat que ce projet a corrigee trois fois (le rebond, le dialogue, la mort).
+                // Sans clavier on lit donc des touches « fausses », et le reste de FixedUpdate
+                // s'execute normalement : le joueur ne bouge pas, mais rien ne reste arme.
+                Keyboard clavier = Keyboard.current;
+                bool toucheGauche = clavier != null && clavier.aKey.isPressed;
+                bool toucheDroite = clavier != null && clavier.dKey.isPressed;
+                bool toucheHaut = clavier != null && clavier.wKey.isPressed;
+                bool toucheBas = clavier != null && clavier.sKey.isPressed;
 
-                    dir.x = Input.GetAxisRaw("Horizontal");
-                    animator.SetFloat("Horizontal",dir.x );
-                    animator.SetFloat("Vertical", dir.y);
-                }
-                else if (Input.GetKey(KeyCode.D))
-                {
-                    dir.x = Input.GetAxisRaw("Horizontal");
-                    animator.SetFloat("Horizontal",dir.x );
-                    animator.SetFloat("Vertical", dir.y);
-                }
+                // Equivalent exact de l'ancien `if (A || D) dir.x = GetAxisRaw("Horizontal")` :
+                // l'axe legacy etait deja gate sur A et D, si bien que les liaisons manette de
+                // l'Input Manager ne l'atteignaient jamais. Les deux touches enfoncees ensemble
+                // s'annulent, comme le faisait GetAxisRaw.
+                dir.x = (toucheDroite ? 1f : 0f) - (toucheGauche ? 1f : 0f);
+                dir.y = (toucheHaut ? 1f : 0f) - (toucheBas ? 1f : 0f);
+                                                           // FIN DE CREATION DU DEPLACEMENT
 
-                if (Input.GetKey(KeyCode.W))
-                {
-                    dir.y = Input.GetAxisRaw("Vertical");
-                    animator.SetFloat("Horizontal", dir.x);
-                    animator.SetFloat("Vertical",dir.y );
-                }
-                else if (Input.GetKey(KeyCode.S))
-                {
-                    dir.y = Input.GetAxisRaw("Vertical");
-                    animator.SetFloat("Horizontal", dir.x);
-                    animator.SetFloat("Vertical",dir.y );
-                }                                          // FIN DE CREATION DU DEPLACEMENT
-
-                if (Input.GetKey(KeyCode.Space) && dodgeCooldownTimer <= 0)
+                // `isPressed` — un ETAT — et non `wasPressedThisFrame`, qui est un FRONT.
+                // Ce FixedUpdate tourne 0, 1 ou 2 fois par frame rendue, alors que le front
+                // « vient d'etre enfonce » se calcule par pas d'ENTREE, c'est-a-dire une fois
+                // par Update : ButtonControl.wasPressedThisFrame compare
+                // InputUpdate.s_UpdateStepCount, pas Time.frameCount. Lu ici, un appui tombe
+                // pendant une frame sans pas physique n'est JAMAIS vu, et l'esquive disparait
+                // en silence. A 60 images par seconde pour un pas fixe de 0,02 s, la plupart
+                // des frames font 16,7 ms : beaucoup n'executent aucun FixedUpdate, donc
+                // l'appui est perdu une fois sur plusieurs — sans erreur, sans trace.
+                // C'est exactement le piege que la documentation Unity signale pour GetKeyDown
+                // dans FixedUpdate, et c'est pourquoi l'ancien code lisait `Input.GetKey`, un
+                // etat lui aussi. On retrouve donc le comportement d'origine a l'identique :
+                // Espace MAINTENU relance une esquive des que la recuperation le permet.
+                if (clavier != null && clavier.spaceKey.isPressed && dodgeCooldownTimer <= 0)
                 {
                     // Corrige : esquive a l'arret.
                     // Le garde-fou existait deja (`if (dodgeDirection == Vector2.zero)`) mais son
@@ -117,10 +173,11 @@ namespace Cainos.PixelArtTopDown_Basic
                     // 0,76 s d'invulnerabilite (le CapsuleCollider2D est desactive pendant
                     // IsDodge) et 0,8 s de recuperation, pour un deplacement NUL.
                     //
-                    // On esquive desormais dans la derniere direction regardee — celle que
-                    // l'animator retient — ce qui est le comportement attendu quand on appuie sur
-                    // espace sans touche de deplacement. S'il n'y a aucune direction connue (le
-                    // joueur n'a jamais bouge), on ne consomme rien.
+                    // On esquive desormais dans la derniere direction regardee, c'est-a-dire
+                    // celle que l'animator retient. Depuis l'arrivee d'OrientationSouris, cette
+                    // direction est celle de la SOURIS : a l'arret, le joueur esquive donc la ou
+                    // il regarde. S'il n'y a aucune direction connue — souris jamais vue, ou
+                    // posee sur le joueur — on ne consomme rien.
                     Vector2 directionEsquive = new Vector2(dir.x, dir.y).normalized;
                     if (directionEsquive == Vector2.zero)
                     {

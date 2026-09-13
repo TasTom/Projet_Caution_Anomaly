@@ -23960,6 +23960,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 42566612}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &42566612
 Animator:
   serializedVersion: 7
@@ -24005,7 +24006,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -128040,6 +128040,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 296482613}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &296482613
 Animator:
   serializedVersion: 7
@@ -128085,7 +128086,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -150624,6 +150624,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 351456385}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &351456385
 Animator:
   serializedVersion: 7
@@ -150669,7 +150670,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -176339,7 +176339,7 @@ MonoBehaviour:
   - IL REMUE LA QUEUE. IL SEMBLE VOULOIR TE SUIVRE.
   - IL NE DEPASSE PAS LE BOUT DU SENTIER.
   interactionRadius: 2.7
-  talkKey: 101
+  talkKey: 19
   autoStart: 0
   promptObject: {fileID: 0}
 --- !u!58 &417685754
@@ -199399,6 +199399,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 478335073}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!60 &478335069
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -199538,7 +199539,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   damageCollision: 10
 --- !u!95 &478335073
@@ -211006,6 +211006,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 511939777}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!60 &511939773
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -211145,7 +211146,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   damageCollision: 10
 --- !u!95 &511939777
@@ -217834,7 +217834,7 @@ MonoBehaviour:
   - SI TU TROUVES LA SOURCE...
   - ARRETE-LA. POUR NOUS.
   interactionRadius: 2.7
-  talkKey: 101
+  talkKey: 19
   autoStart: 0
   promptObject: {fileID: 0}
 --- !u!58 &528824533
@@ -227288,6 +227288,7 @@ GameObject:
   - component: {fileID: 552832805}
   - component: {fileID: 552832806}
   - component: {fileID: 552832807}
+  - component: {fileID: 552832808}
   m_Layer: 10
   m_Name: Player
   m_TagString: Player
@@ -227312,7 +227313,6 @@ MonoBehaviour:
   rb: {fileID: 552832798}
   dir: {x: 0, y: 0}
   animator: {fileID: 552832797}
-  dodgeDistance: 8
   dodgeDuration: 0.76
   dodgeCooldown: 0.8
   bounceSpeed: 0
@@ -227321,7 +227321,6 @@ MonoBehaviour:
   bounceDuration: 0.5
   bounceTimer: 0
   bounceDirection: {x: 0, y: 0}
-  hitCooldown: 3
 --- !u!95 &552832797
 Animator:
   serializedVersion: 7
@@ -227556,6 +227555,7 @@ MonoBehaviour:
   healthBar: {fileID: 926067313}
   PlayerMovementAnimator: {fileID: 552832797}
   OnHitTime: 0
+  hitImmunityDuration: 0.76
 --- !u!114 &552832806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227572,6 +227572,7 @@ MonoBehaviour:
   timeAttack: 0
   attackDamage: 20
   animator: {fileID: 552832797}
+  orientationSouris: {fileID: 552832808}
 --- !u!114 &552832807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227592,6 +227593,21 @@ MonoBehaviour:
   healOnLevelUp: 1
   xpBar: {fileID: 6258740540389887625}
   levelText: {fileID: 6258740540389887626}
+--- !u!114 &552832808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 552832794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12cc11a9113dcae43ac1dfd55c5dfcf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrientationSouris
+  animator: {fileID: 552832797}
+  cameraJeu: {fileID: 1853428658}
+  distanceMinimum: 0.05
 --- !u!1 &552960045
 GameObject:
   m_ObjectHideFlags: 0
@@ -277825,7 +277841,7 @@ GameObject:
   m_Component:
   - component: {fileID: 686750313}
   - component: {fileID: 686750315}
-  - component: {fileID: 686750314}
+  - component: {fileID: 686750316}
   m_Layer: 0
   m_Name: EventSystem_Jeu
   m_TagString: Untagged
@@ -277848,26 +277864,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1514804325}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &686750314
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 686750312}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_SendPointerHoverToParent: 1
-  m_HorizontalAxis: Horizontal
-  m_VerticalAxis: Vertical
-  m_SubmitButton: Submit
-  m_CancelButton: Cancel
-  m_InputActionsPerSecond: 10
-  m_RepeatDelay: 0.5
-  m_ForceModuleActive: 0
 --- !u!114 &686750315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277883,6 +277879,37 @@ MonoBehaviour:
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
+--- !u!114 &686750316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686750312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.InputSystemUIInputModule
+  m_SendPointerHoverToParent: 1
+  m_MoveRepeatDelay: 0.5
+  m_MoveRepeatRate: 0.1
+  m_XRTrackingOrigin: {fileID: 0}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_PointAction: {fileID: 1054132383583890850, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_MoveAction: {fileID: 3710738434707379630, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_SubmitAction: {fileID: 2064916234097673511, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_LeftClickAction: {fileID: 8056856818456041789, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_MiddleClickAction: {fileID: 3279352641294131588, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_RightClickAction: {fileID: 3837173908680883260, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_ScrollWheelAction: {fileID: 4502412055082496612, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_TrackedDevicePositionAction: {fileID: 4754684134866288074, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_DeselectOnBackgroundClick: 1
+  m_PointerBehavior: 0
+  m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6
 --- !u!1 &687425609
 GameObject:
   m_ObjectHideFlags: 0
@@ -290354,6 +290381,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 719210633}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &719210633
 Animator:
   serializedVersion: 7
@@ -290399,7 +290427,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -305528,6 +305555,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 756538957}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &756538957
 Animator:
   serializedVersion: 7
@@ -305573,7 +305601,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -316090,6 +316117,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 785127933}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &785127933
 Animator:
   serializedVersion: 7
@@ -316135,7 +316163,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -327657,6 +327684,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 814413591}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &814413591
 Animator:
   serializedVersion: 7
@@ -327702,7 +327730,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -348053,6 +348080,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 869611237}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &869611237
 Animator:
   serializedVersion: 7
@@ -348098,7 +348126,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -349331,6 +349358,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 871085303}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!60 &871085299
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -349470,7 +349498,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   damageCollision: 10
 --- !u!95 &871085303
@@ -400637,6 +400664,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 985883345}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!60 &985883341
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -400776,7 +400804,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   damageCollision: 10
 --- !u!95 &985883345
@@ -406118,6 +406145,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 999633347}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &999633347
 Animator:
   serializedVersion: 7
@@ -406163,7 +406191,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -924703,6 +924730,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 1060813657}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &1060813657
 Animator:
   serializedVersion: 7
@@ -924748,7 +924776,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -994697,11 +994724,11 @@ MonoBehaviour:
   - LA LUMIERE EST TOMBEE DU CIEL IL Y A TROIS NUITS.
   - DEPUIS, LA FORET SE TEINTE DE VIOLET ET LES CREATURES SONT DEVENUES FOLLES.
   - LES VILLAGEOIS ONT FUI. JE SUIS RESTE POUR ATTENDRE QUELQU'UN.
-  - "MARCHE AVEC Z Q S D \u2014 OU AVEC LES FLECHES."
+  - MARCHE AVEC Z Q S D OU AVEC LES FLECHES.
   - LA SOURCE EST AU NORD. SUIS LE SENTIER DE PIERRE.
   interactionRadius: 6.6
-  talkKey: 101
-  autoStart: 1
+  talkKey: 19
+  autoStart: 0
   promptObject: {fileID: 0}
 --- !u!58 &1237490370
 CircleCollider2D:
@@ -997679,6 +997706,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 1244115911}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!60 &1244115907
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -997818,7 +997846,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   damageCollision: 10
 --- !u!95 &1244115911
@@ -1001153,6 +1001180,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 1254684498}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!60 &1254684494
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1001292,7 +1001320,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   damageCollision: 10
 --- !u!95 &1254684498
@@ -1058310,7 +1058337,7 @@ MonoBehaviour:
   - TU DEVIENS PLUS FORT EN TUANT CES CHOSES. L'ENERGIE QU'ELLES LACHENT TE REVIENT.
   - TU ES DEJA PLUS SOLIDE QUE TOUT A L'HEURE. JE LE VOIS A TA DEMARCHE.
   interactionRadius: 2.7
-  talkKey: 101
+  talkKey: 19
   autoStart: 0
   promptObject: {fileID: 0}
 --- !u!58 &1405513934
@@ -1093901,6 +1093928,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 1497144029}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &1497144029
 Animator:
   serializedVersion: 7
@@ -1093946,7 +1093974,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -1100354,8 +1100381,8 @@ MonoBehaviour:
   hintText: {fileID: 1931001749}
   promptText: {fileID: 1094814804}
   charactersPerSecond: 45
-  advanceKey: 101
-  skipKey: 32
+  advanceKey: 19
+  skipKey: 1
 --- !u!1 &1515575595
 GameObject:
   m_ObjectHideFlags: 0
@@ -1105435,6 +1105462,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 1525403174}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &1525403174
 Animator:
   serializedVersion: 7
@@ -1105480,7 +1105508,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -1117078,6 +1117105,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 1556849187}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!60 &1556849183
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1117217,7 +1117245,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   damageCollision: 10
 --- !u!95 &1556849187
@@ -1121588,7 +1121615,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   damageCollision: 10
 --- !u!95 &1568701868
@@ -1121807,6 +1121833,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 1568701868}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!1 &1568964294
 GameObject:
   m_ObjectHideFlags: 0
@@ -1132340,7 +1132367,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -1132363,6 +1132389,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 1595119250}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!1 &1595347323
 GameObject:
   m_ObjectHideFlags: 0
@@ -1138616,7 +1138643,7 @@ MonoBehaviour:
   - TU VAS LA CHERCHER ?
   - ...FAIS ATTENTION AUX BETES. ELLES MORDENT.
   interactionRadius: 2.7
-  talkKey: 101
+  talkKey: 19
   autoStart: 0
   promptObject: {fileID: 0}
 --- !u!58 &1611238045
@@ -1139329,7 +1139356,7 @@ MonoBehaviour:
   - TU PEUX REBROUSSER CHEMIN. PERSONNE NE T'EN VOUDRA.
   - OU TU PEUX LA FERMER.
   interactionRadius: 2.7
-  talkKey: 101
+  talkKey: 19
   autoStart: 0
   promptObject: {fileID: 0}
 --- !u!58 &1612138217
@@ -1178044,7 +1178071,7 @@ MonoBehaviour:
   - "ESPACE POUR ESQUIVER \u2014 TU DEVIENS INTANGIBLE UN INSTANT."
   - MAIS TU NE PEUX PAS LE FAIRE SANS ARRET. GARDE-LE POUR LE BON MOMENT.
   interactionRadius: 2.7
-  talkKey: 101
+  talkKey: 19
   autoStart: 0
   promptObject: {fileID: 0}
 --- !u!58 &1706267084
@@ -1233279,6 +1233306,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 1853459127}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!60 &1853459123
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1233418,7 +1233446,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   damageCollision: 10
 --- !u!95 &1853459127
@@ -1256387,6 +1256414,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameOverUI: {fileID: 871358517}
+  boutonReprise: {fileID: 645997862}
+  repriseAutorisee: 1
   hideOnDeath:
   - {fileID: 6258740540389887624}
   - {fileID: 1452321640}
@@ -1270603,6 +1270632,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 1951121065}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &1951121065
 Animator:
   serializedVersion: 7
@@ -1270648,7 +1270678,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
@@ -1337004,6 +1337033,7 @@ MonoBehaviour:
   mobAnimator: {fileID: 2104585514}
   xpReward: 0
   OnHitTime: 0
+  hitImmunityDuration: 0.3
 --- !u!95 &2104585514
 Animator:
   serializedVersion: 7
@@ -1337049,7 +1337079,6 @@ MonoBehaviour:
   bounceCooldown: 2
   bounceDuration: 0.5
   bounceTimer: 0
-  hitCooldown: 0
   bounceDirection: {x: 0, y: 0}
   chargeTimer: 0
   chargeDuration: 1
