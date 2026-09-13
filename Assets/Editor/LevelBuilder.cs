@@ -10,11 +10,21 @@ using UnityEngine.Tilemaps;
 namespace CautionAnomaly.EditorTools
 {
     /// <summary>
-    /// Construit le niveau a partir des fichiers produits par Tools/level_final.py.
+    /// Construit le niveau a partir des fichiers produits par Tools/niveau_v2.py.
     ///
     /// Le niveau est pilote par des donnees : trace du sol, teinte de corruption
     /// par cellule, decors, et points remarquables. Rien n'est code en dur, ce qui
     /// permet de regenerer le niveau depuis Python sans toucher a Unity.
+    ///
+    /// Corrige : ce commentaire citait Tools/level_final.py, qui n'est PAS le
+    /// producteur du format lu ici. level_final.py ecrit une ligne de bornes sans
+    /// `#`, puis une grille de noms symboliques (`G3`, `S12`) sans legende — la ou
+    /// ReconstruireSol attend `# CX0 CY0 W H`, puis `#0=chemin`, puis des indices.
+    /// Sur un fichier produit par level_final.py, `entete` reste vide et la methode
+    /// s'arrete sur « entete de bornes illisible » : elle ne touche pas la scene,
+    /// mais l'unique copie lisible de level_tiles.txt a deja ete ecrasee.
+    /// Le producteur reel est Tools/niveau_v2.py. level_final.py et
+    /// level_autotile.py sont ranges dans Tools/archive/ — voir son LISEZ-MOI.md.
     /// </summary>
     public static class LevelBuilder
     {

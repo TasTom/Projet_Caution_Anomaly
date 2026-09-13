@@ -143,7 +143,13 @@ public class BossManager : MonoBehaviour
             yield break;
         }
 
-        float startIn = fadeIn != null ? fadeIn.volume : 0f;
+        // Corrige : `startIn` etait lu AVANT que la source entrante soit remise a zero, une
+        // ligne plus bas. Il valait donc le volume serialise de la scene — 1 sur les trois
+        // musiques — et l'ecriture `fadeIn.volume = 0f` etait aussitot defaite par la premiere
+        // frame du fondu : Mathf.Lerp(1f, 1f, t) vaut 1 pour tout t. La piste entrante
+        // demarrait a plein volume au lieu de monter, et seul le fondu sortant fonctionnait.
+        // La source entrante part donc toujours de zero : c'est la seule lecture possible,
+        // puisque son volume vient d'etre remis a zero juste avant.
         float startOut = fadeOut != null ? fadeOut.volume : 0f;
 
         if (fadeIn != null)
@@ -162,7 +168,7 @@ public class BossManager : MonoBehaviour
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / fadeDuration);
-                if (fadeIn != null) fadeIn.volume = Mathf.Lerp(startIn, 1f, t);
+                if (fadeIn != null) fadeIn.volume = t;
                 if (fadeOut != null) fadeOut.volume = Mathf.Lerp(startOut, 0f, t);
                 yield return null;
             }
