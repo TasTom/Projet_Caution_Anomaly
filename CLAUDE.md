@@ -44,7 +44,7 @@ version. Les répliques du jeu sont **sans accents** (`REVEILLE`, `FORET`, `ENER
 
 - 35 scripts C# de gameplay (~2 800 lignes) + 4 outils d'éditeur dans `Assets/Editor/`.
 - `Assets/` pèse **1,6 Go** — beaucoup d'assets de la boutique, à ne pas dupliquer.
-- **Aucun contrôle de version actif.** Décision prise : Git + Git LFS (pas encore installé).
+- **Contrôle de version actif** : Git + Git LFS. Voir §5, « Le dépôt ».
 
 ## 2. Comment travailler ici
 
@@ -245,8 +245,42 @@ Toute correction sur les mobs, la musique ou le pipeline de niveau doit aujourd'
 |---|---|---|
 | Langue du projet | Tout en français (doc, commentaires, texte joueur) | acté |
 | Système d'input | Migrer de l'Input Manager legacy vers l'Input System | **à faire** |
-| Contrôle de version | Git + Git LFS | **à faire** |
+| Contrôle de version | Git + Git LFS | **acté** |
 | Génération des niveaux | **Abandonner le pipeline Python**, passer aux outils natifs Unity | **acté** |
+
+### Le dépôt — Git + Git LFS
+
+Un seul commit, `Enregistrement initial`, sur `main`. Remote :
+`https://github.com/TasTom/Projet_Caution_Anomaly.git`.
+**2 844 fichiers suivis, dont 481 en LFS.** Pack Git : 3,3 Mio ; objets LFS : 113 Mo.
+
+**Ce qui va en LFS** : tout le binaire — audio, images, modèles 3D, archives, documents (règles
+`[attr]lfs` du template `gitattributes/Unity.gitattributes`).
+
+**Ce qui reste hors LFS, volontairement** : `.unity`, `.prefab`, `.asset`, `.meta`. Ce sont des
+fichiers **YAML texte**, et c'est précisément ce qui les rend fusionnables par `UnityYAMLMerge`
+(§2). Les basculer en LFS les rendrait opaques à Git et **on perdrait la fusion de scènes** —
+le seul vrai garde-fou contre les conflits dans un projet Unity.
+
+> **Piège — l'ordre compte, et il échoue en silence.** Une règle `lfs` ajoutée à
+> `.gitattributes` **ne convertit pas rétroactivement** les fichiers déjà commités ; un fichier
+> indexé avant que la règle existe reste un blob brut pour toujours. C'est arrivé au tout premier
+> commit de ce dépôt : 158 Mo de binaires bruts, dont une carte FOV de 720 Mo que GitHub aurait
+> refusée de toute façon (limite de 100 Mo par fichier). D'où la reconstruction complète du
+> dépôt. **Après avoir ajouté une règle `lfs`, vérifier avec `git lfs ls-files`** — s'il renvoie
+> 0, la règle n'a rien attrapé.
+
+**`Assets/FOVMapping/FOVMaps/*.asset` est exclu** (1,5 Go de données générées, régénérables
+depuis `FOVMapping > Generate FOV Map`). **Ses `.meta` sont conservés** : `Roguelike.unity`
+référence `FOVMap1024.asset` par GUID via `FOVMapArray`, et garder le `.meta` fait que la
+référence se rebranche seule dès que la carte est régénérée — au lieu de rester cassée pour de
+bon.
+
+**`.plastic/` est exclu** : configuration locale du client Unity Version Control.
+
+> Pour tester une règle d'exclusion : `git check-ignore --no-index <chemin>`. Sans `--no-index`,
+> la commande ne répond rien pour les fichiers **déjà indexés** — elle les déclare « suivis » et
+> laisse croire que le motif ne mord pas.
 
 ### Le pipeline de niveaux — abandonné
 
