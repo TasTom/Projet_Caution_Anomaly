@@ -83,14 +83,35 @@ un fichier directement.
 - Dans les deux cas : **expliquer le pourquoi** (le défaut, sa cause, l'effet du correctif)
   et **annoncer ce qui a été fait après coup**.
 
-**Les questions sont le point de validation.** Dès qu'un choix de conception est ambigu —
-équilibrage, direction artistique, orientation du lore, arbitrage entre deux correctifs
-défendables — poser la question et attendre la réponse **avant** d'écrire le code. Ne pas
-trancher à la place de l'auteur, ne pas livrer les deux options « au choix ».
+**Les questions sont le point de validation — et il ne faut pas hésiter à les poser.** Une
+question n'est ni un coût ni un échec : elle coûte une phrase, là où une décision prise à la
+place de l'auteur coûte une réécriture. Mieux vaut une question de trop qu'un choix que
+personne n'a fait.
+
+Le doute ne se limite pas aux choix de conception. Il faut aussi demander quand :
+
+- une instruction semble contredire le code, la scène ou la documentation ;
+- une vérification **ne conclut pas** — deux relevés qui ne concordent pas, une sonde muette,
+  un résultat surprenant qu'on s'apprête à expliquer plutôt qu'à vérifier ;
+- l'étendue de la demande est ambiguë : jusqu'où aller, ce qui est inclus, ce qui ne l'est pas.
+
+**Le moment compte autant que la question.** Un doute se pose **quand il apparaît**, pas à la
+fin du travail. Posée après l'écriture du code, la question est déjà une réécriture ; posée
+avant, c'est une phrase. Un doute qui surgit en cours de route **arrête le travail** — il ne
+part pas dans le compte rendu final sous la forme « à toi de choisir ».
+
+Dès qu'un choix est ambigu — équilibrage, direction artistique, orientation du lore, arbitrage
+entre deux correctifs défendables — poser la question et attendre la réponse **avant** d'écrire
+le code. Ne pas trancher à la place de l'auteur, ne pas livrer les deux options « au choix » :
+une bonne question expose le défaut, les options et ce que disent les indices, puis laisse la
+décision.
 
 En revanche, un défaut **vérifié** (bug démontré par lecture du code ou par les valeurs
 sérialisées de la scène) se corrige directement : ce n'est pas une décision de conception,
-c'est une réparation.
+c'est une réparation. **Mais si le défaut est certain et que sa réparation prend plusieurs
+formes défendables, le défaut se répare et la forme se demande** — c'est le cas de la ligne du
+tuto qui promet les flèches : le mensonge est vérifié, le choix entre corriger le texte et
+brancher les flèches ne l'est pas.
 
 ### Vérifier son travail
 
@@ -127,7 +148,11 @@ Observées dans le code existant — **les respecter** :
   qui lançait la musique du boss 39 unités trop tôt ». C'est la meilleure habitude du projet,
   à conserver systématiquement.
 - **Champs `public`** exposés à l'inspecteur (224 occurrences), **zéro `[SerializeField]`**.
-- **Pas de namespace** dans le code de jeu.
+- **Pas de namespace** dans le code de jeu — **deux exceptions**, et elles se paient : une `eval`
+  qui les nomme sans les qualifier ne compile pas (`The type or namespace name 'PlayerMovement'
+  could not be found`). `Assets/Scripts/PlayerMovement.cs` est dans `Cainos.PixelArtTopDown_Basic`
+  (script du pack d'assets modifié sur place), `Assets/Scripts/Effets/AnomalyPulse.cs` dans
+  `CautionAnomaly.Effets`.
 - **Scripts courts et focalisés** : le plus gros fait 256 lignes, la moyenne ~80.
 - **Références par l'inspecteur** en priorité.
 - **9 singletons** au motif `public static X instance`, assignés dans `Awake` :
@@ -229,12 +254,17 @@ Plusieurs systèmes existent **en double, et ont déjà divergé** :
 - `MobBasic` (115 l.) et `MobChomp` (155 l.) — ~90 % de copier-coller, dont tout le bloc de rebond.
   Ils diffèrent par omission : `MobBasic` poursuit dans un rayon de 8 codé en dur, `MobChomp`
   poursuit dans la bande 5-8 et charge en dessous de 5.
-- `BossManager` et `MusicBoss` — deux implémentations du même fondu musical déclenché par trigger.
-  `MusicBoss` est mort mais compile, et **les deux ont le même bug** : le fondu entrant est calculé
-  de 1 vers 1, donc la piste qui arrive saute à plein volume au lieu de monter.
+- ~~`BossManager` et `MusicBoss`~~ — **duplication résolue** (2026-09-13). Les deux implémentaient
+  le même fondu musical déclenché par trigger, et portaient **le même bug** (§6) : le fondu entrant
+  était calculé de 1 vers 1, donc la piste qui arrivait sautait à plein volume au lieu de monter.
+  C'est le cas d'école de cette section — **une correction appliquée deux fois parce que le code
+  l'était aussi**. `MusicBoss` étant mort (GUID `b2bbc460…` présent nulle part hors de son `.meta`),
+  il a été **supprimé** plutôt que corrigé une seconde fois. Ne reste que `BossManager`.
 - `LevelBuilder.DumpTuiles` et `Tools/tuiles_reelles.py` — le même travail.
-- Trois anciens générateurs écrivent `level_tiles.txt` dans un format que `LevelBuilder` ne sait
-  pas lire.
+- ~~Trois anciens générateurs écrivent `level_tiles.txt` dans un format que `LevelBuilder` ne sait
+  pas lire.~~ — **traité** (§5). Ils étaient **deux** (`level_final.py`, `level_autotile.py`), pas
+  trois : `niveau_v2.py` écrit le bon format. Tous deux rangés dans `Tools/archive/`, où ils ne
+  peuvent plus écraser `level_tiles.txt`.
 
 Toute correction sur les mobs, la musique ou le pipeline de niveau doit aujourd'hui être appliquée
 **deux fois** — et les copies ont déjà commencé à diverger.
@@ -244,9 +274,139 @@ Toute correction sur les mobs, la musique ou le pipeline de niveau doit aujourd'
 | Sujet | Décision | État |
 |---|---|---|
 | Langue du projet | Tout en français (doc, commentaires, texte joueur) | acté |
-| Système d'input | Migrer de l'Input Manager legacy vers l'Input System | **à faire** |
+| Système d'input | Migrer de l'Input Manager legacy vers l'Input System | **acté** |
 | Contrôle de version | Git + Git LFS | **acté** |
 | Génération des niveaux | **Abandonner le pipeline Python**, passer aux outils natifs Unity | **acté** |
+| Orientation du joueur | Le sprite suit la souris (cardinale la plus proche) ; la hitbox vise l'angle exact | **acté** |
+
+### L'Input System — lectures directes
+
+Décision de l'auteur, **exécutée le 2026-09-13**. Le projet lisait l'Input Manager legacy
+(`Input.GetKey`, `Input.GetAxisRaw`, `Input.GetMouseButtonDown`) ; il lit désormais le
+périphérique directement. Onze sites de lecture, dans sept fichiers.
+
+**Ce qui a été écarté, et pourquoi.** Un asset `.inputactions` avec un `PlayerInput` et des
+callbacks aurait ajouté une couche d'indirection entre la touche et l'action, pour onze lectures.
+Décision de l'auteur : **lectures directes** — `Keyboard.current` / `Mouse.current`, pas d'asset,
+pas de wrapper généré, pas de nouvelle couche. Clavier + souris seulement.
+
+**Aucun fichier n'a été ajouté à `Assets/` pour l'input.** Le `InputSystemUIInputModule` posé sur
+les deux `EventSystem` référence son `m_ActionsAsset` par GUID `ca9f5fa95ffab41fb9a615ab714db018`
+— c'est le `DefaultInputActions.inputactions` **livré dans le paquet**, sous
+`Library/PackageCache/`, pas un asset du projet. Le seul fichier neuf est
+`Assets/Scripts/TouchesClavier.cs`. Le `StandaloneInputModule` des deux `EventSystem`
+(`Roguelike.unity`, `Menu.unity`) a été remplacé : c'était le **seul** composant resté sur le
+backend legacy, et il ne porte **aucune** garde `#if ENABLE_INPUT_SYSTEM`.
+
+> **« Both » et non « Input System Package (New) ». Vérifié, et c'est volontaire.**
+> `activeInputHandler: 2` dans `ProjectSettings/ProjectSettings.asset`. Le projet contient encore
+> du code qui lit l'Input Manager legacy, **tous hors de `Assets/Scripts/`** :
+> `Assets/FOVMapping/Scripts/PlayerController.cs` (4 appels) et les exemples de TextMesh Pro
+> (`CameraController.cs`, `TMP_TextSelector_A/B.cs`, `TMP_TextEventHandler.cs`). Passer en « New »
+> seul casserait ces scènes-là **dans l'éditeur**. FOVMapping étant un outil que `Roguelike.unity`
+> référence par GUID via `FOVMapArray`, on garde « Both ».
+
+#### Le piège n°1 — `KeyCode` et `Key` ne partagent pas leurs valeurs
+
+`DialogueUI.advanceKey`, `DialogueUI.skipKey` et `NpcDialogue.talkKey` étaient des champs
+`KeyCode` exposés à l'inspecteur. `Keyboard` n'accepte que `Key`, et **le paquet ne fournit aucun
+convertisseur** (vérifié : `ToKeyCode`, `FromKeyCode`, `KeyCodeToKey`, `KeyToKeyCode` — zéro
+occurrence dans tout le runtime du paquet). Les trois champs sont donc devenus des `Key`.
+
+Le problème : **changer le type ne change pas la valeur sérialisée**, qui reste un entier.
+`KeyCode.E` valait **101**, et `Key` 101 vaut **F8**. `KeyCode.Space` valait **32**, et `Key` 32
+vaut **R**. Sans réparation, les neuf champs de `Roguelike.unity` auraient silencieusement répondu
+à F8 et à R — les dialogues seraient devenus injouables, sans le moindre message.
+
+Les neuf valeurs ont été réécrites via le CLI (`Key.E` = 19, `Key.Space` = 1) puis relues sur
+disque : `advanceKey: 19`, `skipKey: 1`, et `talkKey: 19` sur les sept PNJ. **Le piège vaut pour
+tout champ `KeyCode` → `Key` futur** : l'inspecteur affiche « E » et « Space » dans les deux cas,
+donc l'œil ne peut pas le voir.
+
+#### Le piège n°2 — l'indexeur de `Keyboard` **lève**, il ne renvoie pas `null`
+
+`Keyboard.current[touche]` **lève** une `ArgumentOutOfRangeException` hors bornes (`Keyboard.cs`,
+indexeur `this[Key]`) au lieu de renvoyer `null`. `Key.None` vaut 0, donc `(int)key - 1` vaut −1 et
+**sort déjà de la liste**. Un champ laissé à `Key.None` — ou une valeur legacy comme
+`KeyCode.Mouse0` (323) — ferait planter `Update` **à chaque frame**, sans message.
+
+D'où `Assets/Scripts/TouchesClavier.cs`, seul point de lecture pour `DialogueUI` et `NpcDialogue`.
+Il passe par `allKeys`, qui ne peut pas lever. L'équivalence avec l'indexeur est exacte et vérifiée
+à la source : `Keyboard.cs` documente `this[Key]` comme « equivalent to `allKeys[(int)key - 1]` »,
+et `FinishSetup` écrit `m_Keys[i].keyCode = (Key)(i + 1)`. Regroupé dans un helper plutôt que
+recopié dans les deux scripts — c'est exactement la duplication qui a fait diverger
+`MobBasic`/`MobChomp`, puis `BossManager`/`MusicBoss`.
+
+#### Le piège n°3 — un front lu dans `FixedUpdate` perd des appuis
+
+`wasPressedThisFrame` **n'est pas** `Time.frameCount` : il compare `InputUpdate.s_UpdateStepCount`
+(`ButtonControl.cs`), un compteur qui avance **une fois par pas d'entrée**, c'est-à-dire une fois
+par `Update`. Or `PlayerMovement.FixedUpdate` tourne 0, 1 ou 2 fois par frame rendue. Un appui
+tombé pendant une frame **sans pas physique** n'est donc jamais observé : l'esquive disparaît.
+
+À 60 images par seconde pour un pas fixe de 0,02 s, la plupart des frames font 16,7 ms et
+n'exécutent aucun `FixedUpdate` — l'appui est perdu une fois sur plusieurs, sans erreur et sans
+trace. C'est le piège que la documentation Unity signale pour `GetKeyDown` dans `FixedUpdate`, et
+c'est pourquoi l'ancien code lisait `Input.GetKey` — un **état**. `PlayerMovement` lit donc
+`clavier.spaceKey.isPressed`, qui reproduit l'ancien comportement à l'identique, y compris le fait
+qu'**Espace maintenu relance une esquive** dès que la récupération le permet.
+
+Les quatre autres lectures (`PlayerAttack`, `PauseMenu`, `DialogueUI`, `NpcDialogue`) sont dans
+`Update`, où `wasPressedThisFrame` est le bon outil et traduit exactement les `GetKeyDown`
+d'origine.
+
+#### Le clic sur l'interface n'attaque plus
+
+Décision de l'auteur. `PlayerAttack` teste `EventSystem.current.IsPointerOverGameObject()`. Le
+panneau de pause est **plein écran** : sans ce filtre, cliquer sur son bouton « Reprendre »
+déclenchait une attaque en revenant au jeu. (`IsPointerOverGameObject` est bien redéfini par
+`InputSystemUIInputModule` — vérifié — sinon le filtre serait resté sans effet.)
+
+**Contrepartie acceptée** : un clic qui tombe sur le HUD n'attaque plus non plus.
+
+> **Vérifié — le filtre ne peut pas avaler un clic destiné à un mob.** `IsPointerOverGameObject` ne
+> voit que les canvas sondées par l'`EventSystem`, donc celles qui portent un `GraphicRaycaster`.
+> Les **24 canvas `MobBar`** (barres de vie, en WorldSpace) n'en ont **aucun** : leurs
+> `raycastTarget` sont inertes. Le seul canvas sondé est le HUD, dont la plus grande cible mesure
+> 470×30 — aucune ne couvre l'écran.
+
+#### La manette était déjà morte, et `InputManager.asset` ne sert plus à rien
+
+Les axes `Horizontal`/`Vertical` de l'Input Manager portent bien des liaisons joystick, mais
+`PlayerMovement` gate chacun derrière un `GetKey` sur une touche **clavier** (`a`/`d`, `w`/`s`) :
+l'axe n'était lu que si une touche était enfoncée, si bien que **la manette ne l'atteignait
+jamais**. Le code migré reproduit ce gate, donc la manette reste non jouable — c'était déjà le cas.
+
+Vérifié dans `ProjectSettings/InputManager.asset` : `Horizontal` = `a` négatif / `d` positif,
+`Vertical` = `s` négatif / `w` positif — ce qui donne exactement le `dir.x = droite - gauche` du
+nouveau code, et confirme que les **flèches** ne déplacent toujours pas le joueur (elles sont
+liées à l'axe, mais le gate ne les lisait pas).
+
+**Conséquence à connaître** : cet asset (18 axes) n'est désormais **lu par rien**. Il reste en
+place parce que « Both » est actif et que du code tiers le lit encore.
+
+### L'orientation — le joueur regarde la souris
+
+Décision de l'auteur, implémentée et vérifiée en exécution. Le sprite se tourne **en permanence**
+vers le curseur, quantifié à la cardinale la plus proche ; la **hitbox** d'attaque, elle, pointe
+l'angle **exact**.
+
+L'art du personnage n'existe qu'en quatre directions — `Mouv_Gauche/Droite/Haut/Bas`, et aucune
+diagonale, ni en marche, ni en esquive, ni en attaque. Le sprite ne *peut* donc pas montrer l'angle
+exact ; c'est ce qui justifie les deux traitements.
+
+- `OrientationSouris.cs` (sur `Player`) est le **seul écrivain** des paramètres d'orientation de
+  l'animator. `PlayerMovement` les écrivait depuis les touches ; ces six écritures ont été retirées,
+  car deux sources se combattraient — la dernière de la frame gagnerait et l'orientation
+  clignoterait.
+- `Horizontal`/`Vertical` sont les `m_BlendParameter`/`m_BlendParameterY` des **quatre** blend trees
+  du controller `AC Player` (idle, marche, attaque, esquive). C'est le seul mécanisme qui choisit la
+  direction : le controller n'a **aucune** transition conditionnée sur ces paramètres.
+- Pendant un dialogue (`DialogueUI.IsOpen`), l'orientation est gelée, comme le déplacement et
+  l'attaque.
+
+**Conséquence assumée** : marcher à l'opposé du curseur joue l'animation de marche à l'envers — le
+personnage « moonwalk ». C'est le prix de l'orientation souris avec un art à quatre directions.
 
 ### Le dépôt — Git + Git LFS
 
@@ -292,9 +452,30 @@ d'Unity (Tilemap, palettes de tuiles, Rule Tiles, `LevelBuilder`).
 - Ne plus écrire de nouveau script dans `Tools/`, ne plus régénérer les CSV.
 - Les fichiers de `Tools/` restent **en lecture seule**, comme référence du niveau actuel,
   jusqu'à ce que `LevelBuilder` soit réécrit.
-- **Danger immédiat** : trois anciens générateurs écrivent `level_tiles.txt` dans un format que
-  `LevelBuilder` ne sait pas lire. Une exécution malheureuse corrompt silencieusement le
-  prochain build. À neutraliser avant de toucher au reste du pipeline.
+- **Neutralisé le 2026-09-13** — c'était la ligne classée « Danger immédiat ». La note d'origine
+  disait : « trois anciens générateurs écrivent `level_tiles.txt` dans un format que
+  `LevelBuilder` ne sait pas lire. Une exécution malheureuse corrompt **silencieusement** le
+  prochain build. » **Vérification faite, elle était fausse sur les deux points :**
+  - ils sont **deux**, pas trois — `level_final.py` et `level_autotile.py`. Le troisième
+    écrivain, `niveau_v2.py`, produit exactement le format attendu : c'est lui qui a généré le
+    `level_tiles.txt` en place.
+  - ce n'est **pas silencieux**. Les cinq menus de `LevelBuilder` ont été relus : chaque échec
+    est un `Debug.LogError` suivi d'un `return`, **avant** `ClearAllTiles()`. Le fichier mal
+    formé fait s'arrêter `ReconstruireSol` sur « entete de bornes illisible », sans toucher la
+    scène.
+
+  Le risque réel était autre, et il était bien réel : ces scripts **écrasent l'unique copie
+  lisible** de `Tools/level_tiles.txt` (et de `level_tint.txt` pour `level_final.py`). Ce n'est
+  pas la scène qui se corrompait, c'est la **donnée source** qui disparaissait — le niveau
+  devenait non reconstructible.
+
+  Les deux scripts sont **déplacés dans `Tools/archive/`** (`git mv`, historique conservé). Le
+  déplacement neutralise **par construction** : ils résolvent leurs chemins par
+  `os.path.dirname(os.path.abspath(__file__))`, donc depuis `archive/` ils ne trouvent plus leurs
+  entrées — `level_murs.txt`, `level_data.csv`, restés dans `Tools/` — et échouent au premier
+  `open`. **Vérifié en les exécutant** : `FileNotFoundError` sur `Tools/archive/level_murs.txt`
+  dans les deux cas, md5 de `Tools/level_tiles.txt` inchangé avant et après
+  (`d380cab1ac4342d8bbd2cdc2a7504510`). Voir `Tools/archive/LISEZ-MOI.md`.
 
 ## 6. Dette technique connue
 
@@ -337,15 +518,317 @@ d'Unity (Tilemap, palettes de tuiles, Rule Tiles, `LevelBuilder`).
   caractère détruit dans `Assets/`. Attention : `MainMenu.cs` contenait la coquille d'origine
   « Éxecuter », corrigée en « Exécuter » ; le dire si l'original était voulu.
 
+- **La mort était un cul-de-sac.** `PlayerHealth.Respawn()` remettait bien `Die` à `false`, mais
+  **aucune transition n'écoutait ce paramètre** : l'état `Player Die` du controller `AC Player`
+  était terminal (`m_Transitions: []`). Le joueur redevenait donc vivant et mobile
+  (`rb.simulated = true`) **en restant figé sur la pose de mort, pour toujours**. Le bouton
+  « Relancer » échappait au bug par accident — il recharge la scène. Le bouton « Reprendre », qui
+  ranime sur place, y tombait en plein. Corrigé par une transition `Player Die → AM Player Idle`
+  conditionnée sur `Die == false` (voir ci-dessous).
+
+- **La musique du boss arrivait à plein volume au lieu de monter.** `BossManager.Crossfade` lisait
+  `startIn` — le volume de la piste entrante — **avant** de la remettre à zéro, deux lignes plus
+  bas ; puis il s'en servait comme origine du fondu. La remise à zéro était donc défaite dès la
+  première frame : `Mathf.Lerp(1f, 1f, t)` vaut `1` pour tout `t`. La piste entrante **sautait** à
+  plein volume pendant que seule la sortante s'effaçait — un fondu à moitié, sur la rencontre qui
+  porte le climax du tuto. La scène rendait le défaut systématique : les trois `AudioSource`
+  (`933868847` ambiance, `2026385775` boss, `1442869096` victoire) sérialisent tous `m_Volume: 1`,
+  donc `startIn` valait toujours 1. Corrigé en supprimant la lecture : la source entrante vient
+  d'être mise à zéro juste avant, **zéro est la seule origine possible** — et le fondu entrant
+  s'écrit désormais `fadeIn.volume = t`.
+  `MusicBoss` — la seconde implémentation du même fondu, **code mort** (GUID `b2bbc460…` présent
+  nulle part hors de son `.meta`) — portait exactement le même défaut (`startA`), corrigé puis
+  **le fichier supprimé** (décision de l'auteur : une duplication morte n'a pas à être maintenue à
+  jour). Son commentaire d'origine décrivait d'ailleurs ce que le code **aurait dû** faire
+  (« La musique entrante demarre immediatement, a volume nul ») et non ce qu'il faisait : le
+  commentaire était juste, le code non.
+
+### La reprise en place, et pourquoi elle est paramétrable
+
+`GameOverManager.ResumeButton()` ranime le joueur **là où il est tombé**, sans recharger la scène :
+position conservée, ennemis déjà tués conservés. C'est inhabituel pour un roguelike — mourir n'y
+coûte rien — mais c'est **voulu dans le tuto**, où la mort ne doit pas sanctionner un joueur qui
+apprend.
+
+Le champ `repriseAutorisee` (vrai par défaut) porte ce choix. Quand il est faux :
+
+- le bouton « Reprendre » est **masqué** — pas grisé, masqué : un bouton grisé laisse croire à une
+  indisponibilité passagère, et le joueur chercherait pourquoi il ne peut pas cliquer ;
+- `ResumeButton()` sort immédiatement, même si un appui arrivait malgré tout (bouton mal ciblé
+  dans une future scène, ou appel programmé).
+
+**À faire quand d'autres scènes existeront** : passer `repriseAutorisee` à `false` partout ailleurs
+que dans le tuto. Aujourd'hui la scène `Roguelike` est la seule, donc le champ reste à vrai.
+
+### Le flux de mort — les défauts frères
+
+Le cul-de-sac de `Player Die` n'était pas seul. Un audit adversarial du flux
+mort → écran de fin → réapparition (quatre cartographes sur des angles distincts, puis un
+réfuteur indépendant par défaut remonté) en a trouvé quatre autres, tous vérifiés par lecture du
+code et des valeurs sérialisées de la scène. Tous ont la même forme — **un état global figé que la
+mort ne libère pas** — c'est-à-dire exactement le motif du `Player Die` sans transition.
+
+- **La conversation n'était pas refermée.** `DialogueUI.IsOpen` n'est remis à `false` que par
+  `Awake` et par `Close()`, et `Close()` n'était appelable que par la touche `E` du joueur.
+  Mourir pendant un dialogue laissait donc le drapeau à `true` — or `PlayerMovement`,
+  `PlayerAttack` et `OrientationSouris` sortent tous en tête tant qu'il vaut `true`. « Reprendre »
+  ranimait un joueur **vivant mais paralysé** : ni déplacement, ni attaque, ni orientation, et la
+  boîte de dialogue restait dessinée **par-dessus** l'écran de fin. Corrigé par
+  `DialogueUI.ForceClose()`, appelé par `GameOverManager.OnPlayerDeath()`. La conversation n'est
+  pas perdue : si le joueur ranimé reste à portée du PNJ, `E` la rouvre.
+- **Le menu pause s'ouvrait par-dessus l'écran de fin.** `PauseMenu.Update()` ne testait que
+  `gameIsPaused`. Échap sur l'écran de mort mettait `Time.timeScale` à 0 et affichait un panneau
+  plein écran (`raycastTarget: 1`, frère **postérieur** de `GameOverMenu` dans le Canvas) qui
+  **recouvrait** les boutons Rejouer / Reprendre / Menu principal — devenus incliquables. Corrigé
+  par la propriété `GameOverManager.EcranDeMortAffiche`, **déduite** de `gameOverUI.activeSelf`
+  plutôt que tenue dans un drapeau séparé : un drapeau finirait par se désynchroniser de
+  l'affichage réel.
+- **La réapparition ne donnait aucun i-frame.** `Respawn()` remettait `OnHitTime` à `0`, alors que
+  tout autre dégât en accorde 0,76 s. Sur le chemin « Reprendre », qui ne recharge pas la scène, le
+  mob qui a porté le coup fatal est resté sur le cadavre — l'écran de fin ne met pas le jeu en
+  pause, et `MobBasic`/`MobChomp` poursuivent la position du joueur sans regarder son état. La
+  capsule se réactivait donc **dans** son collider : le premier pas physique encaissait
+  `damageCollision = 10` sans la moindre immunité. **Décision de l'auteur : parité** — la
+  réapparition accorde la même durée qu'un coup normal, ce n'est pas un cas à part.
+- **`OnHitTime` était le dernier 0,76 en dur du projet.** `TakeDamage()` l'écrivait en littéral,
+  alors que le pendant mobile (`MobHealth.hitImmunityDuration`) était déjà devenu un réglage. Le
+  champ `OnHitTime` exposé à l'inspecteur est une **minuterie**, pas un réglage : toute valeur
+  saisie y était écrasée dès le premier coup reçu, sans aucun message — un réglage qui ne prend
+  pas et ne le dit pas. Ajout de `PlayerHealth.hitImmunityDuration = 0.76f`, miroir exact du champ
+  mobile ; la valeur est inchangée, seul le point d'écriture change.
+
+Deux corrections de la même famille, **hors du flux de mort** mais trouvées par le même audit :
+
+- **Les mobs ne s'arrêtaient pas pendant un dialogue.** Le joueur y est entièrement figé ; les
+  mobs, eux, ne lisaient jamais `DialogueUI.IsOpen` et continuaient de poursuivre et de charger une
+  cible immobile. Le joueur pouvait donc mourir au milieu d'une conversation sans aucun moyen de
+  réagir — c'est ce qui rendait le premier défaut ci-dessus atteignable. **Décision de l'auteur :
+  les mobs sont gelés pendant le dialogue**, comme le joueur (`MobBasic` et `MobChomp`, sortie en
+  tête de `FixedUpdate`, avec `IsMoving` retombé pour ne pas figer le mob sur une pose de marche).
+- **Le dialogue ignorait la pause.** `NpcDialogue.Update()` et `DialogueUI.Update()` lisaient `E`
+  sans test de pause : une conversation pouvait s'ouvrir et défiler alors que `Time.timeScale`
+  valait 0, dessinée **au-dessus** du menu de pause, et le joueur la retrouvait à moitié avancée en
+  reprenant. L'entrée est désormais gelée pendant la pause. Le **texte**, lui, continue de s'écrire
+  (`WaitForSecondsRealtime`) : c'est un choix assumé, on n'y a pas touché.
+
+Trois derniers défauts de la même famille, tous `mineur` et **sans effet visible aujourd'hui**,
+corrigés dans la foulée :
+
+- **`hitCooldown` était un réglage qui ne réglait rien.** Le champ était déclaré trois fois
+  (`MobBasic`, `MobChomp`, `PlayerMovement`), documenté « Temps de récupération entre chaque coup »,
+  et **lu nulle part** dans tout `Assets/Scripts`. La cadence réelle des dégâts de contact est celle
+  du rebond (`bounceCooldown`, 2 s en scène) ; côté joueur, c'est
+  `PlayerHealth.hitImmunityDuration`. La scène serialisait `hitCooldown: 0` sur les 24 mobs et `3`
+  sur le Player — deux valeurs qui n'ont jamais rien gouverné. **Supprimé plutôt que branché**,
+  comme `dodgeDistance` avant lui : le brancher aurait changé le ressenti, ce qui est une décision
+  d'équilibrage, pas une réparation.
+- **`DontDestroyOnLoadScene.objects` est vide** (`objects: []`, `Roguelike.unity`). Les deux boucles
+  du script — `Awake` et `RemoveFromDontDestroyOnLoad` — itèrent donc dans le vide : le mécanisme de
+  persistance du projet est inerte **dans les deux sens**. Le commentaire de `RetryButton()` qui
+  justifiait l'ordre « soigner puis recharger » par un joueur « qui survit via
+  `DontDestroyOnLoadScene` » décrivait un cas impossible ; il est réécrit. L'appel est conservé — il
+  est correct, sans effet observable, et c'est le seul ordre qui tienne si le tableau est rempli un
+  jour.
+- **`DialogueUI.IsOpen` survivait à sa scène.** Le chemin réel n'était pas le retour au menu depuis
+  l'écran de mort — la mort ferme déjà la conversation — mais **`PauseMenu.LoadMainMenu()`** : Échap
+  n'est pas bloqué pendant un dialogue (la garde de `DialogueUI.Update` ne coupe que `E` et
+  `Espace`), et la scène `Menu` ne contient aucun `DialogueUI` — vérifié, le GUID du script
+  n'apparaît que dans `Roguelike.unity` — donc rien n'y remettait le drapeau à `false`.
+  `DialogueUI.ForceClose()` est désormais appelé par `PauseMenu.LoadMainMenu()` et par
+  `GameOverManager.ResetGlobalState()`. Sans effet visible aujourd'hui, mais la protection est
+  fragile : `Awake()` remet bien `IsOpen` à `false` au chargement d'une scène qui contient un
+  `DialogueUI`, **à condition que l'ancienne instance ait été détruite** — le retour anticipé
+  `if (instance != null && instance != this)` protège exactement le cas où elle ne l'est pas, celui
+  d'un `DialogueUI` passé en `DontDestroyOnLoad`.
+
+- **L'esquive survivait au dialogue qui l'interrompait.** `PlayerMovement.FixedUpdate` sort en tête
+  quand `DialogueUI.IsOpen`, **avant** la remise à `false` de `IsDodge` et **avant** le bloc qui rend
+  son collider au joueur. Un dialogue ouvert en plein dodge laissait donc `IsDodge` à `true` et le
+  `CapsuleCollider2D` **désactivé pendant toute la conversation** — joueur invulnérable tant que la
+  boîte restait ouverte, et esquive qui reprenait ensuite où elle s'était arrêtée, décalant d'autant
+  la récupération. Sans conséquence aujourd'hui (les mobs sont gelés pendant un dialogue), mais
+  l'invariant « capsule désactivée = esquive en cours » était faux.
+  **Décision de l'auteur : la conversation interrompt l'esquive**, elle ne la met pas en attente —
+  comme le déplacement, qui est purement coupé. Le reliquat est abandonné et la capsule rendue
+  immédiatement. Le cooldown, lui, **reste consommé** : le rembourser permettrait d'esquiver,
+  d'ouvrir un dialogue et de récupérer l'esquive autant de fois qu'on veut.
+- **Le joueur mort pouvait encore frapper.** `PlayerAttack.Update` ne testait que `DialogueUI.IsOpen` :
+  rien n'y lisait la mort, alors que l'écran de fin ne désactive pas le script (`m_Enabled: 1` sur le
+  composant) et ne met pas le jeu en pause. Or le bouton Unity se déclenche au **relâchement** du clic,
+  `Input.GetMouseButtonDown` à l'**appui** : le clic sur « Reprendre » — en fait **n'importe quel clic
+  gauche** sur l'écran de fin, le bouton n'étant que le cas où l'on voit les deux effets — partait donc
+  en attaque **avant** `Respawn()`. La hitbox s'ouvrait, `IsAttack` passait à `true`, `timeAttack`
+  s'armait pour 0,5 s. Pendant la mort elle-même les dégâts ne partent pas — `rb.simulated = false`
+  sort la hitbox de la simulation — mais l'attaque restait **armée après la ranimation** : le joueur
+  ressuscitait en plein coup, avec une zone active capable de toucher le mob qui venait de le tuer, de
+  le tuer à son tour, et de monter de niveau (`MobHealth` crédite l'XP sans condition, et `PlayerLevel`
+  augmente les dégâts et soigne à fond). Corrigé par une garde unique en tête de `Update`, alimentée
+  par `PlayerHealth.EstMort` — et non par l'écran de fin : un `gameOverUI` mal câblé ne peut pas rendre
+  muet un drapeau du joueur. Le test est écrit pour **ne jamais bloquer** si le singleton manque : un
+  joueur qui ne peut plus attaquer du tout serait bien pire que le défaut corrigé.
+
+  > **Correction d'une affirmation trop forte.** La première rédaction présentait `isDead` privé comme
+  > « la cause racine » du défaut. C'est faux, et la relecture adversariale l'a montré : l'information
+  > était déjà atteignable par trois canaux publics — `currentHealth`, `PlayerHealth.instance`, et le
+  > bool `Die` de l'animator, que `PlayerAttack` détient déjà. Le code ne testait pas la mort parce que
+  > **personne ne l'avait écrit**, pas parce que c'était impossible. `EstMort` reste le bon choix — le
+  > drapeau qui fait autorité pour `TakeDamage` et `Die` — mais c'est une commodité, pas la levée d'un
+  > verrou.
+
+- **Le cadavre pouvait encore esquiver.** `PlayerMovement.FixedUpdate` ne gardait lui aussi que
+  `DialogueUI.IsOpen` : la mort n'y était pas lue. Sur l'écran de fin, `Espace` lançait donc une
+  esquive — `IsDodge` passait à `true` et le `CapsuleCollider2D` était désactivé, le bloc de fin de
+  `FixedUpdate` ne connaissant que `IsDodge`. Sans effet pendant la mort (`TakeDamage` sort déjà sur
+  `isDead`), mais le joueur **ressuscitait en plein dodge**, avec l'invulnérabilité de l'esquive
+  par-dessus les i-frames de réapparition — exactement la fuite d'état que le projet avait déjà
+  corrigée deux fois (le rebond, puis le dialogue). Corrigé en rangeant la mort dans la **même garde**
+  que le dialogue, qui sort avant la lecture d'`Espace` : aucune esquive ne peut plus démarrer sur un
+  cadavre.
+
+  Reste écarté volontairement : `OrientationSouris` laisse aussi le cadavre pivoter vers la souris.
+  C'est invisible — l'écran de fin couvre la scène — et sans conséquence depuis que l'attaque est
+  refusée. Non corrigé, et documenté comme tel.
+
+> **Requalifié — pas corrigé.** Les 9 statiques (`public static X instance`) pointent bien des objets
+> détruits après un retour au menu, mais **chaque consommateur les teste** — vérifié ligne à ligne :
+> toutes les lectures du dépôt sont gardées, y compris les helpers statiques internes
+> (`MessageDisplay.IsBusy`, `DialogueUI.Show/Close`). Unity fait de toute façon passer un objet
+> détruit pour `null` : le `!= null` répond faux, et le comportement est **identique** à celui d'un
+> vrai `null`. Trois des neuf (`MessageDisplay`, `DialogueUI`, `PlayerMovement`) n'ont même aucun
+> consommateur externe. **Décision de l'auteur : ne rien changer, documenter** — corriger demanderait
+> un mécanisme neuf pour zéro effet observable.
+>
+> **Le piège à consigner.** Remettre les statiques à zéro dans `GameOverManager.ResetGlobalState()`
+> paraît le geste évident, et il est **nuisible** — mais seulement par le chemin « Reprendre », et
+> seulement après le premier appui. `ResumeButton()` appelle `ResetGlobalState()` **sans recharger la
+> scène** : le premier clic fonctionne (`Respawn()` passe avant), puis les objets restent vivants avec
+> `instance` à `null` pour le reste de la session — et rien ne les réarme, `instance = this` n'existant
+> que dans les neuf `Awake`, sans aucun `FindObjectOfType` dans `Assets/`. La mort suivante n'appelle
+> plus `OnPlayerDeath()` : **plus d'écran de fin**, `rb.simulated` reste à `false`, `Die` reste à
+> `true`. C'est un **soft-lock**, pas un blocage total — Échap rouvre le menu pause et « Menu
+> principal » reste atteignable. Les dégâts collatéraux débordent l'écran de fin : `PlayerLevel` ne
+> crédite plus d'XP, `BossManager` coupe `PostFX` et `ArenaTrigger`, `DialogueUI` rend `ForceClose()`
+> inopérant, et `PlayerHealth` figerait `peutAgir` à `false` dans `PlayerAttack`. Sur « Relancer » et
+> « Menu principal », la même remise à zéro serait **sans effet** : les objets y sont déjà détruits,
+> donc déjà « `null` » au sens d'Unity. Toute remise à zéro devrait passer par
+> `SceneManager.sceneUnloaded`, qui ne se déclenche que quand les objets meurent réellement.
+>
+> **Tranché** : `DontDestroyOnLoadScene` **reste tel quel** — gardé inerte et documenté comme tel,
+> à remplir le jour où une transition de scène devra conserver quelque chose (le passage du tuto au
+> monde, par exemple). Le script et ses deux appels ne sont pas retirés.
+
+**Vérifié en main** :
+
+- **Le ressenti de combat a été joué et validé par l'auteur** (2026-09-13). Les correctifs
+  d'attaque, d'esquive et de rebond ci-dessus, jusque-là vérifiés par lecture du code seulement,
+  le sont désormais manette en main — ainsi que la visée souris (§5).
+- **Le flux de mort a été rejoué et se comporte comme prévu** (2026-09-13, retour de l'auteur).
+  Les quatre scénarios qui étaient le point faible du chantier — tout le reste n'ayant été
+  vérifié que par lecture du code — sont passés en jeu :
+  1. mourir, cliquer « Reprendre » — le sprite repart en idle, le joueur se déplace ;
+  2. mourir pendant un dialogue, cliquer « Reprendre » — le joueur bouge et attaque, et la boîte
+     de dialogue n'est plus dessinée ;
+  3. Échap sur l'écran de fin — rien ne s'ouvre, les trois boutons restent cliquables ;
+  4. « Reprendre » collé au mob qui vient de tuer — pas de dégâts encaissés immédiatement.
+  Les correctifs du flux de mort ne reposent donc plus sur la seule lecture du code.
+
+- **Les trois chantiers suivants ont été joués et validés par l'auteur** (2026-09-13). Ils ne
+  reposent donc plus sur la seule lecture du code :
+
+  1. **La migration vers l'Input System.** Elle était bloquée par un redémarrage d'Unity — le
+     backend natif ne se charge qu'au démarrage de l'éditeur, et dans la session précédente la
+     sonde disait `clavier=NULL | souris=NULL | peripheriques=0`. Après redémarrage, les onze
+     sites fonctionnent : déplacement, esquive sur Espace, attaque au clic gauche, pause sur
+     Échap, `E`/`Espace` chez les sept PNJ, **le filtre de clic sur l'interface**, et les
+     **boutons des deux menus** — c'est ce dernier point qui manquait, et c'est la portée du
+     remplacement d'`EventSystem`.
+
+     Mesuré au banc avant la validation manuelle, sur deux exécutions complètes :
+     `IsPointerOverGameObject` distingue bien le HUD du monde, un clic sur le HUD ne déclenche
+     pas d'attaque (`timeAttack` reste à 0,00) et un clic dans le monde en déclenche une
+     (`timeAttack` monte à 0,50, soit `initialTimeAttack`). **Les deux moitiés comptent** : le
+     test du HUD seul passerait aussi si le filtre avalait *tous* les clics. Le banc a été
+     supprimé après usage — `Assets/` n'en contient plus une seule occurrence.
+
+  2. **Le fondu musical**, écouté et validé. Il n'était vérifié que par lecture du code, par la
+     recompilation et par les valeurs sérialisées — c'est-à-dire par tout sauf l'oreille, seul
+     juge en matière de son. Entrée dans l'arène : la piste de combat **monte** depuis le
+     silence pendant que l'ambiance s'efface (`fadeDuration: 1`), au lieu de sauter à plein
+     volume. Enchaînement de victoire validé aussi.
+
+  3. **Les correctifs d'interruption**, joués manette en main :
+     1. **esquive interrompue par un dialogue** — à la fermeture, le joueur est au repos,
+        mobile, capsule active, et le cooldown d'esquive est bien consommé ;
+     2. **attaque refusée une fois mort** — « Reprendre » ne rejoue pas l'animation d'attaque et
+        ne repart pas avec une hitbox armée ;
+     3. **esquive refusée une fois mort** — `Espace` sur l'écran de fin ne lance rien, et le
+        joueur revient sans invulnérabilité d'esquive par-dessus les i-frames de réapparition.
+
+**Changements de scène du 2026-09-13 (décisions de l'auteur)** :
+
+- **`LE SAGE` ne promet plus les flèches.** Sa cinquième réplique disait
+  `MARCHE AVEC Z Q S D — OU AVEC LES FLECHES.` Or les flèches n'ont **jamais** déplacé le
+  joueur : l'ancien code liait bien les flèches à l'axe `Horizontal`/`Vertical`, mais ne lisait
+  cet axe que derrière un `GetKey` sur `A` ou `D` — la migration a reproduit ce gate à
+  l'identique. Le texte est devenu `MARCHE AVEC Z Q S D OU AVEC LES FLECHES.`, sans tiret
+  cadratin. Décision : **corriger le texte**, pas brancher les flèches — c'est le seul correctif
+  qui ne déborde pas du chantier de migration, qui reproduisait le comportement existant.
+- **`autoStart` est à `0` sur les sept PNJ.** `LE SAGE` le portait à `1` avec un
+  `interactionRadius: 6.6`, et le joueur apparaît **dans** ce rayon : la conversation s'ouvrait
+  seule au lancement et le figeait jusqu'à `E`. Le Sage se comporte désormais comme les six
+  autres — on s'approche, on appuie sur `E`. Son `interactionRadius: 6.6` est conservé (les
+  autres sont à 2,7) : c'est un confort de portée, il ne déclenche plus rien tout seul.
+  `CLAUDE.md` décrivait `autoStart` comme voulu pour un tuto ; la règle reste vraie, elle ne
+  s'applique simplement pas à ce spawn-ci.
+
+> **Piège recontré — `set_component_properties` ment sur les tableaux.** Les deux changements
+> ci-dessus sont passés par le CLI. `autoStart`, un booléen, est passé du premier coup. La
+> réplique, elle, a demandé **quatre** appels : `set_component_properties` répondait
+> `"success": true` **et renvoyait dans sa réponse le tableau corrigé**, alors que ni la scène
+> en mémoire ni le disque ne changeaient. La route qui écrit est
+> `set_serialized_field --field "lines.Array.data[4]" --value "..."`, et le chemin exact se lit
+> avec `get_serialized_fields --component <Type>`. **Ne jamais croire la réponse d'une
+> écriture : relire.** C'est le même piège que `recompile` qui répond `up_to_date` (§7).
+> Deux dégâts collatéraux ont été causés puis réparés par ces essais : la sixième réplique
+> (« LA SOURCE EST AU NORD… ») avait été perdue, et l'apostrophe de « QUELQU'UN » mangée par le
+> JSON. Les deux sont restaurés et relus sur disque.
+
 **Non vérifié** :
 
-- **Le ressenti de combat n'a pas été joué.** Les quatre correctifs ci-dessus sont vérifiés par
-  lecture du code et par les valeurs sérialisées de la scène, **pas manette en main**. Personne
-  n'a encore lancé la scène depuis les changements.
+- *(rien pour l'instant)* — les chantiers A à D, la migration de l'Input System, le flux de mort
+  et les interruptions sont tous passés en main.
 
 **Nettoyage** :
 
+- **`Assets/Settings/InputManager.preset` est un orphelin** (54,3 Ko, 1 826 lignes). Il déclare
+  `m_Axes.Array.size: 30` et remplit les indices 0 à 29, alors que l'asset vivant
+  `ProjectSettings/InputManager.asset` en compte **18**. Son GUID (`d32a4a57bc95762439c2efe1c9c03c3a`)
+  n'apparaît **nulle part** dans `Assets/` ni `ProjectSettings/` : c'est un preset jamais appliqué.
+  Il est suivi par git. **Sans danger aujourd'hui** — rien ne le référence, et depuis la migration
+  plus rien ne lit les axes legacy — mais l'appliquer un jour remplacerait 18 axes par 30 sans
+  prévenir. À supprimer, ou à garder en le sachant.
 - `Assets/Scripts/Bounce.cs` n'est référencé par **aucune** scène ni prefab — code mort.
+- **Cinq scènes et prefabs de démonstration portent encore un `StandaloneInputModule`**, donc
+  restent liés au backend legacy : `Assets Market/Fantasy Wooden GUI Free/Scene/Demo.unity`,
+  `OArielG/2DSimpleUIPack/Examples/Scenes/Main-Menu-Example.unity` et son
+  `Examples/Prefabs/Canvas.prefab`, `SimplePixelUI/ExamleScene.unity`, `TextMesh Pro/Examples &
+  Extras/Scenes/12a - Text Interactions.unity`. **Aucun n'est dans `EditorBuildSettings`**, qui ne
+  liste que `Menu` et `Roguelike` : c'est inerte. C'est aussi la raison de garder
+  `activeInputHandler: 2` plutôt que « New » seul.
+- **`Assets/Scripts/MusicBoss.cs` supprimé** (2026-09-13). Son GUID (`b2bbc460…`) n'apparaissait
+  nulle part dans `Assets/` hors de son propre `.meta` — aucune scène, aucun prefab, et le nom
+  « MusicBoss » n'apparaissait que dans le fichier lui-même. Supprimé via `delete_asset` (le `.meta`
+  est parti avec), sans orphelin. C'était la seconde implémentation du fondu de `BossManager`, et
+  elle avait déjà divergé — la garder aurait condamné la prochaine correction musicale à être
+  écrite deux fois.
+- **Deux scènes de travail supprimées** (`Roguelike_Forest.unity`, `Menu_test.unity`, 2026-09-13).
+  Aucune des deux n'était dans `EditorBuildSettings` — qui ne liste que `Menu` et `Roguelike`,
+  seules scènes actives — et ni l'une ni l'autre ne contenait un seul système de jeu : une Grid,
+  deux Tilemaps, une caméra et un Canvas pour la première ; caméra, Canvas et EventSystem pour la
+  seconde. Supprimées via `delete_asset`, sans `.meta` orphelin.
+- `Assets/Scenes/SampleScene.unity` reste présent mais **désactivé du build** (`enabled: 0`) —
+  c'est la scène par défaut d'Unity, sans rapport avec le projet.
+- `Assets/Scenes/New Folder/` est un dossier **vide** — reste d'une création accidentelle.
 - `Assets/FOVMapping/` est un outil tiers dont la scène est désactivée du build.
 - Le client Unity Version Control n'est pas configuré, ce qui produit 4 erreurs console
   bruyantes et sans rapport avec le projet (`client.conf not found`).
@@ -379,6 +862,20 @@ unity command capture_game_view --width 1280 --height 720 --save_path <p>
 unity command editor_play
 unity command editor_stop
 ```
+
+> **Prouver qu'une modification est bien compilée.** `recompile` qui répond `up_to_date` ne suffit
+> pas : il dit que *cet* éditeur n'a rien à recompiler, pas que l'assembly chargé contient la
+> dernière écriture. Et le `target.port` de la réponse n'est pas une preuve non plus — plusieurs
+> éditeurs peuvent coexister sur ce projet. La sonde qui tranche compare les deux dates :
+>
+> ```bash
+> unity command eval 'var cs = Application.dataPath + "/Scripts/<Fichier>.cs"; var dll = System.IO.Path.GetFullPath(Application.dataPath + "/../Library/ScriptAssemblies/Assembly-CSharp.dll"); return "cs=" + System.IO.File.GetLastWriteTime(cs).ToString("o") + " | dll=" + System.IO.File.GetLastWriteTime(dll).ToString("o");' --format json
+> ```
+>
+> Si `dll` est **postérieur** à `cs`, l'assembly compilé contient la modification — la question est
+> close. Les scripts de jeu vont dans `Assembly-CSharp.dll`, ceux de `Assets/Editor/` dans
+> `Assembly-CSharp-Editor.dll`. C'est la méthode à préférer à « quelle version tourne ? », qui peut
+> coûter plusieurs appels bloqués sans jamais répondre.
 
 > Les chemins passés à `--save_path` sont résolus **sous `Assets/`** (racine d'authoring).
 > Capturer dans `Assets/` crée donc de vrais dossiers dans le projet — les supprimer après
