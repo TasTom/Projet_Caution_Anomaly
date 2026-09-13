@@ -126,3 +126,13 @@ InitTestScene*.unity*
 # Client Unity Version Control : configuration locale de la machine,
 # jamais partagee entre postes.
 /.plastic/
+
+# Reglages locaux des outils — editeur, assistants, IDE. Ce sont des
+# preferences de poste : elles ne decrivent pas le jeu et n'ont rien a faire
+# dans l'historique partage. `.claude/settings.json` en particulier a ete
+# commite par erreur une fois ; cette regle l'empeche de revenir.
+/.claude/
+/.github/
+/.vscode/
+/.idea/
+/.vs/
