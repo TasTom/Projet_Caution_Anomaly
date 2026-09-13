@@ -1,0 +1,127 @@
+using UnityEngine;
+
+/// <summary>
+/// Personnage non joueur avec qui le joueur peut parler.
+///
+/// Quand le joueur entre dans le rayon d'interaction, une invite "[E] PARLER" apparait.
+/// Appuyer sur E ouvre la boite de dialogue (voir DialogueUI).
+///
+/// Le PNJ peut aussi afficher un message automatique la premiere fois qu'on l'approche,
+/// utile pour un tutoriel ou le joueur ne pense pas forcement a appuyer sur E.
+/// </summary>
+[RequireComponent(typeof(Collider2D))]
+public class NpcDialogue : MonoBehaviour
+{
+    [Header("Identite")]
+    [Tooltip("Nom affiche en haut de la boite de dialogue.")]
+    public string npcName = "VILLAGEOIS";
+
+    [Tooltip("Lignes de dialogue, affichees une par une.")]
+    [TextArea(2, 6)]
+    public string[] lines;
+
+    [Header("Interaction")]
+    [Tooltip("Distance a laquelle le joueur peut parler au PNJ.")]
+    public float interactionRadius = 2.5f;
+
+    [Tooltip("Touche pour parler.")]
+    public KeyCode talkKey = KeyCode.E;
+
+    [Tooltip("Affiche automatiquement le dialogue la premiere fois que le joueur approche.")]
+    public bool autoStart = false;
+
+    [Header("Habillage")]
+    [Tooltip("Objet contenant l'invite '[E] PARLER'. Cree automatiquement si vide.")]
+    public GameObject promptObject;
+
+    /// <summary>Vrai quand une conversation est en cours.</summary>
+    public static NpcDialogue ActiveNpc { get; private set; }
+
+    private bool playerInRange;
+    private bool hasAutoStarted;
+
+    private void Reset()
+    {
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null)
+        {
+            col.isTrigger = true;
+        }
+    }
+
+    private void Update()
+    {
+        if (DialogueUI.IsOpen)
+        {
+            // Un dialogue est en cours : plus d'invite et on n'ecoute pas la touche.
+            SetPromptVisible(false);
+            return;
+        }
+
+        SetPromptVisible(playerInRange);
+
+        if (playerInRange && Input.GetKeyDown(talkKey))
+        {
+            Talk();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (ActiveNpc == this)
+        {
+            ActiveNpc = null;
+        }
+    }
+
+    /// <summary>
+    /// Ouvre la conversation avec ce PNJ.
+    /// </summary>
+    public void Talk()
+    {
+        if (lines == null || lines.Length == 0)
+        {
+            return;
+        }
+
+        DialogueUI.Open(npcName, lines);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collider)
+    {
+        if (!collider.CompareTag("Player"))
+        {
+            return;
+        }
+
+        playerInRange = true;
+        ActiveNpc = this;
+
+        if (autoStart && !hasAutoStarted && !DialogueUI.IsOpen)
+        {
+            hasAutoStarted = true;
+            Talk();
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collider)
+    {
+        if (collider.CompareTag("Player"))
+        {
+            playerInRange = false;
+
+            if (ActiveNpc == this)
+            {
+                ActiveNpc = null;
+            }
+        }
+    }
+
+    private void SetPromptVisible(bool visible)
+    {
+        if (promptObject != null && promptObject.activeSelf != visible)
+        {
+            promptObject.SetActive(visible);
+        }
+    }
+}

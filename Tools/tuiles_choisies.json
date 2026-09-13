@@ -1,0 +1,68 @@
+{
+ "base_pierre": "TX Tileset Stone Ground_11",
+ "base_herbe": "TX Tileset Grass Flower 2",
+ "bords": {
+  "bas": [
+   "TX Tileset Stone Ground_1",
+   "TX Tileset Stone Ground_12",
+   "TX Tileset Stone Ground_13",
+   "TX Tileset Stone Ground_44",
+   "TX Tileset Stone Ground_48"
+  ],
+  "gauche": [
+   "TX Tileset Stone Ground_10",
+   "TX Tileset Stone Ground_14",
+   "TX Tileset Stone Ground_37",
+   "TX Tileset Stone Ground_40",
+   "TX Tileset Stone Ground_6"
+  ],
+  "droite": [
+   "TX Tileset Stone Ground_15",
+   "TX Tileset Stone Ground_38",
+   "TX Tileset Stone Ground_42",
+   "TX Tileset Stone Ground_7",
+   "TX Tileset Stone Ground_8"
+  ],
+  "haut": [
+   "TX Tileset Stone Ground_17",
+   "TX Tileset Stone Ground_34",
+   "TX Tileset Stone Ground_36",
+   "TX Tileset Stone Ground_4",
+   "TX Tileset Stone Ground_5"
+  ]
+ },
+ "coins": {
+  "gauche,haut": [
+   "TX Tileset Stone Ground_33"
+  ],
+  "droite,haut": [
+   "TX Tileset Stone Ground_35"
+  ],
+  "bas,gauche": [
+   "TX Tileset Stone Ground_43",
+   "TX Tileset Stone Ground_47"
+  ],
+  "bas,droite": [
+   "TX Tileset Stone Ground_45",
+   "TX Tileset Stone Ground_49"
+  ]
+ },
+ "herbe_decors": [
+  "TX Tileset Grass Flower 2",
+  "TX Tileset Grass Flower 3",
+  "TX Tileset Grass Pavement 0",
+  "TX Tileset Grass Pavement 1",
+  "TX Tileset Grass Pavement 2",
+  "TX Tileset Grass Pavement 3",
+  "TX Tileset Grass Pavement 4",
+  "TX Tileset Grass Pavement 5",
+  "TX Tileset Grass Pavement 6",
+  "TX Tileset Grass Pavement 7",
+  "TX Tileset Grass_34",
+  "TX Tileset Grass_35",
+  "TX Tileset Grass_36",
+  "TX Tileset Grass_37",
+  "TX Tileset Grass_38",
+  "TX Tileset Grass_42"
+ ]
+}

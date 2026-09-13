@@ -1,0 +1,500 @@
+{
+ "TX Tileset Grass Flower 2": {
+  "rapport_lisere": 0.979,
+  "couture": 0.0,
+  "ecart_type": 10.35,
+  "luminance": 107.4
+ },
+ "TX Tileset Grass Flower 3": {
+  "rapport_lisere": 1.0,
+  "couture": 0.0,
+  "ecart_type": 6.37,
+  "luminance": 106.6
+ },
+ "TX Tileset Grass Pavement 0": {
+  "rapport_lisere": 0.905,
+  "couture": 6.74,
+  "ecart_type": 11.85,
+  "luminance": 122.1
+ },
+ "TX Tileset Grass Pavement 1": {
+  "rapport_lisere": 0.909,
+  "couture": 6.96,
+  "ecart_type": 11.85,
+  "luminance": 121.8
+ },
+ "TX Tileset Grass Pavement 2": {
+  "rapport_lisere": 0.947,
+  "couture": 7.49,
+  "ecart_type": 11.12,
+  "luminance": 120.1
+ },
+ "TX Tileset Grass Pavement 3": {
+  "rapport_lisere": 0.924,
+  "couture": 9.19,
+  "ecart_type": 12.49,
+  "luminance": 121.7
+ },
+ "TX Tileset Grass Pavement 4": {
+  "rapport_lisere": 0.927,
+  "couture": 8.8,
+  "ecart_type": 12.49,
+  "luminance": 121.1
+ },
+ "TX Tileset Grass Pavement 5": {
+  "rapport_lisere": 0.915,
+  "couture": 5.99,
+  "ecart_type": 11.71,
+  "luminance": 118.5
+ },
+ "TX Tileset Grass Pavement 6": {
+  "rapport_lisere": 1.008,
+  "couture": 6.68,
+  "ecart_type": 12.16,
+  "luminance": 114.9
+ },
+ "TX Tileset Grass Pavement 7": {
+  "rapport_lisere": 1.013,
+  "couture": 8.8,
+  "ecart_type": 12.84,
+  "luminance": 116.1
+ },
+ "TX Tileset Grass_34": {
+  "rapport_lisere": 0.952,
+  "couture": 5.06,
+  "ecart_type": 12.87,
+  "luminance": 115.0
+ },
+ "TX Tileset Grass_35": {
+  "rapport_lisere": 0.963,
+  "couture": 3.75,
+  "ecart_type": 10.4,
+  "luminance": 112.8
+ },
+ "TX Tileset Grass_36": {
+  "rapport_lisere": 0.92,
+  "couture": 0.0,
+  "ecart_type": 12.17,
+  "luminance": 114.3
+ },
+ "TX Tileset Grass_37": {
+  "rapport_lisere": 0.926,
+  "couture": 0.0,
+  "ecart_type": 11.13,
+  "luminance": 113.4
+ },
+ "TX Tileset Grass_38": {
+  "rapport_lisere": 0.931,
+  "couture": 0.64,
+  "ecart_type": 11.76,
+  "luminance": 113.6
+ },
+ "TX Tileset Grass_39": {
+  "rapport_lisere": 0.925,
+  "couture": 0.0,
+  "ecart_type": 11.09,
+  "luminance": 112.4
+ },
+ "TX Tileset Grass_42": {
+  "rapport_lisere": 0.952,
+  "couture": 2.18,
+  "ecart_type": 10.29,
+  "luminance": 112.5
+ },
+ "TX Tileset Grass_43": {
+  "rapport_lisere": 0.943,
+  "couture": 3.75,
+  "ecart_type": 12.35,
+  "luminance": 114.3
+ },
+ "TX Tileset Grass_44": {
+  "rapport_lisere": 0.984,
+  "couture": 7.49,
+  "ecart_type": 11.13,
+  "luminance": 113.7
+ },
+ "TX Tileset Grass_45": {
+  "rapport_lisere": 1.009,
+  "couture": 8.05,
+  "ecart_type": 12.15,
+  "luminance": 113.9
+ },
+ "TX Tileset Grass_46": {
+  "rapport_lisere": 1.018,
+  "couture": 6.85,
+  "ecart_type": 10.84,
+  "luminance": 112.8
+ },
+ "TX Tileset Grass_47": {
+  "rapport_lisere": 1.001,
+  "couture": 8.05,
+  "ecart_type": 11.54,
+  "luminance": 112.2
+ },
+ "TX Tileset Grass_50": {
+  "rapport_lisere": 0.951,
+  "couture": 3.86,
+  "ecart_type": 11.06,
+  "luminance": 113.1
+ },
+ "TX Tileset Grass_51": {
+  "rapport_lisere": 0.958,
+  "couture": 2.52,
+  "ecart_type": 10.12,
+  "luminance": 112.5
+ },
+ "TX Tileset Grass_53": {
+  "rapport_lisere": 0.99,
+  "couture": 3.32,
+  "ecart_type": 8.72,
+  "luminance": 109.6
+ },
+ "TX Tileset Grass_54": {
+  "rapport_lisere": 0.959,
+  "couture": 0.0,
+  "ecart_type": 8.62,
+  "luminance": 109.6
+ },
+ "TX Tileset Grass_55": {
+  "rapport_lisere": 0.965,
+  "couture": 0.09,
+  "ecart_type": 8.69,
+  "luminance": 109.7
+ },
+ "TX Tileset Grass_58": {
+  "rapport_lisere": 0.995,
+  "couture": 3.0,
+  "ecart_type": 7.56,
+  "luminance": 108.8
+ },
+ "TX Tileset Grass_59": {
+  "rapport_lisere": 0.951,
+  "couture": 5.06,
+  "ecart_type": 12.71,
+  "luminance": 114.0
+ },
+ "TX Tileset Grass_60": {
+  "rapport_lisere": 0.944,
+  "couture": 3.75,
+  "ecart_type": 11.52,
+  "luminance": 115.9
+ },
+ "TX Tileset Grass_61": {
+  "rapport_lisere": 0.936,
+  "couture": 3.66,
+  "ecart_type": 13.06,
+  "luminance": 116.8
+ },
+ "TX Tileset Grass_62": {
+  "rapport_lisere": 1.088,
+  "couture": 18.64,
+  "ecart_type": 14.67,
+  "luminance": 107.3
+ },
+ "TX Tileset Grass_63": {
+  "rapport_lisere": 1.088,
+  "couture": 18.64,
+  "ecart_type": 14.67,
+  "luminance": 107.3
+ },
+ "TX Tileset Stone Ground_0": {
+  "rapport_lisere": 0.767,
+  "couture": 57.69,
+  "ecart_type": 15.83,
+  "luminance": 128.5
+ },
+ "TX Tileset Stone Ground_1": {
+  "rapport_lisere": 0.89,
+  "couture": 27.49,
+  "ecart_type": 9.55,
+  "luminance": 130.5
+ },
+ "TX Tileset Stone Ground_10": {
+  "rapport_lisere": 0.874,
+  "couture": 29.74,
+  "ecart_type": 13.86,
+  "luminance": 128.6
+ },
+ "TX Tileset Stone Ground_11": {
+  "rapport_lisere": 0.739,
+  "couture": 3.28,
+  "ecart_type": 18.22,
+  "luminance": 125.8
+ },
+ "TX Tileset Stone Ground_12": {
+  "rapport_lisere": 0.967,
+  "couture": 3.79,
+  "ecart_type": 6.03,
+  "luminance": 132.1
+ },
+ "TX Tileset Stone Ground_13": {
+  "rapport_lisere": 0.852,
+  "couture": 29.29,
+  "ecart_type": 12.69,
+  "luminance": 129.8
+ },
+ "TX Tileset Stone Ground_14": {
+  "rapport_lisere": 0.955,
+  "couture": 0.38,
+  "ecart_type": 6.57,
+  "luminance": 131.8
+ },
+ "TX Tileset Stone Ground_15": {
+  "rapport_lisere": 0.853,
+  "couture": 27.89,
+  "ecart_type": 14.48,
+  "luminance": 128.8
+ },
+ "TX Tileset Stone Ground_16": {
+  "rapport_lisere": 0.743,
+  "couture": 66.86,
+  "ecart_type": 18.57,
+  "luminance": 127.7
+ },
+ "TX Tileset Stone Ground_17": {
+  "rapport_lisere": 0.852,
+  "couture": 36.11,
+  "ecart_type": 13.34,
+  "luminance": 129.2
+ },
+ "TX Tileset Stone Ground_18": {
+  "rapport_lisere": 0.765,
+  "couture": 72.63,
+  "ecart_type": 19.98,
+  "luminance": 127.0
+ },
+ "TX Tileset Stone Ground_19": {
+  "rapport_lisere": 0.681,
+  "couture": 42.31,
+  "ecart_type": 24.47,
+  "luminance": 125.4
+ },
+ "TX Tileset Stone Ground_2": {
+  "rapport_lisere": 0.777,
+  "couture": 61.13,
+  "ecart_type": 18.76,
+  "luminance": 127.6
+ },
+ "TX Tileset Stone Ground_20": {
+  "rapport_lisere": 0.968,
+  "couture": 4.12,
+  "ecart_type": 5.67,
+  "luminance": 132.0
+ },
+ "TX Tileset Stone Ground_21": {
+  "rapport_lisere": 0.766,
+  "couture": 71.44,
+  "ecart_type": 19.45,
+  "luminance": 128.2
+ },
+ "TX Tileset Stone Ground_22": {
+  "rapport_lisere": 0.829,
+  "couture": 32.72,
+  "ecart_type": 13.86,
+  "luminance": 129.1
+ },
+ "TX Tileset Stone Ground_23": {
+  "rapport_lisere": 0.74,
+  "couture": 65.49,
+  "ecart_type": 19.71,
+  "luminance": 126.5
+ },
+ "TX Tileset Stone Ground_24": {
+  "rapport_lisere": 0.621,
+  "couture": 38.66,
+  "ecart_type": 21.62,
+  "luminance": 126.0
+ },
+ "TX Tileset Stone Ground_25": {
+  "rapport_lisere": 0.735,
+  "couture": 7.53,
+  "ecart_type": 16.49,
+  "luminance": 127.3
+ },
+ "TX Tileset Stone Ground_26": {
+  "rapport_lisere": 0.657,
+  "couture": 45.43,
+  "ecart_type": 23.1,
+  "luminance": 125.1
+ },
+ "TX Tileset Stone Ground_27": {
+  "rapport_lisere": 0.577,
+  "couture": 14.05,
+  "ecart_type": 26.67,
+  "luminance": 123.5
+ },
+ "TX Tileset Stone Ground_28": {
+  "rapport_lisere": 0.968,
+  "couture": 4.83,
+  "ecart_type": 5.03,
+  "luminance": 131.9
+ },
+ "TX Tileset Stone Ground_29": {
+  "rapport_lisere": 0.977,
+  "couture": 4.82,
+  "ecart_type": 5.56,
+  "luminance": 132.2
+ },
+ "TX Tileset Stone Ground_3": {
+  "rapport_lisere": 0.65,
+  "couture": 35.69,
+  "ecart_type": 22.52,
+  "luminance": 125.1
+ },
+ "TX Tileset Stone Ground_30": {
+  "rapport_lisere": 0.976,
+  "couture": 3.62,
+  "ecart_type": 5.0,
+  "luminance": 132.0
+ },
+ "TX Tileset Stone Ground_31": {
+  "rapport_lisere": 0.957,
+  "couture": 0.96,
+  "ecart_type": 6.69,
+  "luminance": 132.0
+ },
+ "TX Tileset Stone Ground_32": {
+  "rapport_lisere": 0.979,
+  "couture": 3.14,
+  "ecart_type": 4.06,
+  "luminance": 132.0
+ },
+ "TX Tileset Stone Ground_33": {
+  "rapport_lisere": 0.989,
+  "couture": 5.17,
+  "ecart_type": 4.56,
+  "luminance": 132.2
+ },
+ "TX Tileset Stone Ground_34": {
+  "rapport_lisere": 0.856,
+  "couture": 36.35,
+  "ecart_type": 13.68,
+  "luminance": 129.8
+ },
+ "TX Tileset Stone Ground_35": {
+  "rapport_lisere": 0.99,
+  "couture": 4.86,
+  "ecart_type": 4.44,
+  "luminance": 132.3
+ },
+ "TX Tileset Stone Ground_36": {
+  "rapport_lisere": 0.979,
+  "couture": 4.41,
+  "ecart_type": 3.72,
+  "luminance": 132.0
+ },
+ "TX Tileset Stone Ground_37": {
+  "rapport_lisere": 0.848,
+  "couture": 36.31,
+  "ecart_type": 15.72,
+  "luminance": 128.6
+ },
+ "TX Tileset Stone Ground_38": {
+  "rapport_lisere": 0.853,
+  "couture": 36.52,
+  "ecart_type": 13.79,
+  "luminance": 129.5
+ },
+ "TX Tileset Stone Ground_39": {
+  "rapport_lisere": 0.876,
+  "couture": 28.02,
+  "ecart_type": 10.44,
+  "luminance": 130.5
+ },
+ "TX Tileset Stone Ground_4": {
+  "rapport_lisere": 0.966,
+  "couture": 3.59,
+  "ecart_type": 6.22,
+  "luminance": 132.0
+ },
+ "TX Tileset Stone Ground_40": {
+  "rapport_lisere": 0.879,
+  "couture": 28.74,
+  "ecart_type": 10.34,
+  "luminance": 130.8
+ },
+ "TX Tileset Stone Ground_41": {
+  "rapport_lisere": 0.861,
+  "couture": 32.14,
+  "ecart_type": 12.6,
+  "luminance": 129.7
+ },
+ "TX Tileset Stone Ground_42": {
+  "rapport_lisere": 0.864,
+  "couture": 30.79,
+  "ecart_type": 14.24,
+  "luminance": 128.9
+ },
+ "TX Tileset Stone Ground_43": {
+  "rapport_lisere": 0.988,
+  "couture": 4.32,
+  "ecart_type": 3.32,
+  "luminance": 132.3
+ },
+ "TX Tileset Stone Ground_44": {
+  "rapport_lisere": 0.856,
+  "couture": 36.41,
+  "ecart_type": 12.62,
+  "luminance": 130.1
+ },
+ "TX Tileset Stone Ground_45": {
+  "rapport_lisere": 0.99,
+  "couture": 3.9,
+  "ecart_type": 2.89,
+  "luminance": 132.3
+ },
+ "TX Tileset Stone Ground_46": {
+  "rapport_lisere": 0.841,
+  "couture": 35.43,
+  "ecart_type": 13.78,
+  "luminance": 129.4
+ },
+ "TX Tileset Stone Ground_47": {
+  "rapport_lisere": 0.843,
+  "couture": 35.85,
+  "ecart_type": 13.63,
+  "luminance": 129.3
+ },
+ "TX Tileset Stone Ground_48": {
+  "rapport_lisere": 0.863,
+  "couture": 32.52,
+  "ecart_type": 12.17,
+  "luminance": 129.7
+ },
+ "TX Tileset Stone Ground_49": {
+  "rapport_lisere": 0.864,
+  "couture": 30.86,
+  "ecart_type": 14.11,
+  "luminance": 128.6
+ },
+ "TX Tileset Stone Ground_5": {
+  "rapport_lisere": 0.776,
+  "couture": 56.9,
+  "ecart_type": 17.24,
+  "luminance": 128.8
+ },
+ "TX Tileset Stone Ground_6": {
+  "rapport_lisere": 0.861,
+  "couture": 25.3,
+  "ecart_type": 11.0,
+  "luminance": 130.4
+ },
+ "TX Tileset Stone Ground_7": {
+  "rapport_lisere": 0.746,
+  "couture": 57.61,
+  "ecart_type": 18.47,
+  "luminance": 127.2
+ },
+ "TX Tileset Stone Ground_8": {
+  "rapport_lisere": 0.874,
+  "couture": 30.64,
+  "ecart_type": 11.91,
+  "luminance": 129.5
+ },
+ "TX Tileset Stone Ground_9": {
+  "rapport_lisere": 1.0,
+  "couture": 0.0,
+  "ecart_type": 0.0,
+  "luminance": 132.2
+ }
+}

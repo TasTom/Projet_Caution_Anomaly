@@ -1,0 +1,178 @@
+using System.Collections;
+using UnityEngine;
+
+/// <summary>
+/// Gere l'affrontement final : musique du boss puis victoire.
+///
+/// Remplace l'ancien systeme ou la victoire se declenchait en marchant dans une zone,
+/// ce qui permettait de "gagner" sans jamais affronter les boss.
+///
+/// Deroulement :
+///  1. le joueur entre dans l'arene  -> musique de boss (fondu enchaine)
+///  2. les deux boss meurent         -> musique de victoire + message
+/// </summary>
+public class BossManager : MonoBehaviour
+{
+    [Header("Boss a vaincre")]
+    [Tooltip("Tous ces boss doivent mourir pour declencher la victoire.")]
+    public MobHealth[] bosses;
+
+    [Header("Musiques")]
+    [Tooltip("Musique d'ambiance, jouee au depart et arretee pendant le combat.")]
+    public AudioSource ambientMusic;
+
+    [Tooltip("Musique du combat, lancee a l'entree dans l'arene.")]
+    public AudioSource bossMusic;
+
+    [Tooltip("Musique jouee une fois les boss vaincus.")]
+    public AudioSource victoryMusic;
+
+    [Header("Messages")]
+    [Tooltip("Message affiche a l'entree dans l'arene.")]
+    [TextArea]
+    public string arenaMessage = "";
+
+    [Tooltip("Message affiche une fois les boss vaincus.")]
+    [TextArea]
+    public string victoryMessage = "ANOMALIE NEUTRALISEE";
+
+    [Tooltip("Duree du fondu entre deux musiques, en secondes.")]
+    public float fadeDuration = 1f;
+
+    public static BossManager instance;
+
+    /// <summary>Vrai une fois les boss vaincus.</summary>
+    public bool IsVictory { get; private set; }
+
+    private bool fightStarted;
+    private bool victoryStarted;
+
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            return;
+        }
+
+        instance = this;
+    }
+
+    private void Start()
+    {
+        if (bosses == null || bosses.Length == 0)
+        {
+            Debug.LogWarning("BossManager : aucun boss assigne, la victoire ne sera jamais declenchee.");
+        }
+    }
+
+    private void Update()
+    {
+        if (victoryStarted || bosses == null || bosses.Length == 0)
+        {
+            return;
+        }
+
+        // Le combat demarre aussi des qu'un boss est touche : si le joueur contourne la
+        // barre d'entree de l'arene, la musique doit quand meme se lancer.
+        if (!fightStarted)
+        {
+            foreach (var boss in bosses)
+            {
+                if (boss != null && boss.currentHealth < boss.maxHealth)
+                {
+                    StartFight();
+                    break;
+                }
+            }
+        }
+
+        // Detection de la mort des boss. Simple et robuste : deux boss, un test par frame.
+        foreach (var boss in bosses)
+        {
+            if (boss != null && boss.currentHealth > 0f)
+            {
+                return; // il reste un boss en vie
+            }
+        }
+
+        Victory();
+    }
+
+    /// <summary>
+    /// Lance le combat : a appeler depuis la zone d'entree de l'arene.
+    /// </summary>
+    public void StartFight()
+    {
+        if (fightStarted || IsVictory)
+        {
+            return;
+        }
+
+        fightStarted = true;
+
+        if (!string.IsNullOrEmpty(arenaMessage))
+        {
+            MessageDisplay.Show(arenaMessage, 3f);
+        }
+
+        StartCoroutine(Crossfade(bossMusic, ambientMusic));
+    }
+
+    private void Victory()
+    {
+        victoryStarted = true;
+        IsVictory = true;
+
+        if (!string.IsNullOrEmpty(victoryMessage))
+        {
+            MessageDisplay.Show(victoryMessage, 5f);
+        }
+
+        AudioSource playing = fightStarted ? bossMusic : ambientMusic;
+        StartCoroutine(Crossfade(victoryMusic, playing));
+    }
+
+    /// <summary>
+    /// Fait monter <paramref name="fadeIn"/> et descendre <paramref name="fadeOut"/>.
+    /// Utilise le temps non echelle pour continuer meme en pause.
+    /// </summary>
+    private IEnumerator Crossfade(AudioSource fadeIn, AudioSource fadeOut)
+    {
+        if (fadeIn == null && fadeOut == null)
+        {
+            yield break;
+        }
+
+        float startIn = fadeIn != null ? fadeIn.volume : 0f;
+        float startOut = fadeOut != null ? fadeOut.volume : 0f;
+
+        if (fadeIn != null)
+        {
+            fadeIn.volume = 0f;
+            if (!fadeIn.isPlaying)
+            {
+                fadeIn.Play();
+            }
+        }
+
+        if (fadeDuration > 0f)
+        {
+            float elapsed = 0f;
+            while (elapsed < fadeDuration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / fadeDuration);
+                if (fadeIn != null) fadeIn.volume = Mathf.Lerp(startIn, 1f, t);
+                if (fadeOut != null) fadeOut.volume = Mathf.Lerp(startOut, 0f, t);
+                yield return null;
+            }
+        }
+
+        if (fadeIn != null) fadeIn.volume = 1f;
+        if (fadeOut != null)
+        {
+            fadeOut.volume = 0f;
+            fadeOut.Stop();
+        }
+    }
+}

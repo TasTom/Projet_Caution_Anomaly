@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - Mob
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - Sol
+  - Mur
+  - Props
+  - Props_Solide
+  - Player
+  - Shadow
+  - Mob
+  - Ombre_Mob
+  - UI
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Sol
+    uniqueID: 3917441817
+    locked: 0
+  - name: Mur
+    uniqueID: 865434253
+    locked: 0
+  - name: Props
+    uniqueID: 3455906429
+    locked: 0
+  - name: Props_Solide
+    uniqueID: 3615454363
+    locked: 0
+  - name: Ombre_Mob
+    uniqueID: 605300587
+    locked: 0
+  - name: Mobs
+    uniqueID: 3924536613
+    locked: 0
+  - name: UI
+    uniqueID: 3431877393
+    locked: 0
+  - name: Player
+    uniqueID: 3567613721
+    locked: 0
+  - name: Shadow
+    uniqueID: 917492119
+    locked: 0

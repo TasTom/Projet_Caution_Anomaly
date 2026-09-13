@@ -1,0 +1,2510 @@
+{
+ "TX Tileset Grass 0": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 0.asset",
+  "sprite": "TX Tileset Grass 0",
+  "rect": [
+   0,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.656,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.73,
+   "coin_bd": 0.86,
+   "centre": 0.132
+  }
+ },
+ "TX Tileset Grass 1": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 1.asset",
+  "sprite": "TX Tileset Grass 1",
+  "rect": [
+   32,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.75,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.86,
+   "centre": 0.194
+  }
+ },
+ "TX Tileset Grass 10": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 10.asset",
+  "sprite": "TX Tileset Grass 10",
+  "rect": [
+   64,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.219,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.56,
+   "centre": 0.368
+  }
+ },
+ "TX Tileset Grass 11": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 11.asset",
+  "sprite": "TX Tileset Grass 11",
+  "rect": [
+   96,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.375,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.0,
+   "centre": 0.368
+  }
+ },
+ "TX Tileset Grass 12": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 12.asset",
+  "sprite": "TX Tileset Grass 12",
+  "rect": [
+   0,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.75,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.86,
+   "centre": 0.736
+  }
+ },
+ "TX Tileset Grass 13": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 13.asset",
+  "sprite": "TX Tileset Grass 13",
+  "rect": [
+   32,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.75,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.83,
+   "coin_bd": 0.86,
+   "centre": 0.653
+  }
+ },
+ "TX Tileset Grass 14": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 14.asset",
+  "sprite": "TX Tileset Grass 14",
+  "rect": [
+   64,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.375,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.86,
+   "centre": 0.368
+  }
+ },
+ "TX Tileset Grass 15": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 15.asset",
+  "sprite": "TX Tileset Grass 15",
+  "rect": [
+   96,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.375,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.0,
+   "centre": 0.368
+  }
+ },
+ "TX Tileset Grass 2": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 2.asset",
+  "sprite": "TX Tileset Grass 2",
+  "rect": [
+   64,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.375,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.86,
+   "centre": 0.146
+  }
+ },
+ "TX Tileset Grass 3": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 3.asset",
+  "sprite": "TX Tileset Grass 3",
+  "rect": [
+   96,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.375,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.0,
+   "centre": 0.368
+  }
+ },
+ "TX Tileset Grass 4": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 4.asset",
+  "sprite": "TX Tileset Grass 4",
+  "rect": [
+   0,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.75,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.86,
+   "centre": 0.715
+  }
+ },
+ "TX Tileset Grass 5": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 5.asset",
+  "sprite": "TX Tileset Grass 5",
+  "rect": [
+   32,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.656,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.69,
+   "coin_bd": 0.86,
+   "centre": 0.715
+  }
+ },
+ "TX Tileset Grass 6": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 6.asset",
+  "sprite": "TX Tileset Grass 6",
+  "rect": [
+   64,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.375,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.86,
+   "centre": 0.368
+  }
+ },
+ "TX Tileset Grass 7": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 7.asset",
+  "sprite": "TX Tileset Grass 7",
+  "rect": [
+   96,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.219,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.0,
+   "centre": 0.34
+  }
+ },
+ "TX Tileset Grass 8": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 8.asset",
+  "sprite": "TX Tileset Grass 8",
+  "rect": [
+   0,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.75,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.83,
+   "centre": 0.535
+  }
+ },
+ "TX Tileset Grass 9": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 9.asset",
+  "sprite": "TX Tileset Grass 9",
+  "rect": [
+   32,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.75,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.86,
+   "centre": 0.667
+  }
+ },
+ "TX Tileset Grass Flower 0": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 0.asset",
+  "sprite": "TX Tileset Grass Flower 0",
+  "rect": [
+   128,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.375,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.86,
+   "centre": 0.431
+  }
+ },
+ "TX Tileset Grass Flower 1": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 1.asset",
+  "sprite": "TX Tileset Grass Flower 1",
+  "rect": [
+   160,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.25,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.47,
+   "coin_bd": 0.0,
+   "centre": 0.417
+  }
+ },
+ "TX Tileset Grass Flower 10": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 10.asset",
+  "sprite": "TX Tileset Grass Flower 10",
+  "rect": [
+   192,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.656,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.86,
+   "centre": 0.118
+  }
+ },
+ "TX Tileset Grass Flower 11": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 11.asset",
+  "sprite": "TX Tileset Grass Flower 11",
+  "rect": [
+   224,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.75,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.86,
+   "centre": 0.167
+  }
+ },
+ "TX Tileset Grass Flower 12": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 12.asset",
+  "sprite": "TX Tileset Grass Flower 12",
+  "rect": [
+   128,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.403
+  }
+ },
+ "TX Tileset Grass Flower 13": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 13.asset",
+  "sprite": "TX Tileset Grass Flower 13",
+  "rect": [
+   160,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.403
+  }
+ },
+ "TX Tileset Grass Flower 14": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 14.asset",
+  "sprite": "TX Tileset Grass Flower 14",
+  "rect": [
+   192,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.326
+  }
+ },
+ "TX Tileset Grass Flower 15": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 15.asset",
+  "sprite": "TX Tileset Grass Flower 15",
+  "rect": [
+   224,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.403
+  }
+ },
+ "TX Tileset Grass Flower 2": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 2.asset",
+  "sprite": "TX Tileset Grass Flower 2",
+  "rect": [
+   192,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass Flower 3": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 3.asset",
+  "sprite": "TX Tileset Grass Flower 3",
+  "rect": [
+   224,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass Flower 4": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 4.asset",
+  "sprite": "TX Tileset Grass Flower 4",
+  "rect": [
+   128,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.375,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.0,
+   "centre": 0.16
+  }
+ },
+ "TX Tileset Grass Flower 5": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 5.asset",
+  "sprite": "TX Tileset Grass Flower 5",
+  "rect": [
+   160,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.312,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.86,
+   "centre": 0.167
+  }
+ },
+ "TX Tileset Grass Flower 6": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 6.asset",
+  "sprite": "TX Tileset Grass Flower 6",
+  "rect": [
+   192,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.201
+  }
+ },
+ "TX Tileset Grass Flower 7": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 7.asset",
+  "sprite": "TX Tileset Grass Flower 7",
+  "rect": [
+   224,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.188
+  }
+ },
+ "TX Tileset Grass Flower 8": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 8.asset",
+  "sprite": "TX Tileset Grass Flower 8",
+  "rect": [
+   128,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.75,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.86,
+   "centre": 0.333
+  }
+ },
+ "TX Tileset Grass Flower 9": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 9.asset",
+  "sprite": "TX Tileset Grass Flower 9",
+  "rect": [
+   160,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.75,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.86,
+   "coin_bd": 0.86,
+   "centre": 0.181
+  }
+ },
+ "TX Tileset Grass Pavement 0": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 0.asset",
+  "sprite": "TX Tileset Grass Pavement 0",
+  "rect": [
+   0,
+   96,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass Pavement 1": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 1.asset",
+  "sprite": "TX Tileset Grass Pavement 1",
+  "rect": [
+   32,
+   96,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass Pavement 2": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 2.asset",
+  "sprite": "TX Tileset Grass Pavement 2",
+  "rect": [
+   0,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass Pavement 3": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 3.asset",
+  "sprite": "TX Tileset Grass Pavement 3",
+  "rect": [
+   32,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass Pavement 4": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 4.asset",
+  "sprite": "TX Tileset Grass Pavement 4",
+  "rect": [
+   0,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass Pavement 5": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 5.asset",
+  "sprite": "TX Tileset Grass Pavement 5",
+  "rect": [
+   32,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass Pavement 6": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 6.asset",
+  "sprite": "TX Tileset Grass Pavement 6",
+  "rect": [
+   0,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass Pavement 7": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 7.asset",
+  "sprite": "TX Tileset Grass Pavement 7",
+  "rect": [
+   32,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_34": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_34.asset",
+  "sprite": "TX Tileset Grass_34",
+  "rect": [
+   64,
+   96,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_35": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_35.asset",
+  "sprite": "TX Tileset Grass_35",
+  "rect": [
+   96,
+   96,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_36": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_36.asset",
+  "sprite": "TX Tileset Grass_36",
+  "rect": [
+   128,
+   96,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_37": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_37.asset",
+  "sprite": "TX Tileset Grass_37",
+  "rect": [
+   160,
+   96,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_38": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_38.asset",
+  "sprite": "TX Tileset Grass_38",
+  "rect": [
+   192,
+   96,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.028
+  }
+ },
+ "TX Tileset Grass_39": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_39.asset",
+  "sprite": "TX Tileset Grass_39",
+  "rect": [
+   224,
+   96,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.062
+  }
+ },
+ "TX Tileset Grass_42": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_42.asset",
+  "sprite": "TX Tileset Grass_42",
+  "rect": [
+   64,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_43": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_43.asset",
+  "sprite": "TX Tileset Grass_43",
+  "rect": [
+   96,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_44": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_44.asset",
+  "sprite": "TX Tileset Grass_44",
+  "rect": [
+   128,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_45": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_45.asset",
+  "sprite": "TX Tileset Grass_45",
+  "rect": [
+   160,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_46": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_46.asset",
+  "sprite": "TX Tileset Grass_46",
+  "rect": [
+   192,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.062
+  }
+ },
+ "TX Tileset Grass_47": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_47.asset",
+  "sprite": "TX Tileset Grass_47",
+  "rect": [
+   224,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_50": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_50.asset",
+  "sprite": "TX Tileset Grass_50",
+  "rect": [
+   64,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_51": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_51.asset",
+  "sprite": "TX Tileset Grass_51",
+  "rect": [
+   96,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_52": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_52.asset",
+  "sprite": "TX Tileset Grass_52",
+  "rect": [
+   128,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.153
+  }
+ },
+ "TX Tileset Grass_53": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_53.asset",
+  "sprite": "TX Tileset Grass_53",
+  "rect": [
+   160,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.021
+  }
+ },
+ "TX Tileset Grass_54": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_54.asset",
+  "sprite": "TX Tileset Grass_54",
+  "rect": [
+   192,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_55": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_55.asset",
+  "sprite": "TX Tileset Grass_55",
+  "rect": [
+   224,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_58": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_58.asset",
+  "sprite": "TX Tileset Grass_58",
+  "rect": [
+   64,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_59": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_59.asset",
+  "sprite": "TX Tileset Grass_59",
+  "rect": [
+   96,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_60": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_60.asset",
+  "sprite": "TX Tileset Grass_60",
+  "rect": [
+   128,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.042
+  }
+ },
+ "TX Tileset Grass_61": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_61.asset",
+  "sprite": "TX Tileset Grass_61",
+  "rect": [
+   160,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Grass_62": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_62.asset",
+  "sprite": "TX Tileset Grass_62",
+  "rect": [
+   192,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.028
+  }
+ },
+ "TX Tileset Grass_63": {
+  "atlas": "grass",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_63.asset",
+  "sprite": "TX Tileset Grass_63",
+  "rect": [
+   224,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_0": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_0.asset",
+  "sprite": "TX Tileset Stone Ground_0",
+  "rect": [
+   0,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 1.0,
+   "bas": 0.969,
+   "gauche": 1.0,
+   "droite": 0.969,
+   "coin_hg": 1.0,
+   "coin_hd": 1.0,
+   "coin_bg": 1.0,
+   "coin_bd": 0.98,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_1": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_1.asset",
+  "sprite": "TX Tileset Stone Ground_1",
+  "rect": [
+   32,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 1.0,
+   "bas": 0.0,
+   "gauche": 0.969,
+   "droite": 0.969,
+   "coin_hg": 1.0,
+   "coin_hd": 1.0,
+   "coin_bg": 0.88,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_10": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_10.asset",
+  "sprite": "TX Tileset Stone Ground_10",
+  "rect": [
+   64,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 0.969,
+   "gauche": 0.0,
+   "droite": 1.0,
+   "coin_hg": 0.88,
+   "coin_hd": 1.0,
+   "coin_bg": 0.88,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_11": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_11.asset",
+  "sprite": "TX Tileset Stone Ground_11",
+  "rect": [
+   96,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_12": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_12.asset",
+  "sprite": "TX Tileset Stone Ground_12",
+  "rect": [
+   128,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 0.0,
+   "gauche": 0.969,
+   "droite": 0.938,
+   "coin_hg": 1.0,
+   "coin_hd": 0.88,
+   "coin_bg": 0.88,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_13": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_13.asset",
+  "sprite": "TX Tileset Stone Ground_13",
+  "rect": [
+   160,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 0.0,
+   "gauche": 0.938,
+   "droite": 0.969,
+   "coin_hg": 0.88,
+   "coin_hd": 1.0,
+   "coin_bg": 0.88,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_14": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_14.asset",
+  "sprite": "TX Tileset Stone Ground_14",
+  "rect": [
+   192,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 0.969,
+   "gauche": 0.0,
+   "droite": 0.969,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 0.88,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_15": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_15.asset",
+  "sprite": "TX Tileset Stone Ground_15",
+  "rect": [
+   224,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 0.969,
+   "gauche": 0.969,
+   "droite": 0.0,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 1.0,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_16": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_16.asset",
+  "sprite": "TX Tileset Stone Ground_16",
+  "rect": [
+   0,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 1.0,
+   "gauche": 1.0,
+   "droite": 0.969,
+   "coin_hg": 1.0,
+   "coin_hd": 0.88,
+   "coin_bg": 1.0,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_17": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_17.asset",
+  "sprite": "TX Tileset Stone Ground_17",
+  "rect": [
+   32,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 1.0,
+   "gauche": 0.969,
+   "droite": 0.969,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 1.0,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_18": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_18.asset",
+  "sprite": "TX Tileset Stone Ground_18",
+  "rect": [
+   64,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 1.0,
+   "gauche": 0.969,
+   "droite": 1.0,
+   "coin_hg": 0.88,
+   "coin_hd": 1.0,
+   "coin_bg": 1.0,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_19": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_19.asset",
+  "sprite": "TX Tileset Stone Ground_19",
+  "rect": [
+   96,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_2": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_2.asset",
+  "sprite": "TX Tileset Stone Ground_2",
+  "rect": [
+   64,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 1.0,
+   "bas": 0.969,
+   "gauche": 0.969,
+   "droite": 1.0,
+   "coin_hg": 1.0,
+   "coin_hd": 1.0,
+   "coin_bg": 0.98,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_20": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_20.asset",
+  "sprite": "TX Tileset Stone Ground_20",
+  "rect": [
+   128,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_21": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_21.asset",
+  "sprite": "TX Tileset Stone Ground_21",
+  "rect": [
+   160,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_22": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_22.asset",
+  "sprite": "TX Tileset Stone Ground_22",
+  "rect": [
+   192,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 1.0,
+   "bas": 0.938,
+   "gauche": 0.969,
+   "droite": 0.969,
+   "coin_hg": 1.0,
+   "coin_hd": 1.0,
+   "coin_bg": 0.98,
+   "coin_bd": 0.98,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_23": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_23.asset",
+  "sprite": "TX Tileset Stone Ground_23",
+  "rect": [
+   224,
+   160,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_24": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_24.asset",
+  "sprite": "TX Tileset Stone Ground_24",
+  "rect": [
+   0,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_25": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_25.asset",
+  "sprite": "TX Tileset Stone Ground_25",
+  "rect": [
+   32,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_26": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_26.asset",
+  "sprite": "TX Tileset Stone Ground_26",
+  "rect": [
+   64,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_27": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_27.asset",
+  "sprite": "TX Tileset Stone Ground_27",
+  "rect": [
+   96,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_28": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_28.asset",
+  "sprite": "TX Tileset Stone Ground_28",
+  "rect": [
+   128,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_29": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_29.asset",
+  "sprite": "TX Tileset Stone Ground_29",
+  "rect": [
+   192,
+   128,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 0.938,
+   "gauche": 0.938,
+   "droite": 0.938,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 0.98,
+   "coin_bd": 0.98,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_3": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_3.asset",
+  "sprite": "TX Tileset Stone Ground_3",
+  "rect": [
+   96,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_30": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_30.asset",
+  "sprite": "TX Tileset Stone Ground_30",
+  "rect": [
+   160,
+   96,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_31": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_31.asset",
+  "sprite": "TX Tileset Stone Ground_31",
+  "rect": [
+   192,
+   96,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 1.0,
+   "gauche": 0.969,
+   "droite": 0.969,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 1.0,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_32": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_32.asset",
+  "sprite": "TX Tileset Stone Ground_32",
+  "rect": [
+   224,
+   96,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ },
+ "TX Tileset Stone Ground_33": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_33.asset",
+  "sprite": "TX Tileset Stone Ground_33",
+  "rect": [
+   0,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.969,
+   "gauche": 0.0,
+   "droite": 0.969,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.88,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_34": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_34.asset",
+  "sprite": "TX Tileset Stone Ground_34",
+  "rect": [
+   32,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 1.0,
+   "gauche": 0.969,
+   "droite": 0.969,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 1.0,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_35": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_35.asset",
+  "sprite": "TX Tileset Stone Ground_35",
+  "rect": [
+   64,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.969,
+   "gauche": 0.969,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 1.0,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_36": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_36.asset",
+  "sprite": "TX Tileset Stone Ground_36",
+  "rect": [
+   192,
+   64,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.938,
+   "gauche": 0.938,
+   "droite": 0.938,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.98,
+   "coin_bd": 0.98,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_37": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_37.asset",
+  "sprite": "TX Tileset Stone Ground_37",
+  "rect": [
+   0,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 0.969,
+   "gauche": 0.0,
+   "droite": 1.0,
+   "coin_hg": 0.88,
+   "coin_hd": 1.0,
+   "coin_bg": 0.88,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_38": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_38.asset",
+  "sprite": "TX Tileset Stone Ground_38",
+  "rect": [
+   64,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 0.969,
+   "gauche": 1.0,
+   "droite": 0.0,
+   "coin_hg": 1.0,
+   "coin_hd": 0.88,
+   "coin_bg": 1.0,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_39": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_39.asset",
+  "sprite": "TX Tileset Stone Ground_39",
+  "rect": [
+   128,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 0.969,
+   "gauche": 0.938,
+   "droite": 0.969,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 0.98,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_4": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_4.asset",
+  "sprite": "TX Tileset Stone Ground_4",
+  "rect": [
+   128,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.969,
+   "gauche": 0.969,
+   "droite": 0.938,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 1.0,
+   "coin_bd": 0.98,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_40": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_40.asset",
+  "sprite": "TX Tileset Stone Ground_40",
+  "rect": [
+   160,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 0.938,
+   "gauche": 0.0,
+   "droite": 0.938,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 0.88,
+   "coin_bd": 0.98,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_41": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_41.asset",
+  "sprite": "TX Tileset Stone Ground_41",
+  "rect": [
+   192,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 0.938,
+   "gauche": 0.938,
+   "droite": 0.938,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 0.98,
+   "coin_bd": 0.98,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_42": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_42.asset",
+  "sprite": "TX Tileset Stone Ground_42",
+  "rect": [
+   224,
+   32,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 0.938,
+   "gauche": 0.938,
+   "droite": 0.0,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 0.98,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_43": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_43.asset",
+  "sprite": "TX Tileset Stone Ground_43",
+  "rect": [
+   0,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.969,
+   "coin_hg": 0.88,
+   "coin_hd": 1.0,
+   "coin_bg": 0.72,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_44": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_44.asset",
+  "sprite": "TX Tileset Stone Ground_44",
+  "rect": [
+   32,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 1.0,
+   "bas": 0.0,
+   "gauche": 0.969,
+   "droite": 0.969,
+   "coin_hg": 1.0,
+   "coin_hd": 1.0,
+   "coin_bg": 0.88,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_45": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_45.asset",
+  "sprite": "TX Tileset Stone Ground_45",
+  "rect": [
+   64,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 0.0,
+   "gauche": 0.969,
+   "droite": 0.0,
+   "coin_hg": 1.0,
+   "coin_hd": 0.88,
+   "coin_bg": 0.88,
+   "coin_bd": 0.72,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_46": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_46.asset",
+  "sprite": "TX Tileset Stone Ground_46",
+  "rect": [
+   128,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 0.969,
+   "gauche": 0.969,
+   "droite": 0.938,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 1.0,
+   "coin_bd": 0.98,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_47": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_47.asset",
+  "sprite": "TX Tileset Stone Ground_47",
+  "rect": [
+   160,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.938,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 0.72,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_48": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_48.asset",
+  "sprite": "TX Tileset Stone Ground_48",
+  "rect": [
+   192,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 0.0,
+   "gauche": 0.938,
+   "droite": 0.938,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 0.88,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_49": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_49.asset",
+  "sprite": "TX Tileset Stone Ground_49",
+  "rect": [
+   224,
+   0,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.938,
+   "bas": 0.0,
+   "gauche": 0.938,
+   "droite": 0.0,
+   "coin_hg": 0.88,
+   "coin_hd": 0.88,
+   "coin_bg": 0.88,
+   "coin_bd": 0.72,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_5": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_5.asset",
+  "sprite": "TX Tileset Stone Ground_5",
+  "rect": [
+   160,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.969,
+   "gauche": 0.938,
+   "droite": 0.969,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.98,
+   "coin_bd": 1.0,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_6": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_6.asset",
+  "sprite": "TX Tileset Stone Ground_6",
+  "rect": [
+   192,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 0.938,
+   "gauche": 0.0,
+   "droite": 0.969,
+   "coin_hg": 0.88,
+   "coin_hd": 1.0,
+   "coin_bg": 0.88,
+   "coin_bd": 0.98,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_7": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_7.asset",
+  "sprite": "TX Tileset Stone Ground_7",
+  "rect": [
+   224,
+   224,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 0.938,
+   "gauche": 0.969,
+   "droite": 0.0,
+   "coin_hg": 1.0,
+   "coin_hd": 0.88,
+   "coin_bg": 0.98,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_8": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_8.asset",
+  "sprite": "TX Tileset Stone Ground_8",
+  "rect": [
+   0,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.969,
+   "bas": 0.969,
+   "gauche": 1.0,
+   "droite": 0.0,
+   "coin_hg": 1.0,
+   "coin_hd": 0.88,
+   "coin_bg": 1.0,
+   "coin_bd": 0.88,
+   "centre": 1.0
+  }
+ },
+ "TX Tileset Stone Ground_9": {
+  "atlas": "stone",
+  "chemin": "Assets/Assets Market/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_9.asset",
+  "sprite": "TX Tileset Stone Ground_9",
+  "rect": [
+   32,
+   192,
+   32,
+   32
+  ],
+  "profil": {
+   "haut": 0.0,
+   "bas": 0.0,
+   "gauche": 0.0,
+   "droite": 0.0,
+   "coin_hg": 0.0,
+   "coin_hd": 0.0,
+   "coin_bg": 0.0,
+   "coin_bd": 0.0,
+   "centre": 0.0
+  }
+ }
+}
