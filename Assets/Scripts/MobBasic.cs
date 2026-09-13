@@ -19,7 +19,18 @@ public class MobBasic : MonoBehaviour
     public float bounceCooldown = 10f; // Temps de récupération entre chaque Bounce
     public float bounceDuration = 0.8f; // Durée du Bounce
     public float bounceTimer; // Temps restant pour l'esquive
-    public float hitCooldown = 5f; // Temps de récupération entre chaque coup
+
+    // Corrige : un `hitCooldown = 5f` etait declare ici, documente « Temps de recuperation
+    // entre chaque coup », et lu NULLE PART — ni ici, ni ailleurs dans le projet.
+    // La cadence reelle des degats de contact est celle du rebond : `bounceCooldownTimer <= 0`
+    // dans OnCollisionEnter2D, puis `bounceCooldownTimer = bounceCooldown` (2 s en scene).
+    // Supprime plutot que branche, pour deux raisons :
+    //   - la scene serialise ce champ a 0 sur les 24 mobs : le brancher tel quel aurait
+    //     supprime toute cadence, les mobs frappant a chaque frame de contact. (Le seul
+    //     `hitCooldown: 3` de la scene appartient au Player, c'est un autre champ, sur un
+    //     autre script — PlayerMovement — et il n'est pas lu non plus.)
+    //   - c'est le choix deja fait pour `dodgeDistance` — supprimer plutot que brancher, pour
+    //     ne pas changer le ressenti. Un reglage affiche qui ne fait rien vaut moins que rien.
     private CircleCollider2D collider2d;
     private bool bounce = false;
     public Vector2 bounceDirection;
@@ -44,6 +55,22 @@ public class MobBasic : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        // Pendant un dialogue, le joueur est entierement fige : deplacement et attaque
+        // (PlayerMovement, PlayerAttack), orientation comprise (OrientationSouris). Les mobs
+        // le sont donc aussi. Sans ce gel, le joueur pouvait mourir au milieu d'une
+        // conversation sans aucun moyen de reagir — les mobs continuaient de poursuivre et de
+        // charger une cible immobile. On retombe sur IsMoving = false pour ne pas figer le
+        // mob sur une pose de marche.
+        if (DialogueUI.IsOpen)
+        {
+            if (animator != null)
+            {
+                animator.SetBool("IsMoving", false);
+            }
+
+            return;
+        }
+
         Vector2 dir = Vector2.zero;
         
         //transform.Translate(dir.normalized * speed * Time.deltaTime, Space.World);

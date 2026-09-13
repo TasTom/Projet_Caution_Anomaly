@@ -19,7 +19,11 @@ public class MobChomp : MonoBehaviour
     public float bounceCooldown = 10f; // Temps de récupération entre chaque Bounce
     public float bounceDuration = 0.8f; // Durée du Bounce
     public float bounceTimer; // Temps restant pour l'esquive
-    public float hitCooldown = 5f; // Temps de récupération entre chaque coup
+
+    // Corrige : un `hitCooldown = 5f` etait declare ici, documente « Temps de recuperation
+    // entre chaque coup », et lu NULLE PART. Meme constat que dans MobBasic : la cadence reelle
+    // est celle du rebond (`bounceCooldownTimer` dans OnCollisionEnter2D, 2 s en scene), et le
+    // champ est serialise a 0 sur les mobs de la scene — le brancher aurait supprime la cadence.
     private CircleCollider2D collider2d;
     private bool bounce = false;
     public Vector2 bounceDirection;
@@ -53,6 +57,22 @@ public class MobChomp : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        // Pendant un dialogue, le joueur est entierement fige : deplacement et attaque
+        // (PlayerMovement, PlayerAttack), orientation comprise (OrientationSouris). Les mobs
+        // le sont donc aussi. Sans ce gel, le joueur pouvait mourir au milieu d'une
+        // conversation sans aucun moyen de reagir — les mobs continuaient de poursuivre et de
+        // charger une cible immobile. Le gel coupe aussi la charge en cours et ses minuteries
+        // (chargeTimer, chargeCooldown), qui reprennent a la fermeture de la boite.
+        if (DialogueUI.IsOpen)
+        {
+            if (animator != null)
+            {
+                animator.SetBool("IsMoving", false);
+            }
+
+            return;
+        }
+
         Vector2 dir = Vector2.zero;
 
         //transform.Translate(dir.normalized * speed * Time.deltaTime, Space.World);

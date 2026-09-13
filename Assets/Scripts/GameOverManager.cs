@@ -5,6 +5,12 @@ public class GameOverManager : MonoBehaviour
 {
     public GameObject gameOverUI;
 
+    [Tooltip("Bouton « Reprendre » de l'ecran de mort. Masque quand la reprise en place n'est pas permise.")]
+    public GameObject boutonReprise;
+
+    [Tooltip("Autorise la reprise en place : le joueur est ranime la ou il est tombe, sans recharger la scene, et la progression de la partie est conservee. Vrai dans le tuto, ou mourir ne doit pas sanctionner. A passer a faux dans les niveaux, ou mourir doit terminer la course.")]
+    public bool repriseAutorisee = true;
+
     [Tooltip("Elements du HUD masques pendant l'ecran de mort (barre de vie, compteur de points de vie).")]
     public GameObject[] hideOnDeath;
     // Start is called before the first frame update
@@ -20,6 +26,16 @@ public class GameOverManager : MonoBehaviour
     }
 
     public static GameOverManager instance;
+
+    /// <summary>
+    /// Vrai tant que l'ecran de fin est affiche. Deduit de l'objet lui-meme plutot que tenu
+    /// dans un drapeau a part : un drapeau separe finirait par se desynchroniser de
+    /// l'affichage reel. Lu par PauseMenu, qui ne doit pas s'ouvrir par-dessus.
+    /// </summary>
+    public bool EcranDeMortAffiche
+    {
+        get { return gameOverUI != null && gameOverUI.activeSelf; }
+    }
 
     private void Awake()
     {
@@ -46,6 +62,22 @@ public class GameOverManager : MonoBehaviour
         {
             gameOverUI.SetActive(true);
         }
+
+        // Le bouton « Reprendre » n'a de sens que la ou la reprise en place est permise.
+        // On le MASQUE au lieu de le desactiver : un bouton grise laisse croire a une
+        // indisponibilite passagere, alors que la reprise est simplement hors sujet ici —
+        // le joueur chercherait a comprendre pourquoi il ne peut pas cliquer.
+        if (boutonReprise != null)
+        {
+            boutonReprise.SetActive(repriseAutorisee);
+        }
+
+        // Une conversation laissee ouverte garde DialogueUI.IsOpen a true, et le joueur ne
+        // peut plus ni bouger, ni attaquer, ni s'orienter tant qu'il vaut true. Sur le chemin
+        // « Reprendre », qui ne recharge pas la scene, il se reveillerait vivant mais
+        // paralyse — et la boite de dialogue est dessinee PAR-DESSUS l'ecran de fin (c'est un
+        // frere posterieur dans le Canvas). La mort interrompt donc la conversation.
+        DialogueUI.ForceClose();
 
         // Le HUD de jeu n'a plus de sens une fois mort : on le masque pour laisser
         // toute la place a l'ecran de fin.
@@ -74,8 +106,15 @@ public class GameOverManager : MonoBehaviour
     public void RetryButton()
     {
         // Corrige : l'ordre d'origine (LoadScene puis Respawn) appliquait le soin a une
-        // instance detruite par le rechargement. On soigne d'abord (utile si le joueur
-        // survit via DontDestroyOnLoadScene), puis on remet l'etat global a zero et on recharge.
+        // instance detruite par le rechargement. On soigne donc d'abord, puis on remet l'etat
+        // global a zero et on recharge.
+        //
+        // Le soin est aujourd'hui du travail mort, et le commentaire d'origine le justifiait
+        // par un cas impossible : « utile si le joueur survit via DontDestroyOnLoadScene ».
+        // `DontDestroyOnLoadScene.objects` est VIDE dans la scene (`objects: []`) : la boucle
+        // d'Awake ne deplace rien, le joueur n'est jamais sorti de la scene, et le rechargement
+        // le detruit donc toujours. L'appel est conserve : il est correct, sans effet
+        // observable, et c'est le seul ordre qui tienne le jour ou le tableau sera rempli.
         if (PlayerHealth.instance != null)
         {
             PlayerHealth.instance.Respawn();
@@ -98,6 +137,14 @@ public class GameOverManager : MonoBehaviour
     /// </summary>
     public void ResumeButton()
     {
+        // Ceinture et bretelles : le bouton est masque quand la reprise est refusee, mais un
+        // appui ne doit pas pouvoir ranimer le joueur pour autant — un bouton mal cible dans
+        // une future scene, ou un appel programme, contournerait le masquage.
+        if (!repriseAutorisee)
+        {
+            return;
+        }
+
         if (PlayerHealth.instance != null)
         {
             PlayerHealth.instance.Respawn();
@@ -121,12 +168,23 @@ public class GameOverManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Remet a zero l'etat global qui persiste d'une scene a l'autre (pause + echelle de temps).
+    /// Remet a zero l'etat global qui persiste d'une scene a l'autre (pause, echelle de temps,
+    /// conversation ouverte).
     /// </summary>
     private static void ResetGlobalState()
     {
         Time.timeScale = 1f;
         PauseMenu.gameIsPaused = false;
+
+        // Corrige : `DialogueUI.IsOpen` est un static, et il survit donc a la scene qui l'a
+        // pose. Il n'est remis a false que par DialogueUI.Awake et par Close() ; une scene
+        // depourvue de DialogueUI ne fait ni l'un ni l'autre et herit du drapeau tel quel.
+        // Appele ici, l'etat est remis a zero sur les trois sorties de l'ecran de mort
+        // (Relancer, Reprendre, Menu principal). Sans effet observable aujourd'hui — la mort
+        // ferme deja la conversation, et Menu.unity ne contient pas de DialogueUI — mais un
+        // drapeau global qui ment sur l'etat d'une scene detruite est exactement le genre de
+        // chose qui casse plus tard, loin de sa cause.
+        DialogueUI.ForceClose();
     }
     public void QuitButton()
     {
