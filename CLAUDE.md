@@ -1,5 +1,13 @@
 # CLAUDE.md — Projet Caution Anomaly
 
+> **Direction du village actualisée le 30 septembre 2026 par l'auteur** : viser
+> l'esprit visuel de **Moonlighter**, retirer les murailles, utiliser des maisons
+> habillées avec toits et des chemins dans une prairie. Cette demande remplace
+> les décisions historiques ci-dessous concernant l'enceinte et les maisons en
+> coupe du village. `VillageOuvert` est le générateur actif, via `PoserLeVillage`.
+> Les illustrations sont découpées en modules éditables. Voir
+> `Docs/AI/VillageDirectionArtistique.md` pour les sources et les limites.
+
 > Document de travail pour les sessions Claude qui interviennent sur ce projet.
 > Écrit avec l'auteur du jeu. À mettre à jour dès qu'une décision change.
 
@@ -277,7 +285,260 @@ Toute correction sur les mobs, la musique ou le pipeline de niveau doit aujourd'
 | Système d'input | Migrer de l'Input Manager legacy vers l'Input System | **acté** |
 | Contrôle de version | Git + Git LFS | **acté** |
 | Génération des niveaux | **Abandonner le pipeline Python**, passer aux outils natifs Unity | **acté** |
+| Scène du tuto | `Roguelike.unity` renommée **`Tuto.unity`** — le nom promettait un niveau parmi d'autres, c'est l'introduction | **acté** || Le village | **Scène séparée**, pas une extension du tuto. La carte fait 200 lignes depuis le 2026-09-29, le village occupe (75,144) | **acté** |
+| La forme du village | **Irregulière, jamais un disque.** Bruit de Perlin + écrasement 0,72 + un lobe. Amplitude plafonnée à R/6 | **acté** |
+| Les ancres du monde | **Absolues** (`CAMP_X`, `VILLAGE_X`), jamais dérivées de `TAILLE` — sinon agrandir la carte déplace les lieux | **acté** |
+| Les maisons | **Construites bloc par bloc** avec les 65 pièces du pack (`TP Wall`), plus quelques pièces générées. Le village est un chantier, pas un décor | **acté** |
+| La taille du village | **Rayon 30** — un bourg de 60×60 cellules, 6 rues. C'était un hameau de 15, jugé trop petit | **acté** |
+| Le ton du village | **Un village qui ne dit rien.** Les PNJ parlent du quotidien, jamais de l'anomalie | **acté** |
+| La transition camp → village | **Fondu noir**, arrivée au sud du village. Le joueur garde niveau, XP et vie | **acté** |
 | Orientation du joueur | Le sprite suit la souris (cardinale la plus proche) ; la hitbox vise l'angle exact | **acté** |
+| Épaisseur du mur | **Une cellule** (face 2 + couronnement 1, soit 3 unités). Le « rang intérieur » a été supprimé : il ne pouvait pas donner d'épaisseur | **acté** |
+
+### La carte s'est agrandie — et les ancres se sont décollées
+
+Décision de l'auteur, **2026-09-27**. `GenerateurForet.TAILLE` passe de **150 à 170**.
+Le village fait 31 cellules et son ancre était en Y = 144 : il débordait de dix lignes
+au nord, et la boucle de sol plantait sur `IndexOutOfRangeException`.
+
+**Le piège n°1 — une ancre dérivée ne dépend pas d'un lieu, elle dépend d'un tableau.**
+`Camp` et `Village` étaient `TAILLE / 2` et `TAILLE - 6`. Agrandir la carte les a donc
+déplacés **sans que rien ne les signale** : le camp est resté en (75, 14) par chance
+(170/2 = 85… et `PoserLaForet` a bien remposé la porte à **85** au lieu de 75). La
+conquête : `TrouverOuvertureNord` calculait son centre par `taille / 2`.
+
+Elles sont devenues des **constantes absolues** (`CAMP_X`, `CAMP_Y`, `VILLAGE_X`,
+`VILLAGE_Y`) dans `GenerateurForet`, et les cinq autres fichiers qui recopiaient
+`75` ou `taille / 2` lisent désormais ces constantes. Vérifié : **zéro occurrence
+restante** de `TAILLE / 2` en dehors des commentaires.
+
+> Cette duplication existait déjà — `75` était recopié dans `PoserLeMurDuCamp`,
+> `PoserLaForet` et `GenerateurForet` — et elle ne s'est jamais révélée, jusqu'à ce qu'un
+> changement de taille de carte la mette en défaut. **Une valeur recopiée n'a qu'une seule
+> manière de se montrer fausse : qu'elle soit utilisée là où l'original ne l'est pas.**
+
+**Le piège n°2 — un lieu au bord d'une carte n'est pas un cas particulier, c'est une
+frontière.** Le village est en Y = 144 sur une carte de 170 lignes : il a désormais
+25 lignes de forêt au-delà. Le poseur garde une garde explicite
+(`Mathf.Min(TAILLE - 1, VY + DEMI)`) et **avertit** quand le village déborde, plutôt que
+de laisser une boucle écrire hors du tableau.
+
+### La quantification transforme une nuance en damier
+
+Trouvé le **2026-09-27**, sur les 300 cellules pavées du village.
+
+| | avant | après |
+|---|---|---|
+| Médiane de `pave_0` … `pave_3` | 132 / 142 / 142 / 132 | **142 / 142 / 142 / 142** |
+| Écart max−min | 10 | **0** |
+
+Les quatre tuiles ont la **même rampe** (114, 121, 132, 142, 152) — et des médianes
+qui diffèrent de 10. Ce n'était pas la teinte : c'était la **répartition**. Le jitter
+de `fabriquer_pave.py` s'applique **avant** `etirer_sur_la_palette`, qui ne compte que
+cinq tons. La quantification ne fait pas qu'approximer, elle **discrétise** : tout
+écart qui franchit un palier change le ton du pixel.
+
+À ±0,135, le ton médian de 132 bougeait de ±18 — soit **1,5 palier**. La variante
+changeait de ton, et quatre tuiles de même rampe posées au hasard faisaient un damier.
+Porté à ±0,045 (±6 lum, **un demi-palier**), la nuance existe encore — deux pavés
+voisins diffèrent pixel à pixel — mais plus aucune tuile ne change de ton.
+
+> C'est le **même défaut de famille** que le `COEF_COURONNEMENT` mort à 1.00, et que
+> le `COEF_COURONNEMENT` du pavage. Trois fois, le réglage était là, et le code ne
+> l'appliquait pas — ou l'appliquait avant une transformation qui annulait son effet.
+> **Un réglage appliqué avant une quantification n'est pas un réglage : c'est un
+> tirage aléatoire dont on croit qu'il est petit.**
+
+### Le village n'est pas un disque — et le bruit a une limite dure
+
+Décision de l'auteur, **2026-09-29** : « je veux pas un village uniforme rond, on est
+sur du pixel art, je veux pas de forme géométrique de construction ».
+
+**CE QUI ALLAIT PAS, mesuré.** Le village était un disque parfait — `Mathf.Sqrt` sans
+rien autour — et les maisons sur **trois anneaux concentriques**. Deux géométries, pas
+une. Une figure de géométrie se voit.
+
+**LA FORME, et ses trois termes** (`PoserLeVillage.RayonEn`) :
+
+| terme | rôle | valeur |
+|---|---|---|
+| écrasement vertical | un village est plus large que haut | 0,72 |
+| bruit de Perlin | des redents sans patron | ±2,5 cellules |
+| un lobe, dans une direction | allonger le village comme le long d'un chemin | 5 cellules |
+
+Le bruit est la **même technique** que les façades du camp (`DeformationDeFacade`), à
+fréquence plus basse : une façade fait 30 cellules, un village 60.
+
+**LA LIMITE DURE, et elle a coûté deux villageages fracturés.** À ±12 cellules de
+bruit sur un rayon de 30 — soit 40 % — le village ne devenait pas irrégulier, il
+devenait **fracturé** : mesure, **23 % du pavé en morceaux isolés**, et la clôture qui
+traversait le village en diagonale. Un contour ne peut pas avoir des encoches plus
+profondes que la moitié de son rayon sans se séparer de lui-même.
+
+> **La règle : sur un rayon R, le bruit de bord ne dépasse jamais R/6.** Ici 5 sur 30.
+> Assez pour que la forme cesse d'être un cercle, pas assez pour ouvrir une brèche.
+
+**Les deux lobes s'annulaient.** La première version en mettait deux en sens opposés,
+d'amplitude 5 et 4 : `cos(a-0,6)·5 + cos(a-0,6+π)·4` se réduit à `cos(a-0,6)·1` —
+soit **une cellule** d'amplitude résiduelle. Ils ne cassaient rien. Un bruit est symétrique
+en moyenne ; seul un lobe peut allonger un village.
+
+**Une seule formule.** Il y avait `RayonEn(angle, x, y)` et `RayonEn(x, y)`, et elles ne
+donnaient pas le même résultat : les lobes lisaient l'angle fourni, le bruit lisait la
+direction de la cellule. Deux appels au même endroit donnaient deux rayons, et la diffusion
+s'arrêtait sur la couture — d'où un village coupé en deux. Il n'y a plus qu'une formule,
+qui déduit l'angle de la cellule.
+
+**Vérifié après correction** : 1826 cellules de pavé, **0 isolée**, 100 % atteignable
+depuis le centre. Le village est continu *et* irrégulier.
+
+> **Piège de mesure — une formule qui renvoie toujours la même valeur ne mesure rien.**
+> `RapportDeForme` appelait `RayonEn(a, VX, VY)`, où la distance est nulle : la fonction
+> renvoyait `DEMI` par son cas de garde, et le rapport affichait « étendue 0 » quel que
+> soit le village. Même famille que la colonne tombée dans la porte (§7) et l'herbe
+> échantillonnée sur une bordure. **La position de mesure se demande, elle ne se devine pas.**
+
+
+### Renommer une scène ne renomme pas ses références
+
+Décision de l'auteur, **2026-09-27** : `Roguelike.unity` devient **`Tuto.unity`**. Le
+GUID est conservé (`cb8de9bc…`), `EditorBuildSettings` suit tout seul.
+
+**Le piège, et il est certain.** Renommer un fichier asset ne touche à **aucune** des
+valeurs sérialisées qui le désignent par **nom**. Ici, il n'y en avait qu'une, et elle
+cassait le jeu au démarrage :
+
+- `MainMenu` ne lit pas un GUID, il lit un nom — `SceneManager.LoadScene(levelToLoad)` ;
+- `levelToLoad: Roguelike` est **sérialisé dans `Menu.unity`**.
+
+Après le renommage, ce champ pointait donc vers une scène inexistante, et le bouton
+« Jouer » n'aurait rien chargé. `rename_asset` répond `success` : il a bien renommé le
+fichier, et c'est tout.
+
+**La parade, et elle est générale.** Après un renommage, chercher le **nom** de
+l'asset dans `Assets/` et dans `ProjectSettings/` — pas seulement le GUID :
+
+```powershell
+Select-String -Path "Assets\**\*.unity","Assets\**\*.prefab","ProjectSettings\*.asset" -Pattern "Roguelike"
+```
+
+Et **relire sur disque** après toute écriture, jamais se fier à la réponse :
+
+```powershell
+Select-String -Path "Assets\Scenes\Menu.unity" -Pattern 'levelToLoad'
+```
+
+C'est le même piège que le pivot du sprite et que la hauteur de tuile : **une valeur
+sérialisée continue de désigner ce qu'elle désignait, même quand ce qu'elle nomme a
+changé de nom.** Seule une écriture explicite la corrige.
+
+> L'outil qui a fait la correction (`RenommerLaSceneDuTuto.cs`) a été **supprimé** après
+> coup : un renommage n'est pas une opération répétable. Ce paragraphe est ce qui reste
+> de sa valeur — d'où la règle « garder le raisonnement, supprimer l'outil à usage unique ».
+
+### Le mur — une cellule de large, et pourquoi pas deux
+
+Décision de l'auteur, **2026-09-27**. Le mur fait **trois unités de haut** : deux de face,
+une de couronnement. L'enceinte garde une cellule de large.
+
+**Ce qu'un « rang intérieur » essayait de faire, et pourquoi il ne peut pas.** Une paroi
+d'une cellule vue du ciel ne montre qu'une bande de couronnement : sur une façade, elle
+n'a pas d'épaisseur et se confond avec le pavé. L'idée était d'ajouter une seconde rangée
+pour que le mur ait deux cellules et que ses quatre côtés se lisent pareil. Elle a été
+posée, générée, montée en place — et retirée, pour deux raisons mesurées :
+
+- **Elle était posée à côté du mur, pas dessous.** La tuile intérieure occupait la case
+  voisine *vers le centre du camp*. Or elle fait 2 unités de haut quand le mur en fait 3 :
+  son sommet arrive donc toujours **une unité sous** celui du mur. Elle n'ajoutait jamais
+  d'épaisseur — elle ne faisait que repeindre par-dessus.
+- **Elle remplaçait le couronnement.** La pièce intérieure ne porte qu'une *face*
+  verticale ; le couronnement est une *surface horizontale*. Les deux ne sont pas
+  interchangeables, et poser l'une à la place de l'autre est une incohérence 2.5D, pas
+  un réglage d'esthétique.
+
+Le second point était le plus visible. Sur une façade qui court **nord-sud**, chaque
+cellule a un mur au sud : les 12 cellules du mur est de `x=84` ont donc toutes reçu la
+pièce intérieure, et leur dessus a été remplacé par une face. Résultat mesuré : une
+bande sombre et uniforme de 12 cellules qui remontait à travers le camp pavé — l'inverse
+de l'effet visé. Le mur horizontal, lui, était correct, ce qui masque le défaut sur une
+vue d'ensemble.
+
+**Ce qu'il faudrait pour un vrai mur épais** — pas une tuile posée à côté, mais deux
+cellules **d'empreinte** : dilater l'enceinte vers l'intérieur, garder `mur3d_couvert` sur
+la rangée nord, et refaire la collision, le sol du camp et la place des props. Le mur
+passerait de 3 à 4 unités (face 2 + couronnement 2).
+
+> **Piège général — une surface ne se remplace pas par une face.** En 2.5D vue de haut,
+> `couronnement` = horizontal, `face` = vertical. Les deux se ressemblent en luminance
+> moyenne et se substituents donc sans prévenir, alors qu'elles disent des choses
+> opposées. Le test qui distingue : *quelle surface la caméra voit-elle ?* Couronnement
+> sur une paroi vue du dessus, face sur un plan vertical. Un cas où l'un remplace l'autre
+> est à considérer comme suspect avant d'être une question d'apparence.
+
+#### Le dessus du mur doit être plus clair que le pavé — il ne l'était pas
+
+Trouvé et corrigé le **2026-09-27**, en mesurant le rendu plutôt qu'en jugeant à l'œil.
+
+| | avant | après |
+|---|---|---|
+| Couronnement (tuile) | 124 | **155** |
+| Couronnement (rendu) | 112 | **148** |
+| Pavé du camp | 129 | 129 (inchangé) |
+| Herbe hors mur | 92 | 92 (inchangée) |
+| Couronne / face | 1,53 : 1 | **2,03 : 1** |
+
+**La cause n'était pas la texture, c'était un réglage mort.** `fabriquer_mur3d.py` déclarait
+`COEF_COURONNEMENT = 1.00` — et ne l'utilisait nulle part. Le couronnement sortait donc de
+`etirer()` à la valeur **brute** de la rampe. La règle écrite dix lignes plus haut dans ce
+même fichier — « le dessus doit être le plus clair de toute la pièce » — était vraie, et le
+code ne la respectait pas. Porté à `1.25` et réellement appliqué, après `etirer()` comme la
+face.
+
+**Pourquoi c'est un défaut et pas une préférence.** Le dessus d'un mur est une surface
+horizontale surélevée : elle reçoit *plus* de lumière que le sol, et c'est précisément sa
+clarté qui dit au joueur « on voit d'en haut ». À 124 contre 129, le mur était **plus sombre
+que le pavé** — il se lisait comme un fossé, l'inverse exact de l'effet visé. Les lignes
+d'arête, présentes une fois par cellule, l'abaissaient encore jusqu'à 112 au rendu.
+
+**Vérifié après correction, au rendu** (mur sud, à l'ouest de la porte) :
+
+| | valeur | rôle |
+|---|---|---|
+| Couronne (y 27) | **154** | surface horizontale, la plus claire |
+| Face haute (y 26) | 68 | verticale, à l'ombre |
+| Face basse (y 25) | 52 | verticale, au pied |
+| Pavé du camp | 128 | sol |
+| Herbe au nord | 129 | sol |
+
+Rapport couronne/face = **2,98 : 1**. Les trois paliers sont strictement décroissants :
+c'est exactement ce que la lumière zénithale impose, et le mur se lit comme un volume.
+
+> **Piège de mesure — la hauteur d'une tuile ancree en bas, et la porte.** Une tuile
+> posée en `(x, 25)` avec l'ancre `(0.5, 0)` occupe `y 25 → 28` : **la couronne n'est
+> pas dans la cellule, elle est deux unités au-dessus.** J'ai d'abord échantillonné
+> `y 25.05..25.9` en croyant y lire la couronne, et j'ai obtenu 52 — la face. Deux
+> erreurs d'affectation dans la même prise, dont une **sur la porte** (x=75, y=25),
+> qui n'est pas du mur. Les positions de mesure se demandent au plan, elles ne se
+> devinent pas.
+
+> **Piège de mesure — une valeur prise au mauvais endroit ne prouve rien.** J'ai d'abord
+> mesuré « l'herbe » à 128, contre 92 aujourd'hui. L'échantillon tombait à cheval sur le
+> bord du mur et sur sa ligne d'arête. Le même genre d'erreur que la colonne tombée dans
+> la porte (§7) : une position non vérifiée donne une conclusion fausse, avec d'autant
+> plus de force qu'elle a l'air précise. **Les positions de mesure se demandent au plan**
+> (`SonderLaColonneDuMur` recensait colonnes et rangées), elles ne se devinent pas.
+
+Restent 11 tuiles dans `Assets/TileSheet/Mur3D/` : 4 `mur3d` (face visible), 4
+`mur3d_couvert` (face transparente), 3 `ombre3d`. Les 4 `mur3d_int` ont été supprimées,
+et `Tools/comfyui/fabriquer_mur_interieur.py` est passé dans
+`Tools/comfyui/archive/` avec son raisonnement.
+
+> **Deux « rangs intérieurs » homonymes, à ne pas confondre.** Le *rang intérieur de la
+> bande* (`SonderLaBandeDuMur`) est le bord de l'enceinte qui longe le camp — une notion
+> de **plan**, toujours vraie. Le *rang intérieur du mur* (`mur3d_int_*`) était une
+> **tuile** posée à côté du mur, retirée le 2026-09-27 parce qu'elle ne pouvait pas
+> donner d'épaisseur. Même mot, deux choses sans rapport.
+
 
 ### L'Input System — lectures directes
 
@@ -480,6 +741,50 @@ d'Unity (Tilemap, palettes de tuiles, Rule Tiles, `LevelBuilder`).
 ## 6. Dette technique connue
 
 **Corrigés** (correctifs écrits, recompilation et valeurs sérialisées vérifiées dans l'éditeur) :
+
+- **La grille verte du camp.** Le sol pavé affichait un quadrillage vert sur toute la place.
+  Ce n'était **pas** un défaut de pose : les six pièces « `TX Tileset Grass Pavement` »
+  du pack contiennent, lues ligne par ligne, **19 à 30 % de pixels d'herbe**. Ce sont des
+  dalles posées *sur* de l'herbe, conçues pour être éparpillées sur une prairie ; en
+  dallage continu — ce qu'est une place pavée — leurs bords d'herbe dessinaient la grille.
+  Aucune reprise de la pose ne l'aurait effacée.
+
+  `Stone Ground` ne donnait rien de mieux : sur ses quinze pièces pleine pierre, **une
+  seule** est réellement sans couture, et c'est un aplat uni. Le pack n'a pas de sol
+  continu exploitable. Décision de l'auteur : **générer le pavage avec ComfyUI**.
+
+  Chaîne retenue (`Tools/comfyui/fabriquer_pave.py`, vérifiée sur la capture du camp) :
+
+  ```
+  FLUX.2 Klein 9B + LoRA spritesheet, 1024
+    → BOX 256                    (le pavé passe de 55 px à 14 px : 2 à 3 par tuile de 32)
+    → découpe 32 × 32
+    → jitter de teinte (les 4 variantes)
+    → MIROIR                     (couture 0,0 mesurée)
+    → étirement d'histogramme sur la rampe du jeu
+    → quantification à 5 tons
+  ```
+
+  Mesures de sortie : couture **0,0 / 0,0**, teinte dominante **46-63 %**, joint **3-5 %**,
+  couverture **100 %** de la cellule. Quatre tuiles en `Assets/TileSheet/Pave/`, posées par
+  `InstallerLePave` (filtre **Point**, compression **nulle**, PPU **32** — sans quoi le
+  dallage se floute et les joints disparaissent). `PoseDesBords` les charge en priorité et
+  **replie sur le pack** si le dossier est absent.
+
+  > **C'est l'amplitude du joint qui faisait le défaut, pas sa couleur.** Mesuré sur les
+  > pièces du pack : dalle à 123 de luminance, joint à 109, soit un ratio de **0,88** —
+  > un joint à peine plus sombre, donc invisible. Une première rampe à 0,65 fit revenir un
+  > quadrillage **noir** au lieu du quadrillage vert. Changer la couleur du joint ne
+  > supprime pas la grille ; changer son **écart** la supprime.
+
+  > **Deux pièges, tous deux dans le domaine public.** Le *décalage-fondu* (rouler l'image
+  > de la moitié et fondre) **ne garantit pas** la périodicité : coutures mesurées de 17 à
+  > 35 sur une rampe de 60 unités. Le **miroir** est la seule méthode exacte — le bord droit
+  > devient identique au bord gauche par construction. Et l'**autocorrelation est un
+  > piège** : elle trouve une « période » dans le simple bruit de tramage (117 px puis
+  > 127 px en tête, deux découpages sans aucun pavé). Elle classe, elle ne juge pas —
+  > d'où le test de teinte dominante à 33 % qui rejette le bruit.
+
 
 - **Un clic d'attaque sur deux était jeté en silence.** C'est le défaut le plus coûteux du jeu.
   `MobHealth.OnHitTime` valait 0,76 s **en dur**, alors que la cadence d'attaque du joueur
@@ -793,13 +1098,44 @@ corrigés dans la foulée :
 > (« LA SOURCE EST AU NORD… ») avait été perdue, et l'apostrophe de « QUELQU'UN » mangée par le
 > JSON. Les deux sont restaurés et relus sur disque.
 
-**Non vérifié** :
+   de pavé que la seconde. **Les cinq parcelles non pavées autour du camp ne sont pas un
+   défaut** : c'est l'enceinte, et elle est faite de prefabs (piliers, briques), pas de
+   tuiles. Une cellule `Enceinte` laisse donc voir de l'herbe en dessous, **par conception** —
+> une sonde qui lit « pas de tuile `Enceinte` » comme « herbe » signalera une fausse
+> alerte. Les 622 pavés et les 107 cellules d'enceinte s'additionnent : 729 des deux côtés.
 
-- *(rien pour l'instant)* — les chantiers A à D, la migration de l'Input System, le flux de mort
-  et les interruptions sont tous passés en main.
+**Le village n'existe pas encore.** Le camp est en (75, 14) sur une carte de 150×150, le
+village en (75, 144) — soit **au bord nord de la carte**, et le chemin s'y arrête. La
+frontière est donc un **bord de carte**, pas un trou : 26 % de la capture du village est du
+hors-carte noir, et c'est exact. **Décision de l'auteur (2026-09-27) : ne rien faire pour
+l'instant** — la transition de scène se fera quand la scène existera. Aucun code de
+chargement de scène n'existe depuis `Roguelike` à ce jour.
 
 **Nettoyage** :
 
+- **`Tools/vues/` est ignoré par git** (règle ajoutée le 2026-09-27). C'est le dossier
+  d'**écriture** de `CaptureVues.cs` : chaque appel y dépose un PNG, soit 20 Mo de
+  captures de travail que `Capturer()` reconstruit en une seconde. **La règle ne touche
+  pas aux fichiers déjà suivis** — les six vues de référence (camp, avenue, ruines,
+  arène, anomalie, cratère) restent dans le dépôt. Pour en ajouter une malgré la règle :
+  `git add -f Tools/vues/<nom>.png`.
+- **Les sondes `Sonder*.cs` se suppriment après usage**, sauf celles qui mesurent un
+  état durable (`SonderLaHauteurDuMur`, `SonderLaBandeDuMur`, `SonderLEpaisseurDuMur`).
+  Trois sondes ont été supprimées le 2026-09-27 parce qu'elles testaient des choses
+  devenues fausses : `SonderLeRangInterieur` (rang intérieur retiré), `SonderLeMurDuCamp`
+  et `SonderLaFacade` ne dupliquaient plus rien. **Une sonde qui ment est pire
+  qu'une sonde absente** : elle donne une réponse fausse avec l'air d'une mesure.
+- **`01_camp.png` est une vue de référence, pas une capture de travail.** Elle est suivie
+  par git, donc `.gitignore` ne la protège pas : la régénérer la modifie. C'est
+  volontaire — le camp ayant changé, la référence doit suivre — mais c'est un point à
+  vérifier avant chaque commit (`git status` la fait apparaître).
+- **Vérifier l'intégrité des `.meta` après tout nettoyage.** C'est un piège récurrent du
+  projet : un `delete_asset` mal ciblé laisse un `.meta` sans asset, et un asset ajouté à
+  la main s-importe avec un GUID neuf qui casse les références. La vérification tient en
+  deux lignes, et elle vaut à chaque fin de chantier :
+  ```powershell
+  Get-ChildItem "Assets" -Recurse -Filter "*.meta" | ForEach-Object { $a=$_.FullName -replace '\.meta$',''; if (-not (Test-Path $a)) { "ORPHELIN : " + $_.Name } }
+  ```
 - **`Assets/Settings/InputManager.preset` est un orphelin** (54,3 Ko, 1 826 lignes). Il déclare
   `m_Axes.Array.size: 30` et remplit les indices 0 à 29, alors que l'asset vivant
   `ProjectSettings/InputManager.asset` en compte **18**. Son GUID (`d32a4a57bc95762439c2efe1c9c03c3a`)
@@ -880,6 +1216,29 @@ unity command editor_stop
 > Les chemins passés à `--save_path` sont résolus **sous `Assets/`** (racine d'authoring).
 > Capturer dans `Assets/` crée donc de vrais dossiers dans le projet — les supprimer après
 > usage avec `unity command delete_asset --asset <chemin> --confirm true`.
+
+> **Piège — `eval` mange les guillemets, et un test qui n'a pas tourné ne prouve rien.**
+> `unity command eval` retire les `"` de son expression. Tous les appels de la forme
+> `eval 'return(...CapturerAu("90murouest", ...))'` **échouent** : la sortie dit
+> `Invalid number` ou `The name 'urdebug' does not exist`, selon ce que le contenu
+> devient. Corollaires :
+>
+> - **Aucun littéral de chaîne ne peut être passé à `eval`.** Un filtre
+>   `s.name.Contains("int")` devient `Contains(int)` — le mot-clé — et ne compile pas.
+>   Le test échoue, la commande rend une erreur, et si l'on redirige la sortie
+>   (`| Out-Null`) **l'échec passe inaperçu**.
+> - **Un nom de capture libre est impossible.** Il faut une vue nommée dans
+>   `CaptureVues.cs` (d'où `VueMurOuest`).
+> - **Les tirets bas sont encore pires** : `"90_mur"` est lu `90` puis `_mur` comme un
+>   séparateur de chiffres C#.
+>
+> C'est exactement ce qui a produit une fausse alerte de rendu : un test comparait deux
+> captures, la commande de retrait échouait en silence, l'image « comparée » était
+> l'ancienne à chaque fois — d'où un « le rang intérieur ne se dessine pas » qui était
+> faux. **Le test de référence, lui, passe par une méthode compilée**
+> (`SonderLeRecouvrementDuMur.RetirerLeRangInterieur`) : retirer 84 cellules change
+> l'image, les remettre la restitue. Masquer la sortie d'un `eval` n'est jamais neutre :
+> c'est souvent là que se cache l'échec.
 
 Les commandes `unity` sont aussi disponibles en **MCP** : le serveur est configuré pour
 Claude Code et VS Code, et expose ~151 outils.

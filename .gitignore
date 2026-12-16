@@ -114,6 +114,25 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
 # ---------------------------------------------------------------------------
+# Sorties d'outils — regenerables, donc jamais dans le depot
+# ---------------------------------------------------------------------------
+# `Tools/vues` est le dossier d'ECRITURE de `Assets/Editor/CaptureVues.cs` :
+# chaque appel y depose un PNG. Ces images sont des captures de travail, pas des
+# assets — 20 Mo pour un dossier que `Capturer()` reconstruit en une seconde.
+#
+# LA REGLE NE TOUCHE PAS AUX FICHIERS DEJA SUIVIS. Six vues de reference le sont
+# (camp, avenue, ruines, arene, anomalie, cratere) : `.gitignore` ne s'applique
+# qu'aux fichiers non suivis, donc elles restent dans le depot.
+#
+# Pour ajouter une nouvelle vue de reference malgre la regle :
+#     git add -f Tools/vues/<nom>.png
+#
+# On n'ignore PAS `Tools/` entier : les 124 scripts et donnees de niveau
+# qu'il contient sont la source du projet.
+/Tools/vues/
+
+
+# ---------------------------------------------------------------------------
 # Exclusions propres au projet Caution Anomaly (ajoutees a la main)
 # ---------------------------------------------------------------------------
 

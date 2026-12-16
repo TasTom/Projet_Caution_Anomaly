@@ -18,6 +18,13 @@ public class DialogueUI : MonoBehaviour
     public Text nameText;
     public Text bodyText;
 
+    [Tooltip("Image du portrait, a gauche du texte. Le cadre entier est masque quand le " +
+             "PNJ n'a pas de portrait : un cadre vide se lirait comme un portrait manquant.")]
+    public Image portraitImage;
+
+    [Tooltip("Conteneur du portrait (cadre + image). Masque quand il n'y a pas de portrait.")]
+    public GameObject portraitFrame;
+
     [Tooltip("Texte d'aide affiche en bas de la boite.")]
     public Text hintText;
 
@@ -129,18 +136,37 @@ public class DialogueUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Ouvre une conversation.
+    /// Ouvre une conversation, sans portrait.
     /// </summary>
     /// <param name="speaker">Nom affiche en haut de la boite.</param>
     /// <param name="lines">Lignes de dialogue, affichees une par une.</param>
     public static void Open(string speaker, string[] lines)
+    {
+        Open(speaker, lines, null);
+    }
+
+    /// <summary>
+    /// Ouvre une conversation avec le portrait du personnage.
+    ///
+    /// Sur POURQUOI un portrait est AFFECTE ou non, et pas seulement « present » : les sept PNJ
+    /// de la scene n'ont pas tous une tete dessinee, et un cadre affiche avec une image vide
+    /// se lit comme un portrait manquant — un defaut d'affichage, pas une absence voulue.
+    /// On masque donc le cadre ENTIER quand il n'y a rien a montrer.
+    ///
+    /// Le portrait est passe EN PARAMETRE et non lu depuis le PNJ : DialogueUI n'a aucune
+    /// raison de connaitre NpcDialogue. C'est l'appelant qui sait qui parle, c'est donc a lui
+    /// de le dire — et ca permet d'ouvrir une conversation sans PNJ (un panneau, une pancarte,
+    /// un monologue) sans detourner un objet existant.
+    /// </summary>
+    /// <param name="portrait">Portrait a afficher, ou null.</param>
+    public static void Open(string speaker, string[] lines, Sprite portrait)
     {
         if (instance == null || lines == null || lines.Length == 0)
         {
             return;
         }
 
-        instance.Begin(speaker, lines);
+        instance.Begin(speaker, lines, portrait);
     }
 
     /// <summary>
@@ -165,7 +191,7 @@ public class DialogueUI : MonoBehaviour
         instance.Close();
     }
 
-    private void Begin(string speaker, string[] lines)
+    private void Begin(string speaker, string[] lines, Sprite portrait)
     {
         currentSpeaker = speaker;
         queue.Clear();
@@ -177,6 +203,19 @@ public class DialogueUI : MonoBehaviour
         if (panel != null)
         {
             panel.SetActive(true);
+        }
+
+        // Le portrait, avant le nom : si l'image est absente, tout le cadre disparait et le
+        // texte reprend la place. On ne laisse jamais un cadre vide.
+        if (portraitImage != null)
+        {
+            portraitImage.sprite = portrait;
+            portraitImage.enabled = portrait != null;
+        }
+
+        if (portraitFrame != null)
+        {
+            portraitFrame.SetActive(portrait != null);
         }
 
         if (nameText != null)

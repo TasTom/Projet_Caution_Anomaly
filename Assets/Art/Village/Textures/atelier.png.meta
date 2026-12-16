@@ -1,0 +1,1477 @@
+fileFormatVersion: 2
+guid: 4bf931607dde9404a93acf29c7a85083
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8726787790394059661
+    second: atelier_0
+  - first:
+      213: 2624864522317655664
+    second: atelier_1
+  - first:
+      213: -3321774168544365579
+    second: atelier_2
+  - first:
+      213: 6582044669669265975
+    second: atelier_3
+  - first:
+      213: 4592833540388997821
+    second: atelier_4
+  - first:
+      213: 5052757468449514244
+    second: atelier_5
+  - first:
+      213: -2005343547952554301
+    second: atelier_6
+  - first:
+      213: -2132733376121672437
+    second: atelier_7
+  - first:
+      213: 243601431526281861
+    second: atelier_8
+  - first:
+      213: -1675136509673405924
+    second: atelier_9
+  - first:
+      213: -676672386246777270
+    second: atelier_10
+  - first:
+      213: 7783372753959608080
+    second: atelier_11
+  - first:
+      213: 3010610700283211807
+    second: atelier_12
+  - first:
+      213: 2881924244013678367
+    second: atelier_13
+  - first:
+      213: -5186151294961113014
+    second: atelier_14
+  - first:
+      213: 1622787639225833890
+    second: atelier_15
+  - first:
+      213: 6138998348736150593
+    second: atelier_16
+  - first:
+      213: -7634747500299684004
+    second: atelier_17
+  - first:
+      213: 4046038255860423706
+    second: atelier_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: atelier_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 708a0301b2f83ac4d8b9b935c2f5f9b4
+      internalID: -1207436235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_1_0
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9f81e61f7067b247b9a56e8a7abc405
+      internalID: -1408588998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_2_0
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb24b24606244de45a1551d48d39f38a
+      internalID: -645376803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_3_0
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47629a951d851f24fae2814858be0a41
+      internalID: 1836388739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_4_0
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a89565d62bf8034bbd0b213a4039e53
+      internalID: -344966589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_5_0
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a902acc59637b654f8d99c31794e38a4
+      internalID: -1783362521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_6_0
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4dae7b864532ec4cbb0ad1844cffd15
+      internalID: -1143124259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_7_0
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 421e29844eb0f4f4e925b3fad43261ae
+      internalID: -1302444197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_0_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0269005b2afa0c740b3927d22fe3f9a9
+      internalID: -732198576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_1_1
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40a319c088a97514d89e6ff2413ece0a
+      internalID: 826705561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_2_1
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8379acad681308245bb88bd004e6ed4b
+      internalID: -1520477673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_3_1
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 189951da5c512e84a9ab09905e7ca4a3
+      internalID: 1455824879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_4_1
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd4ea86e7a022eb4e97e643b7c32ab1c
+      internalID: 372989941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_5_1
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5c4feaca9bf8364eb3ab145e057bdc8
+      internalID: -455234588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_6_1
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf4f5ffce6e3c6f4a874519b3ae8be2e
+      internalID: 1080821768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_7_1
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a1102568a584384eb5280d73c006098
+      internalID: 76880691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_0_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c7197129ee48594180affe1bfcb8fa3
+      internalID: -1937407351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_1_2
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bfce4cac7ef3014e8d7a37c326c1ce3
+      internalID: 826822065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_2_2
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9330d1b76191e4146ad67d09aede502f
+      internalID: -1195281577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_3_2
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7ba259dc6e40484bafe7c2173f29e32
+      internalID: -158602651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_4_2
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bdb202c65328b746adc586cd5331359
+      internalID: 1733648164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_5_2
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d6fa1259698efa43864327b90932490
+      internalID: -50334388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_6_2
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9b151f019178e840b314004aa6a2787
+      internalID: -1164583672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_7_2
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8585e3a5cfabeac409b8763f8fc0a6c3
+      internalID: 1806165036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_0_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d716b9a18c701704684d3391cdf6cdbb
+      internalID: -351699645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_1_3
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88ca878f45a15164eae4832c73e5c744
+      internalID: 707385229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_2_3
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cf12430540cd3547aeb43f032044226
+      internalID: -597165676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_3_3
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c20bfd76a897874f9cad95d13ab6edb
+      internalID: -198209883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_4_3
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef5c23d77e103794a851801791ec8f1f
+      internalID: -1070463550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_5_3
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77baf89dcb1b7214ea15a543444390fc
+      internalID: 909961573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_6_3
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afe4c3b5d828e79459cdf18c3bb74856
+      internalID: -1486946979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_7_3
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65bc98f52d926b34193bb807e2a4b97a
+      internalID: -1023791737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_0_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52c3669ebc3b33142805d9d6f67ef829
+      internalID: -468294193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_1_4
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2a7e892ea0f2c045bbb7ca8a6c5b87b
+      internalID: 817460038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_2_4
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cfca1e2fd1cd354e8fc25b36bf5b80c
+      internalID: -461276363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_3_4
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92761bbad73abfd4091f1188162c076c
+      internalID: -1120943335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_4_4
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 652d005aca7ce3540be20bc74b1c3ad4
+      internalID: -1011146490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_5_4
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff57cba94f59d424e805d353994b6529
+      internalID: -1723106104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_6_4
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e453ef39b58716b429080418f8c07bfe
+      internalID: 54420496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_7_4
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1ea2b6c4b00e724c9f0eacc161d73ed
+      internalID: 1333300853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_0_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31592aa8be9330c468a417efc3c5ef10
+      internalID: -783163810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_1_5
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49161d80d29af01469f525d7a29c45be
+      internalID: -2118069235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_2_5
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b808e531840d94f4f881b3ebd23244b1
+      internalID: -1845008087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_3_5
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96ba1755b346c274c8f74f3c8bb47abe
+      internalID: 1759407210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_4_5
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf0d503715cd4ed41b8b887d3e60f2f6
+      internalID: 1384149400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_5_5
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 356942ab1051f554fb2fde2c93dfaea3
+      internalID: -1003775436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_6_5
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88f314ab4926c604d90f076102104407
+      internalID: -1997581763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_7_5
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87965cf57bcbaf44a88bae14e435b126
+      internalID: 928594971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_0_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c17f16dccac5b4d42a6aaf06e234e8bc
+      internalID: 1817584596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_1_6
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eadfa466a62dc364c80430e4df24d52e
+      internalID: 2104990205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_2_6
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ed5c95e38fc97943bd41d563d98aa55
+      internalID: 594487543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_3_6
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f6495f4b5d83804090e912484c282bd
+      internalID: 579451919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_4_6
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dff5e24d135f194f8ba18fffbc7dc99
+      internalID: -762127811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_5_6
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 147507faff64c5c47a4c72dab670d934
+      internalID: -360770398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_6_6
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81c5969e2e0012046baa56e653f74ceb
+      internalID: 522190945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atelier_7_6
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 621862331ccdab1468da694c60b83e31
+      internalID: 226596263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fc1361ec55fd2a6469fe88668de20ec4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      atelier_0_0: -1207436235
+      atelier_0_1: -732198576
+      atelier_0_2: -1937407351
+      atelier_0_3: -351699645
+      atelier_0_4: -468294193
+      atelier_0_5: -783163810
+      atelier_0_6: 1817584596
+      atelier_1_0: -1408588998
+      atelier_1_1: 826705561
+      atelier_1_2: 826822065
+      atelier_1_3: 707385229
+      atelier_1_4: 817460038
+      atelier_1_5: -2118069235
+      atelier_1_6: 2104990205
+      atelier_2_0: -645376803
+      atelier_2_1: -1520477673
+      atelier_2_2: -1195281577
+      atelier_2_3: -597165676
+      atelier_2_4: -461276363
+      atelier_2_5: -1845008087
+      atelier_2_6: 594487543
+      atelier_3_0: 1836388739
+      atelier_3_1: 1455824879
+      atelier_3_2: -158602651
+      atelier_3_3: -198209883
+      atelier_3_4: -1120943335
+      atelier_3_5: 1759407210
+      atelier_3_6: 579451919
+      atelier_4_0: -344966589
+      atelier_4_1: 372989941
+      atelier_4_2: 1733648164
+      atelier_4_3: -1070463550
+      atelier_4_4: -1011146490
+      atelier_4_5: 1384149400
+      atelier_4_6: -762127811
+      atelier_5_0: -1783362521
+      atelier_5_1: -455234588
+      atelier_5_2: -50334388
+      atelier_5_3: 909961573
+      atelier_5_4: -1723106104
+      atelier_5_5: -1003775436
+      atelier_5_6: -360770398
+      atelier_6_0: -1143124259
+      atelier_6_1: 1080821768
+      atelier_6_2: -1164583672
+      atelier_6_3: -1486946979
+      atelier_6_4: 54420496
+      atelier_6_5: -1997581763
+      atelier_6_6: 522190945
+      atelier_7_0: -1302444197
+      atelier_7_1: 76880691
+      atelier_7_2: 1806165036
+      atelier_7_3: -1023791737
+      atelier_7_4: 1333300853
+      atelier_7_5: 928594971
+      atelier_7_6: 226596263
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

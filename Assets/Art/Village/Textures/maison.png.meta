@@ -1,0 +1,1613 @@
+fileFormatVersion: 2
+guid: 65f3835fc41b0b249b0c845eccd469bd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1298665087861477695
+    second: maison_0
+  - first:
+      213: 8986179114161995723
+    second: maison_1
+  - first:
+      213: -4557857997825320336
+    second: maison_2
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: maison_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b057af8608bb54546bfb1d66e733d79f
+      internalID: 1931361551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_1_0
+      rect:
+        serializedVersion: 2
+        x: 156.75
+        y: 0
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4831825403d76df429c8086c8420fc26
+      internalID: -245587290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_2_0
+      rect:
+        serializedVersion: 2
+        x: 313.5
+        y: 0
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cd7b1fccca0b5d4fbe045b58f5b2014
+      internalID: 1356034546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_3_0
+      rect:
+        serializedVersion: 2
+        x: 470.25
+        y: 0
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1145b863609b2814688a34771cbddb8c
+      internalID: 1655051908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_4_0
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 0
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c18a184209a659a4284b4b51291e6889
+      internalID: -910931356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_5_0
+      rect:
+        serializedVersion: 2
+        x: 783.75
+        y: 0
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 008051f863fe13e45809f950f3d648a5
+      internalID: -472978368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_6_0
+      rect:
+        serializedVersion: 2
+        x: 940.5
+        y: 0
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbea8fa5792f35648bd8bbb1e2dc8b11
+      internalID: 1816567189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_7_0
+      rect:
+        serializedVersion: 2
+        x: 1097.25
+        y: 0
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5b428ff3b2c37048b40265f352d389c
+      internalID: -170002820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_0_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97c1b64221fe6f94ab434cb5ecb01bb4
+      internalID: 2036085235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_1_1
+      rect:
+        serializedVersion: 2
+        x: 156.75
+        y: 156.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81e8e7ebaab250942a1531dd2bc2efbc
+      internalID: 1354740122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_2_1
+      rect:
+        serializedVersion: 2
+        x: 313.5
+        y: 156.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 185fdb512a07c634295a565e3176c204
+      internalID: 826508718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_3_1
+      rect:
+        serializedVersion: 2
+        x: 470.25
+        y: 156.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c22b99a4850b3ea409cd2d3dbf2c432a
+      internalID: -439105713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_4_1
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 156.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02a7bf9078680214eabbd03d168f3c8e
+      internalID: -264503248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_5_1
+      rect:
+        serializedVersion: 2
+        x: 783.75
+        y: 156.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cccd687735bf6442a5d6e93513c4658
+      internalID: 931660942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_6_1
+      rect:
+        serializedVersion: 2
+        x: 940.5
+        y: 156.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1eab1caffae6ed94b8a0523f680231d4
+      internalID: 214974619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_7_1
+      rect:
+        serializedVersion: 2
+        x: 1097.25
+        y: 156.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 998dada7377210a4e8724d25b2ca18dd
+      internalID: -1038786469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_0_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 313.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5be3f32676264641a5fa467daa457ae
+      internalID: -1642083767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_1_2
+      rect:
+        serializedVersion: 2
+        x: 156.75
+        y: 313.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d430ef2f18799f4ebcd9d3cb77d95c6
+      internalID: -943540155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_2_2
+      rect:
+        serializedVersion: 2
+        x: 313.5
+        y: 313.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d237f8742b4a57f45adbcdf27674e32f
+      internalID: -957378507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_3_2
+      rect:
+        serializedVersion: 2
+        x: 470.25
+        y: 313.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b63f94945c2033046b149e0f8cd9f07f
+      internalID: -373748148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_4_2
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 313.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5281fb15c4d5b74d8b9d8a2d1f0cad0
+      internalID: 1740928613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_5_2
+      rect:
+        serializedVersion: 2
+        x: 783.75
+        y: 313.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f21ab3fa40857b4c9c442aab626d4a6
+      internalID: 923636659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_6_2
+      rect:
+        serializedVersion: 2
+        x: 940.5
+        y: 313.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbc2708f036a50043925b628ee7e16e2
+      internalID: 1787454973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_7_2
+      rect:
+        serializedVersion: 2
+        x: 1097.25
+        y: 313.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54833281cbc0c6f4e8bd09ce4b13712f
+      internalID: -560762721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_0_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 470.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70c055a2f64922b4ab1c8620ebd70354
+      internalID: 626829496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_1_3
+      rect:
+        serializedVersion: 2
+        x: 156.75
+        y: 470.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7f36cbe9ce4e68408bc6730c7a50679
+      internalID: -94263526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_2_3
+      rect:
+        serializedVersion: 2
+        x: 313.5
+        y: 470.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b468d807fb741f49b90ef7293db8e07
+      internalID: -869975922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_3_3
+      rect:
+        serializedVersion: 2
+        x: 470.25
+        y: 470.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfd090f986af4434ba74ad76fa5e3238
+      internalID: -2648356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_4_3
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 470.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8914408f21a2a984eb675bb25b5e6a3e
+      internalID: 1780016089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_5_3
+      rect:
+        serializedVersion: 2
+        x: 783.75
+        y: 470.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fee087d134f3c849bee01b63361dd04
+      internalID: 669489558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_6_3
+      rect:
+        serializedVersion: 2
+        x: 940.5
+        y: 470.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e01c1eaa6f0cfbe4ab09c0e7b8291bb5
+      internalID: -2055848391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_7_3
+      rect:
+        serializedVersion: 2
+        x: 1097.25
+        y: 470.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6557e86937486bc48bb317017e3a539e
+      internalID: 1602613466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_0_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 627
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 750fc20004e5ca2409a0ee9e317edf7c
+      internalID: -1229250528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_1_4
+      rect:
+        serializedVersion: 2
+        x: 156.75
+        y: 627
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeff88aa72a9c0a4e85dbbf6960bf979
+      internalID: 1038382654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_2_4
+      rect:
+        serializedVersion: 2
+        x: 313.5
+        y: 627
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d34a28c1621f16944a32e3fb88c1bdd2
+      internalID: 2129541795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_3_4
+      rect:
+        serializedVersion: 2
+        x: 470.25
+        y: 627
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eee027596a13274095e81e3246cf1df
+      internalID: -1098471453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_4_4
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 627
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf75ea1fdd6b7b34fb8663e3a09633ea
+      internalID: 168365195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_5_4
+      rect:
+        serializedVersion: 2
+        x: 783.75
+        y: 627
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bb0324b4e81b284e9fcca01f77a7dcc
+      internalID: 1711285397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_6_4
+      rect:
+        serializedVersion: 2
+        x: 940.5
+        y: 627
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e05580c44798554082ef5520665e06c
+      internalID: -1160910322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_7_4
+      rect:
+        serializedVersion: 2
+        x: 1097.25
+        y: 627
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa8c064e9a1d2cf4ab51fb9835468ab4
+      internalID: 1957230306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_0_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 783.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96c59995f78c6da4594d37767f101b43
+      internalID: -839392324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_1_5
+      rect:
+        serializedVersion: 2
+        x: 156.75
+        y: 783.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c03709f723b299d47933e3bd1d532f62
+      internalID: 1827183900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_2_5
+      rect:
+        serializedVersion: 2
+        x: 313.5
+        y: 783.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e21921f84c87e6846813ab819854f927
+      internalID: 603252085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_3_5
+      rect:
+        serializedVersion: 2
+        x: 470.25
+        y: 783.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d92857ad2a7b47f4cabfa66a11f8a998
+      internalID: -422544890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_4_5
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 783.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4517f7c9c1be67a41ae5f9cdeb72f1b6
+      internalID: -25715397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_5_5
+      rect:
+        serializedVersion: 2
+        x: 783.75
+        y: 783.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 730dbb1ac238c3c4fb608c9d0ea62df6
+      internalID: -608190508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_6_5
+      rect:
+        serializedVersion: 2
+        x: 940.5
+        y: 783.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ba55a0b2a05d54408770c82a7896c5e
+      internalID: -2045287150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_7_5
+      rect:
+        serializedVersion: 2
+        x: 1097.25
+        y: 783.75
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b0852ce14e063f44891e5b433c7340e
+      internalID: 975919639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_0_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 940.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1870911d72801f944b1f2cc34c5cfe88
+      internalID: -171757478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_1_6
+      rect:
+        serializedVersion: 2
+        x: 156.75
+        y: 940.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36d21449d4d1639418630cf26d5a1c21
+      internalID: -979032655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_2_6
+      rect:
+        serializedVersion: 2
+        x: 313.5
+        y: 940.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44f9f169d88a8d148897b63d4694365b
+      internalID: -442796499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_3_6
+      rect:
+        serializedVersion: 2
+        x: 470.25
+        y: 940.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c66c4ade14fbb3e4c8eb8170ceafd26f
+      internalID: 2140478589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_4_6
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 940.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d1861667aca62d4ab048a4019ab169b
+      internalID: 1879840196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_5_6
+      rect:
+        serializedVersion: 2
+        x: 783.75
+        y: 940.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ed37d1b2bc2e274bb39d89fbad0f872
+      internalID: -284755235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_6_6
+      rect:
+        serializedVersion: 2
+        x: 940.5
+        y: 940.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73ddd3e8506a4c14a923593b0deb2415
+      internalID: -1709666388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_7_6
+      rect:
+        serializedVersion: 2
+        x: 1097.25
+        y: 940.5
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00f8ed66cbaf278438e94218ffb30d13
+      internalID: -484700484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_0_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1097.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a50728aad866bb48916a8ebd8e52fa7
+      internalID: -2072791019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_1_7
+      rect:
+        serializedVersion: 2
+        x: 156.75
+        y: 1097.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54fcacaaac8c15342be72da97000a004
+      internalID: -340221986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_2_7
+      rect:
+        serializedVersion: 2
+        x: 313.5
+        y: 1097.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d158c33ae0e2927429a44965fe6de77f
+      internalID: 1350041514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_3_7
+      rect:
+        serializedVersion: 2
+        x: 470.25
+        y: 1097.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2da4210afe4629c42937ada39003c06f
+      internalID: -777535234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_4_7
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 1097.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c1597d757a4a63439e8f1deaec1134f
+      internalID: 1669449381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_5_7
+      rect:
+        serializedVersion: 2
+        x: 783.75
+        y: 1097.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1e4be830522f3c458cf60be59fe4277
+      internalID: 1947631899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_6_7
+      rect:
+        serializedVersion: 2
+        x: 940.5
+        y: 1097.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 182baf5b035b3c3468227561fd2da532
+      internalID: 121863628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: maison_7_7
+      rect:
+        serializedVersion: 2
+        x: 1097.25
+        y: 1097.25
+        width: 156.75
+        height: 156.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1983b797a2340384b8c11aedb2e66f11
+      internalID: -1464111445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c33446c2aa2f57847bb5875563cc81ca
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      maison_0_0: 1931361551
+      maison_0_1: 2036085235
+      maison_0_2: -1642083767
+      maison_0_3: 626829496
+      maison_0_4: -1229250528
+      maison_0_5: -839392324
+      maison_0_6: -171757478
+      maison_0_7: -2072791019
+      maison_1_0: -245587290
+      maison_1_1: 1354740122
+      maison_1_2: -943540155
+      maison_1_3: -94263526
+      maison_1_4: 1038382654
+      maison_1_5: 1827183900
+      maison_1_6: -979032655
+      maison_1_7: -340221986
+      maison_2_0: 1356034546
+      maison_2_1: 826508718
+      maison_2_2: -957378507
+      maison_2_3: -869975922
+      maison_2_4: 2129541795
+      maison_2_5: 603252085
+      maison_2_6: -442796499
+      maison_2_7: 1350041514
+      maison_3_0: 1655051908
+      maison_3_1: -439105713
+      maison_3_2: -373748148
+      maison_3_3: -2648356
+      maison_3_4: -1098471453
+      maison_3_5: -422544890
+      maison_3_6: 2140478589
+      maison_3_7: -777535234
+      maison_4_0: -910931356
+      maison_4_1: -264503248
+      maison_4_2: 1740928613
+      maison_4_3: 1780016089
+      maison_4_4: 168365195
+      maison_4_5: -25715397
+      maison_4_6: 1879840196
+      maison_4_7: 1669449381
+      maison_5_0: -472978368
+      maison_5_1: 931660942
+      maison_5_2: 923636659
+      maison_5_3: 669489558
+      maison_5_4: 1711285397
+      maison_5_5: -608190508
+      maison_5_6: -284755235
+      maison_5_7: 1947631899
+      maison_6_0: 1816567189
+      maison_6_1: 214974619
+      maison_6_2: 1787454973
+      maison_6_3: -2055848391
+      maison_6_4: -1160910322
+      maison_6_5: -2045287150
+      maison_6_6: -1709666388
+      maison_6_7: 121863628
+      maison_7_0: -170002820
+      maison_7_1: -1038786469
+      maison_7_2: -560762721
+      maison_7_3: 1602613466
+      maison_7_4: 1957230306
+      maison_7_5: 975919639
+      maison_7_6: -484700484
+      maison_7_7: -1464111445
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -783,7 +783,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd70dd018d9e94c41ae414406d11966f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  levelToLoad: Roguelike
+  levelToLoad: Tuto
   settingsWindow: {fileID: 517182819}
 --- !u!114 &429271366
 MonoBehaviour:

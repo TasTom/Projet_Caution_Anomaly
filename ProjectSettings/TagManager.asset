@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags:
   - Mob
   layers:
@@ -48,6 +48,9 @@ TagManager:
   - name: Mur
     uniqueID: 865434253
     locked: 0
+  - name: Ombre_Sol
+    uniqueID: 1027981207
+    locked: 0
   - name: Props
     uniqueID: 3455906429
     locked: 0
@@ -69,3 +72,6 @@ TagManager:
   - name: Shadow
     uniqueID: 917492119
     locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []

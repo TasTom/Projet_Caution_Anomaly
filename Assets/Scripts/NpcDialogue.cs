@@ -21,6 +21,10 @@ public class NpcDialogue : MonoBehaviour
     [TextArea(2, 6)]
     public string[] lines;
 
+    [Tooltip("Portrait affiche dans la boite de dialogue. Laisse vide, le cadre du portrait " +
+             "disparait et le texte reprend toute la largeur.")]
+    public Sprite portrait;
+
     [Header("Interaction")]
     [Tooltip("Distance a laquelle le joueur peut parler au PNJ.")]
     public float interactionRadius = 2.5f;
@@ -96,7 +100,7 @@ public class NpcDialogue : MonoBehaviour
             return;
         }
 
-        DialogueUI.Open(npcName, lines);
+        DialogueUI.Open(npcName, lines, portrait);
     }
 
     private void OnTriggerEnter2D(Collider2D collider)

@@ -1,0 +1,24 @@
+﻿{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "return(CautionAnomaly.EditorTools.PoserLaForet.PoserTout());"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": "=== PLAN DE LA FORET (150x150 = 22500 cellules) ===\r\n  Mur           6972  ( 31,0 %)\r\n  Herbe        13252  ( 58,9 %)\r\n  Fleurie        416  (  1,8 %)\r\n  Corrompu       144  (  0,6 %)\r\n  Pierre        1583  (  7,0 %)\r\n  Enceinte       133  (  0,6 %)\r\n\r\n  camp    : (75, 14)\r\n  village : (75, 144)\r\n  sentier : 205 pas\r\n  gardes  : 4\r\n    1. (58, 40)   pas 45 / 204   (22 % du trajet)\r\n    2. (80, 66)   pas 97 / 204   (48 % du trajet)\r\n    3. (91, 92)   pas 132 / 204   (65 % du trajet)\r\n    4. (83, 118)   pas 169 / 204   (83 % du trajet)\r\n\r\n=== TUILES REELLES DISPONIBLES ===\r\n  herbe pleine   : 16  (attendu 16)\r\n  herbe fleurie  : 16  (attendu 16)\r\n  pave           : 4   (4 generees, ou 8 du pack en repli)\r\n  mur compose    : 16 / 16 pieces (bitmask de voisins)\r\n  bord d'herbe   : 24  (attendu 24)\r\n  pierre         : 50  (attendu 50)\r\n\r\ncellules posees : 22500\r\ncellules sans tuile : 0   (doit valoir 0 hors carte)\r\ntuiles de sol utilisees : 73\r\nprefabs d'arbre trouves : 3 / 3\r\nprefabs de buisson trouves : 6 / 6\r\narbres poses : 3116\r\nbuissons poses : 2206   (en lisiere, decoratifs)\r\nclairieres : 16   cellules ouvertes : 323\r\ncellules de foret hors clairiere : 6649   arbres : 3116   densite moyenne : 46.9 %\r\n\r\ncollision de la foret : 6972 cellules, layer 20\r\n  forme composite : 1033 contour(s)\r\n\r\nprefabs de camp : piliers=3 briques=3 mobilier=14 porte=1\r\nporte posee en 75,25\r\nelements d'enceinte : 32\r\nmeubles poses : 18\r\n\r\ntuiles de mur : 4\r\ncellules de mur posees : 133\r\ncalque de tri          : Mur   ordre 0   mode Individual\r\nancre du Tilemap       : (0.50, 0.00, 0.00)\r\n\r\n  === CE QUE LES MURS RECOUVRENT ===\r\n  cellules de sol du camp masquees : 98\r\n  props masques                    : 71\r\n\r\n  >>> 71 prop(s) sont CACHES par un mur.\r\n      Ils existent, la collision est active, mais le joueur ne\r\n      les voit pas : ils sont derriere un mur de 3 cellules.\r\n      Les deplacer, ou reduire le mur.\r\n\r\n  Les trois cellules d'un mur occupent y, y+1 et y+2 a partir de\r\n  sa cellule de sol. L'ancre (0.5, 0) est ce qui place le PIED\r\n  sur le bas de la case ÔÇö avec l'ancre par defaut (0.5, 0.5), le\r\n  mur monterait d'une demi-case de trop.\r\n\r\n  L'ordre de tri par cellule vient de `TuileTrieeParY`, pas du\r\n  Tilemap : un mur du sud doit passer DEVANT un mur du nord qui\r\n  le chevauche sur deux cellules. Sans ce tri, l'ordre dependrait\r\n  du decoupage en paquets, donc du hasard.\r\n\r\ngrille   : Grid\r\ncouche   : Camp_Ombre   (rendu DESACTIVE ÔÇö outil de maquette)\r\ncellules ombree : 67   (refusees car sur du pave : 6)\r\n\r\n  Pour la voir : cocher le TilemapRenderer de ┬½ Camp_Ombre ┬╗,\r\n  ou activer le menu 28 ci-dessous, qui le rend et le capture,\r\n  puis le rendormit. Un outil qui laisse un etat derriere lui est\r\n  un outil qu'on oubliera d'├®teindre.\r\n\r\nduree : 817 ms\r\n"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\tomta\\Desktop\\projet_git\\Projet_Caution_Anomaly"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

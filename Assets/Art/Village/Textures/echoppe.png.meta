@@ -1,0 +1,1447 @@
+fileFormatVersion: 2
+guid: 8487df6c436d22a42acde718e5db4fea
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6815438346183420493
+    second: echoppe_0
+  - first:
+      213: -8231822332750823214
+    second: echoppe_1
+  - first:
+      213: 6048157041544356379
+    second: echoppe_2
+  - first:
+      213: -3348566669663351438
+    second: echoppe_3
+  - first:
+      213: -7465913494362884377
+    second: echoppe_4
+  - first:
+      213: 80502593989007411
+    second: echoppe_5
+  - first:
+      213: -4398005319874007581
+    second: echoppe_6
+  - first:
+      213: 8755155123204714127
+    second: echoppe_7
+  - first:
+      213: 4148328976027206575
+    second: echoppe_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: echoppe_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07270328c2899d94ba391f96f796eae2
+      internalID: 1074995300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_1_0
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c029a40abeb97844fbdc23244bae43cf
+      internalID: -1429758960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_2_0
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c59c8c872b112c44a9f1b27325b52e2
+      internalID: -465633670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_3_0
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d47d0b57ab0b376478310fdfb5bec8a0
+      internalID: -1578376789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_4_0
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20c799142173eca4ea3b375453057e4b
+      internalID: 695864891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_5_0
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e936be721db7cf44b3301f2f6b72dc0
+      internalID: 1364365890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_6_0
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87919c8efaa200e47b4f1767607d24b5
+      internalID: 607137610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_7_0
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 0
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3eb4e0c6ca89ac244b7bdd93cc9d5016
+      internalID: -614257005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_0_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9716b7ac177718b469947b4fb322e578
+      internalID: 682625809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_1_1
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 155c7193bf786d34a9f828dc9e8156c2
+      internalID: -1683199027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_2_1
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ef64c9a9f158e24f9b3e6a0efdc0758
+      internalID: -1195167578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_3_1
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e34364ad06888e46876aee1c31b9da8
+      internalID: 1943706901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_4_1
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e58408754f8cdf44ac584487d3f44aa
+      internalID: 885193470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_5_1
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12f75c41b5a697d479caf347a7c3574f
+      internalID: 118224047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_6_1
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 307b5682dd54b1f4a9aa101146f6d884
+      internalID: -297993492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_7_1
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 171.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c788c628501741f46aa7f1425cbc4fc6
+      internalID: -914541518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_0_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f162cc8363ae63a47a464497ce6e6db0
+      internalID: -119750942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_1_2
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf3388517603a2d478f76c091f73ae07
+      internalID: 211697026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_2_2
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6af93443169647d418b58e8b4666eb4e
+      internalID: 665042366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_3_2
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ef68bbbd05cdec48b075a02451a3688
+      internalID: -1084353625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_4_2
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c05e2582b9b5ea848976f66e62c1335e
+      internalID: 1151239361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_5_2
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 586a6a42b863659488cfc9622e9037d9
+      internalID: -1709548128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_6_2
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c41626e315cc0148865a325752eaa02
+      internalID: 1171967844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_7_2
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 343.5
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97cab533c25f87a4d9c1261b8e8b879a
+      internalID: 1227393312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_0_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe4c0f3c809748f44b1af7d359dcc95c
+      internalID: -999045942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_1_3
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e11a3d0d1ea96a04ba37c57ac590cce3
+      internalID: -548461940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_2_3
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6776e0d158b7014da71e347cfff907f
+      internalID: 1332963906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_3_3
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38457f9636da1314498523a8c5788131
+      internalID: -1880482500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_4_3
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0f84d70550fd044ea37a471d342f960
+      internalID: 1771512391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_5_3
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d86b3a62d24e3bc4d8c75c793cab3fe2
+      internalID: -910338394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_6_3
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3394fc1fa87130349b5a3f4cfa4d86f1
+      internalID: 252672111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_7_3
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 515.25
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 933a75eafa1aa7741ae6929e767ef4d8
+      internalID: -953927072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_0_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3b9d16d83986494082880900f905c93
+      internalID: 968409775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_1_4
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1782ec6617080cf4facc63d0f9e99feb
+      internalID: 548393160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_2_4
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dbf517dd7daf4944bf09c10bd5c7481
+      internalID: 1801006378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_3_4
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71e35f634bf33cd458d72244befce933
+      internalID: 347492469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_4_4
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1a397293b150884bbbacacaaf720771
+      internalID: 587213153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_5_4
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f75fc5de783a2254f9f7881a38ed05b0
+      internalID: -1675998660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_6_4
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b5d1801ba50a694aa33b6b4b6850202
+      internalID: 1580883113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_7_4
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 687
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc576d615e5600e40952ad24e8bac12b
+      internalID: 399501736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_0_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4aed9b7ef54dcb04a88cfb0391772adf
+      internalID: -2068409256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_1_5
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3e2a9938e7d258449ea522379c06a5f
+      internalID: 273443492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_2_5
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4120f5cb8165db346b0f7e63cb4d0b88
+      internalID: -498914130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_3_5
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 582d42a800b66d64cbd6170e91c85fc6
+      internalID: -1837670108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_4_5
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09023e5a4e4ef1140bfd34f11e2f624b
+      internalID: 1926498405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_5_5
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 881e916eefbb79c4ca65e33050fa6a31
+      internalID: 986757903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_6_5
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2789398b73dd0443800d1bacba0a2fd
+      internalID: 14589607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_7_5
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 858.75
+        width: 171.75
+        height: 171.75
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67bbfd7f0f8af734f880e33241af8daf
+      internalID: -1346478991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_0_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2b473bfb6c49c24ea911b7455bc0c6f
+      internalID: -1940856546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_1_6
+      rect:
+        serializedVersion: 2
+        x: 171.75
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7ed20e0d8d7ee843b0fc10ad6d8ad5b
+      internalID: -72909508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_2_6
+      rect:
+        serializedVersion: 2
+        x: 343.5
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c3018f0ce1675743ab3f5d6246b5e1e
+      internalID: -957804832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_3_6
+      rect:
+        serializedVersion: 2
+        x: 515.25
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6de9efd44c845748bf34852297a952e
+      internalID: 693299826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_4_6
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6724f1d974954a34aab7b0ebd8fcda91
+      internalID: -797422322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_5_6
+      rect:
+        serializedVersion: 2
+        x: 858.75
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fc52bedc935337499a6549420b617b2
+      internalID: 55736581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_6_6
+      rect:
+        serializedVersion: 2
+        x: 1030.5
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2632871b90801f4e87963f1626a8167
+      internalID: -1652697655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: echoppe_7_6
+      rect:
+        serializedVersion: 2
+        x: 1202.25
+        y: 1030.5
+        width: 171.75
+        height: 114.5
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 039c523f79d4c894885d29b80af357a6
+      internalID: 637192503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a80650fae02eda644a6e2d0a23edead3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      echoppe_0_0: 1074995300
+      echoppe_0_1: 682625809
+      echoppe_0_2: -119750942
+      echoppe_0_3: -999045942
+      echoppe_0_4: 968409775
+      echoppe_0_5: -2068409256
+      echoppe_0_6: -1940856546
+      echoppe_1_0: -1429758960
+      echoppe_1_1: -1683199027
+      echoppe_1_2: 211697026
+      echoppe_1_3: -548461940
+      echoppe_1_4: 548393160
+      echoppe_1_5: 273443492
+      echoppe_1_6: -72909508
+      echoppe_2_0: -465633670
+      echoppe_2_1: -1195167578
+      echoppe_2_2: 665042366
+      echoppe_2_3: 1332963906
+      echoppe_2_4: 1801006378
+      echoppe_2_5: -498914130
+      echoppe_2_6: -957804832
+      echoppe_3_0: -1578376789
+      echoppe_3_1: 1943706901
+      echoppe_3_2: -1084353625
+      echoppe_3_3: -1880482500
+      echoppe_3_4: 347492469
+      echoppe_3_5: -1837670108
+      echoppe_3_6: 693299826
+      echoppe_4_0: 695864891
+      echoppe_4_1: 885193470
+      echoppe_4_2: 1151239361
+      echoppe_4_3: 1771512391
+      echoppe_4_4: 587213153
+      echoppe_4_5: 1926498405
+      echoppe_4_6: -797422322
+      echoppe_5_0: 1364365890
+      echoppe_5_1: 118224047
+      echoppe_5_2: -1709548128
+      echoppe_5_3: -910338394
+      echoppe_5_4: -1675998660
+      echoppe_5_5: 986757903
+      echoppe_5_6: 55736581
+      echoppe_6_0: 607137610
+      echoppe_6_1: -297993492
+      echoppe_6_2: 1171967844
+      echoppe_6_3: 252672111
+      echoppe_6_4: 1580883113
+      echoppe_6_5: 14589607
+      echoppe_6_6: -1652697655
+      echoppe_7_0: -614257005
+      echoppe_7_1: -914541518
+      echoppe_7_2: 1227393312
+      echoppe_7_3: -953927072
+      echoppe_7_4: 399501736
+      echoppe_7_5: -1346478991
+      echoppe_7_6: 637192503
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

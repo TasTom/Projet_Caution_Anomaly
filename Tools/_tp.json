@@ -1,0 +1,24 @@
+﻿{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "return(CautionAnomaly.EditorTools.SonderLaTailleDesProps.Rapport());"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": "=== TAILLE ET COHERENCE DES PROPS ===\r\n\r\n  repere : joueur 1,50 unite (32 px a l'echelle 1,5)\r\n           1 cellule du camp = 1,00 unite\r\n\r\n  nom            largeur  hauteur  echelle  pose\r\n  --------------------------------------------------------\r\n  TX Shadow Altar   3,14    2,33     1,04     2  << echauge\r\n  TX Props Altar   3,05    2,33     1,04     2  << echauge\r\n  TX Props Stone Bench W   0,90    2,04     1,07     1  << echauge\r\n  TX Props Stone Bench E   0,82    1,86     0,98     3  << echauge\r\n  TX Props Well   1,99    1,68     1,10     1  << echauge\r\n  TX Shadow Stone Bench W   1,07    1,60     1,07     4  << echauge\r\n  TX Props Wooden Gate   1,16    1,56     1,00     1  << echauge\r\n  TX Props Crate   1,07    1,53     1,07     1  << echauge\r\n  TX Shadow Well   1,99    1,47     1,10     1  << echauge\r\n  TX Props Stone Bench S   1,75    1,28     1,00     1  << echauge\r\n  TX Props Stone Lantern   0,72    1,25     1,05     1  << echauge\r\n  TX Props Crate Small   0,83    1,24     1,02     2  << echauge\r\n  TX Props Pot A   0,72    1,16     1,09     4  << echauge\r\n  TX Shadow Crate   1,30    1,13     1,07     1  << echauge\r\n  TX Props Barrel   0,87    1,11     0,99     1  << echauge\r\n  TX Props Pot C   0,71    1,08     1,08     1  << echauge\r\n  TX Shadow Wooden Door   1,47    0,88     1,00     1  << echauge\r\n  TX Shadow Crate Small   0,99    0,86     1,02     2  << echauge\r\n  TX Shadow Stone Lantern   0,92    0,86     1,05     1  << echauge\r\n  TX Shadow Barrel   0,93    0,80     0,99     1  << echauge\r\n  TX Shadow Stone Bench S   1,88    0,75     1,00     1  << echauge\r\n  banniere_0      0,35    0,70     2,20     1  << echauge\r\n  TX Shadow Pot A   0,78    0,65     1,09     4  << echauge\r\n  TX Shadow Pot C   0,74    0,57     1,08     1  << echauge\r\n  tente_0         0,83    0,52     2,60     1  << echauge\r\n  caisse_0        0,48    0,48     1,50     1\r\n  tonneaux_0      0,47    0,48     1,50     1\r\n  enclume_0       0,48    0,48     1,50     1\r\n  ratelier_0      0,47    0,48     1,50     1\r\n  charrette_0     0,48    0,45     1,50     1\r\n  buche_0         0,48    0,39     1,50     1\r\n  banc_0          0,48    0,39     1,50     1\r\n  sacs_0          0,48    0,39     1,50     1\r\n  TX Props Altar Rune 4   0,16    0,16     1,04     2  << echauge\r\n  TX Props Altar Rune 2   0,16    0,16     1,04     2  << echauge\r\n  TX Props Altar Rune 1   0,16    0,16     1,04     2  << echauge\r\n  TX Props Altar Rune 3   0,16    0,16     1,04     2  << echauge\r\n\r\n=== COHERENCE PAR USAGE ===\r\n\r\n  La hauteur attendue dit ce que le joueur doit pouvoir faire.\r\n  Deux props du meme role doivent se ressembler : c'est de cela\r\n  que le decor se lit, pas de la beaute de chaque objet.\r\n\r\n  fleurs       ABSENT DU CAMP\r\n  pierre       ABSENT DU CAMP\r\n  buche         0,39 u   attendu  0,50 u   ecart 22 ┘¬   acceptable   a enjamber\r\n  banc          0,39 u   attendu  0,55 u   ecart 29 ┘¬   acceptable   hauteur d'assise\r\n  enclume       0,48 u   attendu  0,80 u   ecart 40 ┘¬   A CORRIGER   on travaille dessus\r\n  caisse        0,48 u   attendu  0,85 u   ecart 44 ┘¬   A CORRIGER   mobilier, on longe\r\n  sacs          0,39 u   attendu  0,85 u   ecart 54 ┘¬   A CORRIGER   mobilier, on longe\r\n  tonneaux      0,48 u   attendu  0,95 u   ecart 49 ┘¬   A CORRIGER   mobilier, on longe\r\n  ratelier      0,48 u   attendu  1,20 u   ecart 60 ┘¬   A CORRIGER   debout, depasse le joueur\r\n  tente         0,52 u   attendu  1,60 u   ecart 68 ┘¬   A CORRIGER   haute, domine le camp\r\n  banniere      0,70 u   attendu  1,80 u   ecart 61 ┘¬   A CORRIGER   la plus haute, visible de loin\r\n\r\n  7 prop(s) ont une taille qui change ce que le decor\r\n  dit au joueur. Un decor incoherent se lit comme un assemblage.\r\n"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "C:\\Users\\tomta\\Desktop\\projet_git\\Projet_Caution_Anomaly"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}
