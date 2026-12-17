@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 from comfy_client import ComfyClient  # noqa: E402
-from generer_village_128 import detourage_chroma  # noqa: E402
+from generer_village_128 import detourage_chroma, rendre_seamless, styliser_pixel_art_rgb  # noqa: E402
 
 WORKFLOW_PATH = os.path.join(HERE, "workflows", "flux3_klein_t2i.json")
 BLENDER_DIR = os.path.join(HERE, "gabarits_blender_60")
@@ -38,6 +38,7 @@ OUT_ROOT = os.path.join(ROOT, "Assets", "Art", "Village60")
 MANIFEST_PATH = os.path.join(OUT_ROOT, "pivots_60deg.json")
 
 CAM_ROT_X_DEG = 38.0  # identique à rendre_gabarits_60deg.py (52° plongeant)
+SHADOW_ORTHO_MULT = 1.65  # identique à rendre_gabarits_60deg.py (capture toute l'ombre bas-droite)
 
 STYLE_60 = (
     "High-definition 2D top-down 2.5D pixel art RPG sprite blending the warm cozy colors of Moonlighter (2018) "
@@ -324,7 +325,220 @@ ASSETS_60 = {
             "Isolated on completely flat solid neon magenta #FF00FF background. " + STYLE_60
         ),
     },
+    # --- PASSE POLISH AAA : 9 nouveaux assets 52° (terrasse pierre, blé 2.5D, micro-narration, décals) ---
+    "muret_terrasse_52": {
+        "subdir": "Props", "lot": "polish", "chroma": "magenta",
+        "ortho": 5.4, "wscale": 0.96, "denoise": 0.72, "seed": 7601, "colors": 72,
+        "prompt": (
+            "Horizontal medieval mossy stone terrace retaining wall segment seen from a steep 60-degree top-down front-facing RPG view "
+            "with strictly horizontal top and bottom edges parallel to the bottom of the image (NOT rotated, NOT isometric). "
+            "Chunky weathered warm sandstone and grey cut stone masonry blocks on the front face, topped with lush overhanging sunlit emerald grass sod and moss tufts. "
+            "Isolated on completely flat solid neon magenta #FF00FF background. " + STYLE_60
+        ),
+    },
+    "escalier_terrasse_52": {
+        "subdir": "Props", "lot": "polish", "chroma": "magenta",
+        "ortho": 5.8, "wscale": 0.98, "denoise": 0.72, "seed": 7602, "colors": 72,
+        "prompt": (
+            "Grand front-facing medieval village stone staircase seen from a steep 60-degree top-down RPG view "
+            "strictly horizontal and parallel to the bottom edge (NOT rotated). "
+            "Five broad worn warm cream-sandstone steps ascending straight up, flanked by two low chunky mossy stone cheek walls matching village masonry. "
+            "Isolated on completely flat solid neon magenta #FF00FF background. " + STYLE_60
+        ),
+    },
+    "ble_dore_touffe": {
+        "subdir": "Nature", "lot": "polish", "chroma": "magenta",
+        "ortho": 3.2, "wscale": 0.78, "denoise": 0.78, "seed": 7603, "colors": 56,
+        "prompt": (
+            "Thick lush patch of tall sunlit golden wheat stalks and warm yellow meadow grass blades in 2.5D volume seen from a steep 60-degree top-down RPG view "
+            "just like Moonlighter (2018), billowing golden-amber wheat heads with warm ochre shaded base and crisp chunky pixel clusters. "
+            "Isolated on completely flat solid neon magenta #FF00FF background. " + STYLE_60
+        ),
+    },
+    "fougere_herbes": {
+        "subdir": "Nature", "lot": "polish", "chroma": "magenta",
+        "ortho": 2.6, "wscale": 0.74, "denoise": 0.78, "seed": 7604, "colors": 56,
+        "prompt": (
+            "Lush dense cluster of woodland green ferns and tall wild meadow grass tufts seen from a steep 60-degree top-down RPG view "
+            "like Heroes of Hammerwatch II, vibrant sunlit lime-green frond tips with deep cool forest-green base shadows. "
+            "Isolated on completely flat solid neon magenta #FF00FF background. " + STYLE_60
+        ),
+    },
+    "panneau_direction": {
+        "subdir": "Props", "lot": "polish", "chroma": "magenta",
+        "ortho": 3.2, "wscale": 0.72, "denoise": 0.76, "seed": 7605, "colors": 56,
+        "prompt": (
+            "Cute medieval wooden village crossroads signpost on a small cobblestone base seen from a steep 60-degree top-down RPG view "
+            "with two weathered oak arrow boards pointing left and right, blank weathered wood grain (strictly NO text or letters). "
+            "Isolated on completely flat solid neon magenta #FF00FF background. " + STYLE_60
+        ),
+    },
+    "corde_linge": {
+        "subdir": "Props", "lot": "polish", "chroma": "magenta",
+        "ortho": 4.2, "wscale": 0.78, "denoise": 0.76, "seed": 7606, "colors": 64,
+        "prompt": (
+            "Cozy medieval village clothesline strung between two rustic wooden posts seen from a steep 60-degree top-down RPG view like Moonlighter (2018), "
+            "with a teal tunic, cream linen cloth and burgundy shirt hanging neatly on the rope in a gentle breeze. "
+            "Isolated on completely flat solid neon magenta #FF00FF background. " + STYLE_60
+        ),
+    },
+    "jardiniere_pots": {
+        "subdir": "Props", "lot": "polish", "chroma": "magenta",
+        "ortho": 2.8, "wscale": 0.72, "denoise": 0.78, "seed": 7607, "colors": 64,
+        "prompt": (
+            "Charming rustic cottage garden cluster of wooden herb planter box and terracotta clay flowerpots blooming with marigolds, blue wildflowers and green herbs, "
+            "seen from a steep 60-degree top-down RPG view like Moonlighter. "
+            "Isolated on completely flat solid neon magenta #FF00FF background. " + STYLE_60
+        ),
+    },
+    "tapis_feuilles_automne": {
+        "subdir": "Nature", "lot": "polish", "chroma": "cyan", "no_shadow": True,
+        "ortho": 2.8, "wscale": 0.80, "denoise": 0.80, "seed": 7608, "colors": 48,
+        "prompt": (
+            "Flat scattered ground cluster of fallen autumn maple leaves in burnt orange, crimson red and golden amber lying flat on the ground, "
+            "seen from a steep 60-degree top-down RPG view like Heroes of Hammerwatch II, clean individual crisp pixel-art leaves with empty background between them. "
+            "Isolated on completely flat solid bright cyan #00FFFF background. " + STYLE_60
+        ),
+    },
+    "tapis_cailloux_mousse": {
+        "subdir": "Nature", "lot": "polish", "chroma": "magenta", "no_shadow": True,
+        "ortho": 2.8, "wscale": 0.78, "denoise": 0.78, "seed": 7609, "colors": 48,
+        "prompt": (
+            "Flat scattered ground cluster of worn warm sandstone stepping stones, tiny pebbles and small bright green moss patches lying flat on the ground, "
+            "seen from a steep 60-degree top-down RPG view like Moonlighter and Heroes of Hammerwatch II. "
+            "Isolated on completely flat solid neon magenta #FF00FF background. " + STYLE_60
+        ),
+    },
 }
+
+SOLS_512 = {
+    "sol_herbe_512": {
+        "seed": 7701, "colors": 64,
+        "prompt": (
+            "Seamless tileable top-down 2D HD pixel art RPG meadow grass ground texture spanning a large 4x4 tile expanse, "
+            "blending Moonlighter (2018) sunlit warm olive-lime grass with Heroes of Hammerwatch II rich organic grass tufts, subtle clover patches, "
+            "varied blade clusters and a few tiny scattered white and cream wildflowers. Strictly flat straight top-down orthographic game floor texture, "
+            "even diffuse lighting with zero vignette, zero dark border, zero grid lines, crisp handcrafted pixel art clusters, zero blur, zero photorealism."
+        ),
+    },
+    "sol_terre_512": {
+        "seed": 7712, "colors": 56,
+        "prompt": (
+            "Seamless tileable top-down 2D HD pixel art RPG medieval village packed dirt road ground texture spanning a large 4x4 tile expanse, "
+            "calm smooth flat compacted warm ochre-tan and earthy light brown soil with a few sparse subtle tiny pebbles and delicate organic earth grain, "
+            "style of Moonlighter and Heroes of Hammerwatch II. Strictly flat even diffuse lighting, zero diagonal ridges, zero dunes, zero waves, zero stripes, "
+            "zero vignette, zero dark border, zero grid lines, clean readable pixel art, zero blur."
+        ),
+    },
+    "sol_dalles_512": {
+        "seed": 7703, "colors": 64,
+        "prompt": (
+            "Seamless tileable top-down 2D HD pixel art RPG medieval village courtyard floor made of LARGE weathered irregular stone flagstones (NOT tiny bricks), "
+            "broad varied hand-cut sandstone, warm cream-beige and soft grey slabs with subtle worn cracks, dark earthy mortar joints and tiny tufts of green moss and grass peeking between a few cracks, "
+            "style of Moonlighter town plaza and Heroes of Hammerwatch II. Strictly flat straight top-down orthographic game floor texture, "
+            "even diffuse lighting with zero vignette, zero dark border, crisp handcrafted pixel art, zero blur."
+        ),
+    },
+}
+
+
+def _dp_seam_vertical(err):
+    """Trouve le chemin vertical (de y=0 à y=h-1) de coût minimal dans une bande d'erreur (Efros-Freeman)."""
+    h, bw = err.shape
+    dp = err.copy()
+    back = np.zeros((h, bw), dtype=np.int16)
+    for y in range(1, h):
+        prev = dp[y - 1]
+        left = np.concatenate(([1e12], prev[:-1]))
+        mid = prev
+        right = np.concatenate((prev[1:], [1e12]))
+        stacked = np.stack([left, mid, right], axis=0)
+        choice = np.argmin(stacked, axis=0)
+        dp[y] += stacked[choice, np.arange(bw)]
+        back[y] = choice - 1
+    path = np.zeros(h, dtype=np.int32)
+    path[h - 1] = int(np.argmin(dp[h - 1]))
+    for y in range(h - 2, -1, -1):
+        path[y] = np.clip(path[y + 1] + back[y + 1, path[y + 1]], 0, bw - 1)
+    return path
+
+
+def rendre_seamless_efros(img_rgb, size=512):
+    """
+    Raccord seamless 100% net sans aucun fantôme ni flou (idéal pour dalles de pierre, herbe, terre) :
+    1. Recadrage 88% + homogénéisation douce de luminosité macro (supprime le damier lumineux).
+    2. Synthèse X puis Y par découpe de chemin de coût minimal (Efros-Freeman) avec micro-lissage de 3 px.
+    """
+    w0, h0 = img_rgb.size
+    m = int(w0 * 0.06)
+    crop = img_rgb.crop((m, m, w0 - m, h0 - m)).resize((size, size), Image.Resampling.LANCZOS)
+    blur = crop.filter(ImageFilter.GaussianBlur(radius=64))
+    a = np.asarray(crop, dtype=np.float32)
+    b = np.asarray(blur, dtype=np.float32)
+    mean_rgb = np.mean(a, axis=(0, 1), keepdims=True)
+    a = np.clip(a - 0.85 * (b - mean_rgb), 0.0, 255.0)
+
+    def _quilt_x(arr):
+        h, w, _ = arr.shape
+        shifted = np.roll(arr, w // 2, axis=1)
+        band = w // 5  # bande centrale de recouvrement autour de la couture w//2
+        x0 = w // 2 - band // 2
+        x1 = x0 + band
+        err = np.sum((shifted[:, x0:x1, :] - arr[:, x0:x1, :]) ** 2, axis=2)
+        # Découpe gauche (shifted -> arr) et droite (arr -> shifted) pour refermer proprement sur la couture
+        # Plus simple et garanti continu : on garde `shifted` à gauche de la couture dans la moitié gauche,
+        # `arr` au centre sur la couture w//2, et `shifted` à droite via 2 chemins indépendants !
+        q = band // 2
+        p_left = _dp_seam_vertical(err[:, :q])
+        p_right = _dp_seam_vertical(err[:, q:]) + q
+        xs = np.arange(band)[None, :]
+        mask_band = np.clip((xs - p_left[:, None] + 1.5) / 3.0, 0.0, 1.0) * np.clip((p_right[:, None] - xs + 1.5) / 3.0, 0.0, 1.0)
+        out = shifted.copy()
+        out[:, x0:x1, :] = shifted[:, x0:x1, :] * (1.0 - mask_band[:, :, None]) + arr[:, x0:x1, :] * mask_band[:, :, None]
+        return out
+
+    pass_x = _quilt_x(a)
+    pass_xy = np.transpose(_quilt_x(np.transpose(pass_x, (1, 0, 2))), (1, 0, 2))
+    return Image.fromarray(np.clip(pass_xy, 0, 255).astype(np.uint8), "RGB")
+
+
+def generer_sols_512(client, forcer=False, retraiter=False):
+    """Génère 3 grandes planches sol seamless 512x512 (4x4 tuiles 128px) sans répétition visible."""
+    sol_dir = os.path.join(OUT_ROOT, "Sol")
+    os.makedirs(sol_dir, exist_ok=True)
+    os.makedirs(RAW_FLUX_DIR, exist_ok=True)
+
+    for nom, spec in SOLS_512.items():
+        raw_path = os.path.join(RAW_FLUX_DIR, f"{nom}.png")
+        if not retraiter and (forcer or not os.path.exists(raw_path)):
+            with open(WORKFLOW_PATH, encoding="utf-8") as f:
+                wf = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+            wf["4"]["inputs"]["text"] = spec["prompt"]
+            wf["6"]["inputs"]["width"] = 1024
+            wf["6"]["inputs"]["height"] = 1024
+            wf["7"]["inputs"]["seed"] = spec["seed"]
+            wf["7"]["inputs"]["denoise"] = 1.0
+            wf["9"]["inputs"]["filename_prefix"] = f"caution_60/{nom}"
+            t0 = time.time()
+            pid = client.queue(wf)
+            entry = client.wait(pid, timeout=1800)
+            files = client.download_outputs(entry, RAW_FLUX_DIR)
+            if not files:
+                raise RuntimeError(f"Aucune sortie ComfyUI pour {nom}")
+            if os.path.abspath(files[0]) != os.path.abspath(raw_path):
+                os.replace(files[0], raw_path)
+            print(f"[sol512] {nom} généré en {time.time() - t0:.1f} s", flush=True)
+        elif not os.path.exists(raw_path):
+            print(f"[skip] {nom} absent du cache", flush=True)
+            continue
+
+        img = Image.open(raw_path).convert("RGB")
+        # Découpe Efros-Freeman sans couture (zéro fantôme sur les dalles et l'herbe !)
+        seamless = rendre_seamless_efros(img, size=512)
+        sheet_512 = styliser_pixel_art_rgb(seamless, (512, 512), n_colors=spec["colors"])
+        dst = os.path.join(sol_dir, f"{nom}.png")
+        sheet_512.save(dst)
+        print(f"[ok-sol512] {dst} (512x512 seamless Efros-Freeman 4x4 tuiles)", flush=True)
 
 
 def composer_sur_chroma(blender_rgba_path, chroma="magenta"):
@@ -471,50 +685,51 @@ def finaliser_sprite_et_ombre(nom, spec, flux_path, blender_alpha, shadow_blende
     sprite_path = os.path.join(out_dir, f"{nom}.png")
     Image.fromarray(cropped, "RGBA").save(sprite_path)
 
-    # --- OMBRE PORTÉE 3D RÉELLE DE BLENDER (même ancrage monde exact !) ---
-    # L'ombre a été rendue avec ortho_scale * 1.35 autour du MÊME centre caméra !
-    sh_full_px = max(64, int(round(spec["ortho"] * 1.35 * spec["wscale"] * 128.0)))
-    sh_raw = Image.open(shadow_blender_path).convert("RGBA").resize((sh_full_px, sh_full_px), Image.Resampling.LANCZOS)
-    sh_arr = np.asarray(sh_raw, dtype=np.float32)
-    # Retire le voile ambiant résiduel du shadow-catcher Cycles (<= 22 -> 0 strict, supprime tout carré gris autour des bâtiments)
-    sh_alpha = np.clip((sh_arr[:, :, 3] - 22.0) * 0.56, 0.0, 122.0)
-    # Fondu doux sur les 64 px de bordure si l'ombre longue d'un bâtiment effleure le cadre caméra Blender
-    fade = min(64, sh_full_px // 6)
-    if fade > 4:
-        ramp = np.linspace(0.0, 1.0, fade, dtype=np.float32)
-        wx = np.ones(sh_full_px, dtype=np.float32)
-        wx[:fade] = ramp
-        wx[-fade:] = ramp[::-1]
-        wy = np.ones(sh_full_px, dtype=np.float32)
-        wy[:fade] = ramp
-        wy[-fade:] = ramp[::-1]
-        sh_alpha *= wy[:, None] * wx[None, :]
-    # Léger adoucissement pénombre
-    sh_alpha_img = Image.fromarray(sh_alpha.astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(radius=1.6))
-    sh_alpha_u8 = np.asarray(sh_alpha_img, dtype=np.uint8)
-    sh_alpha_u8 = np.where(sh_alpha_u8 <= 4, 0, sh_alpha_u8).astype(np.uint8)
-
-    sh_rgba = np.zeros((sh_full_px, sh_full_px, 4), dtype=np.uint8)
-    sh_rgba[:, :, 0] = 24
-    sh_rgba[:, :, 1] = 20
-    sh_rgba[:, :, 2] = 44
-    sh_rgba[:, :, 3] = sh_alpha_u8
-
-    sys_s, sxs_s = np.nonzero(sh_rgba[:, :, 3] > 4)
-    if len(sxs_s) > 0:
-        sx0, sx1 = max(0, int(sxs_s.min()) - 4), min(sh_full_px, int(sxs_s.max()) + 5)
-        sy0, sy1 = max(0, int(sys_s.min()) - 4), min(sh_full_px, int(sys_s.max()) + 5)
-        sh_crop = sh_rgba[sy0:sy1, sx0:sx1]
-        # Décalage du point d'ancrage par rapport au centre caméra (identique en pixels car 128 PPU!)
-        dx_anchor = anchor_x_full - (color_full_px * 0.5)
-        dy_anchor = anchor_y_full - (color_full_px * 0.5)
-        sh_ax = (sh_full_px * 0.5) + dx_anchor
-        sh_ay = (sh_full_px * 0.5) + dy_anchor
-        spiv_x = (sh_ax - sx0) / float(sx1 - sx0)
-        spiv_y = (sy1 - sh_ay) / float(sy1 - sy0)
-    else:
+    # --- OMBRE PORTÉE 3D RÉELLE DE BLENDER (même ancrage monde exact, vers BAS-DROITE !) ---
+    # L'ombre a été rendue avec ortho_scale * SHADOW_ORTHO_MULT autour du MÊME centre caméra !
+    if spec.get("no_shadow"):
         sh_crop = np.zeros((16, 16, 4), dtype=np.uint8)
         spiv_x, spiv_y = 0.5, 0.5
+    else:
+        sh_full_px = max(64, int(round(spec["ortho"] * SHADOW_ORTHO_MULT * spec["wscale"] * 128.0)))
+        sh_raw = Image.open(shadow_blender_path).convert("RGBA").resize((sh_full_px, sh_full_px), Image.Resampling.LANCZOS)
+        sh_arr = np.asarray(sh_raw, dtype=np.float32)
+        # Retire le voile ambiant résiduel du shadow-catcher Cycles (<= 22 -> 0 strict)
+        sh_alpha = np.clip((sh_arr[:, :, 3] - 22.0) * 0.58, 0.0, 126.0)
+        fade = min(64, sh_full_px // 6)
+        if fade > 4:
+            ramp = np.linspace(0.0, 1.0, fade, dtype=np.float32)
+            wx = np.ones(sh_full_px, dtype=np.float32)
+            wx[:fade] = ramp
+            wx[-fade:] = ramp[::-1]
+            wy = np.ones(sh_full_px, dtype=np.float32)
+            wy[:fade] = ramp
+            wy[-fade:] = ramp[::-1]
+            sh_alpha *= wy[:, None] * wx[None, :]
+        sh_alpha_img = Image.fromarray(sh_alpha.astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(radius=1.6))
+        sh_alpha_u8 = np.asarray(sh_alpha_img, dtype=np.uint8)
+        sh_alpha_u8 = np.where(sh_alpha_u8 <= 4, 0, sh_alpha_u8).astype(np.uint8)
+
+        sh_rgba = np.zeros((sh_full_px, sh_full_px, 4), dtype=np.uint8)
+        sh_rgba[:, :, 0] = 24
+        sh_rgba[:, :, 1] = 20
+        sh_rgba[:, :, 2] = 44
+        sh_rgba[:, :, 3] = sh_alpha_u8
+
+        sys_s, sxs_s = np.nonzero(sh_rgba[:, :, 3] > 4)
+        if len(sxs_s) > 0:
+            sx0, sx1 = max(0, int(sxs_s.min()) - 4), min(sh_full_px, int(sxs_s.max()) + 5)
+            sy0, sy1 = max(0, int(sys_s.min()) - 4), min(sh_full_px, int(sys_s.max()) + 5)
+            sh_crop = sh_rgba[sy0:sy1, sx0:sx1]
+            dx_anchor = anchor_x_full - (color_full_px * 0.5)
+            dy_anchor = anchor_y_full - (color_full_px * 0.5)
+            sh_ax = (sh_full_px * 0.5) + dx_anchor
+            sh_ay = (sh_full_px * 0.5) + dy_anchor
+            spiv_x = (sh_ax - sx0) / float(sx1 - sx0)
+            spiv_y = (sy1 - sh_ay) / float(sy1 - sy0)
+        else:
+            sh_crop = np.zeros((16, 16, 4), dtype=np.uint8)
+            spiv_x, spiv_y = 0.5, 0.5
 
     sh_path = os.path.join(sh_dir, f"{nom}_shadow.png")
     Image.fromarray(sh_crop, "RGBA").save(sh_path)
@@ -529,7 +744,7 @@ def finaliser_sprite_et_ombre(nom, spec, flux_path, blender_alpha, shadow_blende
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lot", choices=["pilote", "batiments", "nature", "props", "pnj", "tout"], default="pilote")
+    ap.add_argument("--lot", choices=["pilote", "batiments", "nature", "props", "pnj", "polish", "sols512", "tout"], default="pilote")
     ap.add_argument("--seul")
     ap.add_argument("--forcer", action="store_true")
     ap.add_argument("--retraiter", action="store_true")
@@ -545,6 +760,11 @@ def main():
             manifest = json.load(f)
 
     client = None if args.retraiter else ComfyClient()
+
+    if args.lot in ("sols512", "tout") and not args.seul:
+        generer_sols_512(client, forcer=args.forcer, retraiter=args.retraiter)
+        if args.lot == "sols512":
+            return
 
     for nom, spec in ASSETS_60.items():
         if args.seul:

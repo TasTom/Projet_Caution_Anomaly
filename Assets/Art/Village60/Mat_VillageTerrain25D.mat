@@ -24,11 +24,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _HerbeTex:
-        m_Texture: {fileID: 2800000, guid: f9c745c684803464ea65d2c536671553, type: 3}
+        m_Texture: {fileID: 2800000, guid: 42633dec5c4a7ca4085ea0fa5c8e3323, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _PaveTex:
-        m_Texture: {fileID: 2800000, guid: 7747ffdcff7a2df4f9755ef329d1d39e, type: 3}
+        m_Texture: {fileID: 2800000, guid: fe1f3b7c5419e924fbb9f1bc8f4b6a36, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SplatTex:
@@ -36,7 +36,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _TerreTex:
-        m_Texture: {fileID: 2800000, guid: ce49c994ae3f8a34c93520ee003a167c, type: 3}
+        m_Texture: {fileID: 2800000, guid: 08c344b7086d6e445a47acb315c7172c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []

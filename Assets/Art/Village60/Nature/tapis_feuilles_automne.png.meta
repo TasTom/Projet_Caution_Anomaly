@@ -1,0 +1,535 @@
+fileFormatVersion: 2
+guid: f79b45c71cfefe745a49f0510c34616f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8517205997891719758
+    second: tapis_feuilles_automne_0
+  - first:
+      213: -8533785218098440516
+    second: tapis_feuilles_automne_1
+  - first:
+      213: -6657219334637886142
+    second: tapis_feuilles_automne_2
+  - first:
+      213: 1248018793077729433
+    second: tapis_feuilles_automne_3
+  - first:
+      213: -6040037349398712366
+    second: tapis_feuilles_automne_4
+  - first:
+      213: 5892408061870959200
+    second: tapis_feuilles_automne_5
+  - first:
+      213: 6911790231168288967
+    second: tapis_feuilles_automne_6
+  - first:
+      213: -1326077468181388601
+    second: tapis_feuilles_automne_7
+  - first:
+      213: -4698835652486993121
+    second: tapis_feuilles_automne_8
+  - first:
+      213: -988755264089078893
+    second: tapis_feuilles_automne_9
+  - first:
+      213: -2977669854293660638
+    second: tapis_feuilles_automne_10
+  - first:
+      213: 7340046476110530087
+    second: tapis_feuilles_automne_11
+  - first:
+      213: -1121587363522799872
+    second: tapis_feuilles_automne_12
+  - first:
+      213: 5259264334238281993
+    second: tapis_feuilles_automne_13
+  - first:
+      213: -5190073899362740177
+    second: tapis_feuilles_automne_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.4937, y: 0.0341}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_0
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 158
+        width: 34
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e42992f9ab1333670800000000000000
+      internalID: 8517205997891719758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_1
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 98
+        width: 77
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb653cdde87e19980800000000000000
+      internalID: -8533785218098440516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_2
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 165
+        width: 37
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245eb0f594ecc93a0800000000000000
+      internalID: -6657219334637886142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_3
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 112
+        width: 50
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 998e862ea7ad15110800000000000000
+      internalID: 1248018793077729433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_4
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 134
+        width: 35
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df6ffe380a7d2ca0800000000000000
+      internalID: -6040037349398712366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_5
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 85
+        width: 48
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a6777b9e906c150800000000000000
+      internalID: 5892408061870959200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_6
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 17
+        width: 79
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c80dc2589c9bef50800000000000000
+      internalID: 6911790231168288967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_7
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 95
+        width: 39
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2266c8193d89de0800000000000000
+      internalID: -1326077468181388601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_8
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 105
+        width: 39
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1b629b9ed16aceb0800000000000000
+      internalID: -4698835652486993121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_9
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 40
+        width: 68
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3934c22735c3742f0800000000000000
+      internalID: -988755264089078893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_10
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 71
+        width: 40
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22cef6c3b013da6d0800000000000000
+      internalID: -2977669854293660638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_11
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 49
+        width: 40
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7260d6b71651dd560800000000000000
+      internalID: 7340046476110530087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_12
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 40
+        width: 40
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00718ac3c325f60f0800000000000000
+      internalID: -1121587363522799872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_13
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 3
+        width: 34
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90177261c09acf840800000000000000
+      internalID: 5259264334238281993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_feuilles_automne_14
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 7
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f281576694729f7b0800000000000000
+      internalID: -5190073899362740177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tapis_feuilles_automne_0: 8517205997891719758
+      tapis_feuilles_automne_1: -8533785218098440516
+      tapis_feuilles_automne_10: -2977669854293660638
+      tapis_feuilles_automne_11: 7340046476110530087
+      tapis_feuilles_automne_12: -1121587363522799872
+      tapis_feuilles_automne_13: 5259264334238281993
+      tapis_feuilles_automne_14: -5190073899362740177
+      tapis_feuilles_automne_2: -6657219334637886142
+      tapis_feuilles_automne_3: 1248018793077729433
+      tapis_feuilles_automne_4: -6040037349398712366
+      tapis_feuilles_automne_5: 5892408061870959200
+      tapis_feuilles_automne_6: 6911790231168288967
+      tapis_feuilles_automne_7: -1326077468181388601
+      tapis_feuilles_automne_8: -4698835652486993121
+      tapis_feuilles_automne_9: -988755264089078893
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

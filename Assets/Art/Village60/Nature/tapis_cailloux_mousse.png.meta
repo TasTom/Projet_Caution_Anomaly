@@ -1,0 +1,639 @@
+fileFormatVersion: 2
+guid: 0e12a2b375bf13e4ba5941fe1a22a814
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1071492645529763510
+    second: tapis_cailloux_mousse_0
+  - first:
+      213: -1850248975910284220
+    second: tapis_cailloux_mousse_1
+  - first:
+      213: -186706720115745260
+    second: tapis_cailloux_mousse_2
+  - first:
+      213: -3954064853240331016
+    second: tapis_cailloux_mousse_3
+  - first:
+      213: 8804625719383727971
+    second: tapis_cailloux_mousse_4
+  - first:
+      213: -4934230900661761358
+    second: tapis_cailloux_mousse_5
+  - first:
+      213: -6730139510762128445
+    second: tapis_cailloux_mousse_6
+  - first:
+      213: -8536850307550172162
+    second: tapis_cailloux_mousse_7
+  - first:
+      213: 6795302576324935446
+    second: tapis_cailloux_mousse_8
+  - first:
+      213: -1597001505444597278
+    second: tapis_cailloux_mousse_9
+  - first:
+      213: -4924127786444238285
+    second: tapis_cailloux_mousse_10
+  - first:
+      213: -2785389780676964489
+    second: tapis_cailloux_mousse_11
+  - first:
+      213: 6093398155304127790
+    second: tapis_cailloux_mousse_12
+  - first:
+      213: 779939147488832228
+    second: tapis_cailloux_mousse_13
+  - first:
+      213: 497707085080389840
+    second: tapis_cailloux_mousse_14
+  - first:
+      213: -23486534609338649
+    second: tapis_cailloux_mousse_15
+  - first:
+      213: 359297979970551033
+    second: tapis_cailloux_mousse_16
+  - first:
+      213: -6348752816756308976
+    second: tapis_cailloux_mousse_17
+  - first:
+      213: -1826400160651508474
+    second: tapis_cailloux_mousse_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.4964, y: 0.0636}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 85
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bebe3452e4bede00800000000000000
+      internalID: 1071492645529763510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_1
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 35
+        width: 113
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44456d40c589256e0800000000000000
+      internalID: -1850248975910284220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_2
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 88
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e925e2a3fa86df0800000000000000
+      internalID: -186706720115745260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_3
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 94
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f4c0cb27f65029c0800000000000000
+      internalID: -3954064853240331016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 68
+        width: 37
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36f92206170503a70800000000000000
+      internalID: 8804625719383727971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_5
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 71
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bacc467327168bb0800000000000000
+      internalID: -4934230900661761358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_6
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 80
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cbb334d5cdb992a0800000000000000
+      internalID: -6730139510762128445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_7
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 72
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efba9cd10e3078980800000000000000
+      internalID: -8536850307550172162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_8
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 62
+        width: 31
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61ff42ba0b3cd4e50800000000000000
+      internalID: 6795302576324935446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_9
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 7
+        width: 67
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e1f532979f46d9e0800000000000000
+      internalID: -1597001505444597278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_10
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 56
+        width: 39
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3325c5c0edbf9abb0800000000000000
+      internalID: -4924127786444238285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_11
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 23
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f0fb980ce4859d0800000000000000
+      internalID: -2785389780676964489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_12
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 3
+        width: 68
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d4ce98659109450800000000000000
+      internalID: 6093398155304127790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_13
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 28
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea2e78b586e2da00800000000000000
+      internalID: 779939147488832228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_14
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 18
+        width: 30
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d86968f4f538e600800000000000000
+      internalID: 497707085080389840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_15
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 27
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eefa970f1f8caff0800000000000000
+      internalID: -23486534609338649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_16
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 19
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fcf8a0fb9b7cf400800000000000000
+      internalID: 359297979970551033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_17
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 6
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 014ca7643f2b4e7a0800000000000000
+      internalID: -6348752816756308976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tapis_cailloux_mousse_18
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 7
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60586a60bb257a6e0800000000000000
+      internalID: -1826400160651508474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tapis_cailloux_mousse_0: 1071492645529763510
+      tapis_cailloux_mousse_1: -1850248975910284220
+      tapis_cailloux_mousse_10: -4924127786444238285
+      tapis_cailloux_mousse_11: -2785389780676964489
+      tapis_cailloux_mousse_12: 6093398155304127790
+      tapis_cailloux_mousse_13: 779939147488832228
+      tapis_cailloux_mousse_14: 497707085080389840
+      tapis_cailloux_mousse_15: -23486534609338649
+      tapis_cailloux_mousse_16: 359297979970551033
+      tapis_cailloux_mousse_17: -6348752816756308976
+      tapis_cailloux_mousse_18: -1826400160651508474
+      tapis_cailloux_mousse_2: -186706720115745260
+      tapis_cailloux_mousse_3: -3954064853240331016
+      tapis_cailloux_mousse_4: 8804625719383727971
+      tapis_cailloux_mousse_5: -4934230900661761358
+      tapis_cailloux_mousse_6: -6730139510762128445
+      tapis_cailloux_mousse_7: -8536850307550172162
+      tapis_cailloux_mousse_8: 6795302576324935446
+      tapis_cailloux_mousse_9: -1597001505444597278
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

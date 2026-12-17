@@ -31,8 +31,10 @@ OUT_DIR = os.path.join(ROOT, "Tools", "comfyui", "gabarits_blender_60")
 # Angle d'or Moonlighter + Heroes of Hammerwatch II : ~79% dessus (toits, couvercles de caisses,
 # eau ronde du puits, lits de charrette) + ~62% façade avant lisible (portes, fenêtres, visages).
 CAM_ROT_X_DEG = 38.0
-# Soleil venant du haut-gauche-avant -> projette des ombres portées nettes vers bas-droite.
-SUN_ROT_DEG = (44.0, -28.0, -32.0)
+# Vecteur exact de propagation des rayons du soleil : du HAUT-GAUCHE (-X, +Y, +Z) vers BAS-DROITE (+X, -Y, -Z) !
+# Garantit que TOUTES les ombres portées 3D tombent vers le bas-droite (cohérent avec FLUX, Moonlighter et HoH2).
+SUN_DIR = (0.68, -0.52, -1.0)
+SHADOW_ORTHO_MULT = 1.65
 
 
 def reset_scene():
@@ -71,7 +73,7 @@ def reset_scene():
     sun_data.angle = math.radians(4.0)
     sun_obj = bpy.data.objects.new("Soleil", sun_data)
     scene.collection.objects.link(sun_obj)
-    sun_obj.rotation_euler = tuple(math.radians(a) for a in SUN_ROT_DEG)
+    sun_obj.rotation_euler = Vector(SUN_DIR).normalized().to_track_quat("-Z", "Y").to_euler()
 
     # Caméra orthographique plongeante
     cam_data = bpy.data.cameras.new("Cam60")
@@ -599,6 +601,126 @@ def build_pnj_chien(p):
     return 2.4
 
 
+# --- PASSE POLISH AAA : 9 nouveaux assets 52° (terrasse pierre, blé 2.5D, micro-narration, décals) ---
+def build_muret_terrasse_52(p):
+    # Muret de soutènement en pierre moussue 52° (remplace la bande marron plate du promontoire nord)
+    add_box("WallCore", (0, 0, 0.65), (4.2, 1.35, 1.30), p["stone"])
+    # Pierres saillantes en façade sud
+    for i, bx in enumerate((-1.6, -0.8, 0.0, 0.8, 1.6)):
+        add_box(f"BlockLow{i}", (bx, -0.68, 0.32), (0.76, 0.14, 0.56), p["stone_warm"] if i % 2 == 0 else p["stone"])
+        add_box(f"BlockHi{i}",  (bx + (0.22 if i % 2 == 0 else -0.18), -0.66, 0.88), (0.72, 0.14, 0.48), p["stone"] if i % 2 == 0 else p["stone_warm"])
+    # Couronnement en dalles + tapis d'herbe/mousse surplombant le bord supérieur (vrai relief 2.5D)
+    add_box("TopCap", (0, 0.05, 1.35), (4.25, 1.45, 0.16), p["leaf_oak"])
+    for mx in (-1.5, -0.5, 0.5, 1.5):
+        add_sphere("MossLip", (mx, -0.55, 1.32), (0.65, 0.34, 0.22), p["leaf_oak2"], segs=10)
+    return 5.4
+
+
+def build_escalier_terrasse_52(p):
+    # Grand escalier en pierre taillée 52° flanqué de deux murets bas assortis à muret_terrasse_52
+    # 5 larges marches en pierre chaude
+    for s in range(5):
+        z = 0.14 + s * 0.26
+        y = -0.80 + s * 0.38
+        add_box(f"Step{s}", (0, y, z * 0.5), (3.4, 0.42, z), p["stone_warm"] if s % 2 == 0 else p["stone"])
+    # Deux murets latéraux (joues d'escalier)
+    for sx in (-2.0, 2.0):
+        add_box("CheekWall", (sx, 0.0, 0.72), (0.68, 2.0, 1.44), p["stone"])
+        add_box("CheekCap",  (sx, 0.0, 1.48), (0.76, 2.08, 0.14), p["stone_warm"])
+        add_box("PostFront", (sx, -0.95, 0.55), (0.78, 0.58, 1.10), p["stone_warm"])
+        add_sphere("MossCap", (sx, 0.55, 1.56), (0.34, 0.34, 0.12), p["leaf_oak"], segs=8)
+    return 5.8
+
+
+def build_ble_dore_touffe(p):
+    # Massif de blé/herbes dorées 2.5D en volume (style Moonlighter img 2 & 6)
+    add_box("BaseShadow", (0, 0, 0.12), (1.9, 1.35, 0.24), p["wood_warm"])
+    locs = [
+        (-0.65, -0.35, 0.48, 0.52, 0.44, 0.42),
+        ( 0.00, -0.40, 0.52, 0.58, 0.48, 0.46),
+        ( 0.65, -0.30, 0.46, 0.50, 0.44, 0.40),
+        (-0.45,  0.22, 0.58, 0.58, 0.50, 0.52),
+        ( 0.35,  0.25, 0.56, 0.56, 0.48, 0.50),
+        ( 0.00,  0.00, 0.66, 0.62, 0.52, 0.54),
+    ]
+    for i, (x, y, z, sx, sy, sz) in enumerate(locs):
+        add_sphere(f"Wheat{i}", (x, y, z), (sx, sy, sz), p["flower_yel"] if i % 2 == 0 else p["cloth_yel"], segs=10)
+    return 3.2
+
+
+def build_fougere_herbes(p):
+    # Touffe dense de fougères & herbes hautes forestières 2.5D (lisière HoH2)
+    for i in range(9):
+        ang = i * 40.0
+        rad = math.radians(ang)
+        x = math.cos(rad) * 0.42
+        y = math.sin(rad) * 0.32
+        add_box(f"Frond{i}", (x, y, 0.30), (0.75, 0.22, 0.10), p["leaf_oak"] if i % 2 == 0 else p["leaf_oak2"],
+                rot=(24, 0, ang))
+    add_sphere("Core", (0, 0, 0.32), (0.48, 0.42, 0.36), p["leaf_pine2"], segs=10)
+    return 2.6
+
+
+def build_panneau_direction(p):
+    # Poteau indicateur médiéval à deux flèches en bois vu de 52°
+    add_cyl("StoneBase", (0, 0, 0.14), 0.30, 0.28, p["stone"], verts=10)
+    add_cyl("Post", (0, 0, 1.05), 0.11, 2.05, p["wood_dark"], verts=10)
+    add_box("ArrowR", ( 0.38, -0.04, 1.68), (1.05, 0.12, 0.30), p["wood_light"], rot=(0, 0, -10))
+    add_box("ArrowL", (-0.34,  0.04, 1.32), (0.98, 0.12, 0.28), p["wood_warm"],  rot=(0, 0,  14))
+    return 3.2
+
+
+def build_corde_linge(p):
+    # Corde à linge chaleureuse façon Moonlighter (img 2) entre deux poteaux rustiques
+    for sx in (-1.35, 1.35):
+        add_cyl("Post", (sx, 0, 0.90), 0.10, 1.80, p["wood_dark"], verts=10)
+        add_box("CrossTop", (sx, 0, 1.65), (0.14, 0.46, 0.10), p["wood_warm"])
+    add_cyl("Rope", (0, 0, 1.56), 0.03, 2.70, p["burlap"], verts=8, rot=(0, 90, 0))
+    add_box("Shirt", (-0.70, -0.02, 1.18), (0.58, 0.14, 0.72), p["cloth_teal"], rot=(8, 0, 4))
+    add_box("Towel", ( 0.00,  0.02, 1.24), (0.48, 0.12, 0.62), p["plaster"],    rot=(-6, 0, -3))
+    add_box("Tunic", ( 0.68, -0.03, 1.16), (0.56, 0.14, 0.74), p["cloth_red"],  rot=(10, 0, -5))
+    return 4.2
+
+
+def build_jardiniere_pots(p):
+    # Groupe de pots en terre cuite fleuris, caisse d'herbes et arrosoir près des façades
+    add_box("HerbBox", (-0.42, 0.10, 0.24), (0.78, 0.56, 0.48), p["wood_warm"])
+    add_sphere("Herbs", (-0.42, 0.10, 0.56), (0.36, 0.28, 0.24), p["leaf_oak2"], segs=10)
+    add_cyl("Pot1", (0.35, -0.15, 0.22), 0.26, 0.44, p["roof_terra"], verts=12)
+    add_sphere("Flw1", (0.35, -0.15, 0.52), (0.28, 0.26, 0.22), p["flower_yel"], segs=10)
+    add_cyl("Pot2", (0.68,  0.22, 0.18), 0.20, 0.36, p["roof_terra"], verts=12)
+    add_sphere("Flw2", (0.68,  0.22, 0.42), (0.22, 0.22, 0.18), p["flower_blu"], segs=10)
+    return 2.8
+
+
+def build_tapis_feuilles_automne(p):
+    # Décal au sol : tapis épars de feuilles d'érable mortes sous les arbres d'automne
+    pts = [
+        (-0.8,  0.3, 0.32, "leaf_maple"), (-0.3, -0.4, 0.28, "leaf_map2"),
+        ( 0.2,  0.5, 0.34, "leaf_maple"), ( 0.7,  0.1, 0.30, "leaf_map2"),
+        ( 0.0,  0.0, 0.42, "leaf_maple"), (-0.5, -0.1, 0.26, "roof_terra"),
+        ( 0.5, -0.4, 0.28, "leaf_map2"),  (-0.1,  0.3, 0.25, "flower_yel"),
+    ]
+    for i, (x, y, r, m) in enumerate(pts):
+        add_cyl(f"Leaf{i}", (x, y, 0.03), r, 0.04, p[m], verts=8)
+    return 2.8
+
+
+def build_tapis_cailloux_mousse(p):
+    # Décal au sol : pierres usées, petits galets et touffes de mousse au bord des chemins
+    stones = [
+        (-0.65,  0.25, (0.58, 0.44, 0.10), "stone_warm"),
+        ( 0.10, -0.10, (0.68, 0.52, 0.12), "stone"),
+        ( 0.72,  0.18, (0.46, 0.36, 0.09), "stone_warm"),
+        (-0.20, -0.52, (0.42, 0.32, 0.08), "stone"),
+        ( 0.48, -0.45, (0.36, 0.28, 0.08), "stone_warm"),
+        (-0.32,  0.10, (0.30, 0.24, 0.08), "leaf_oak"),
+    ]
+    for i, (x, y, sc, m) in enumerate(stones):
+        add_box(f"Slab{i}", (x, y, 0.05), sc, p[m], rot=(0, 0, i * 19))
+    return 2.8
+
+
 BUILDERS = {
     # Pilote : 1 bâtiment, 1 prop 3D caisses/tonneaux, 1 puits, 1 sapin, 1 PNJ
     "echoppe_marchand":   ("pilote",    "magenta", build_echoppe_marchand),
@@ -633,10 +755,20 @@ BUILDERS = {
     "pnj_sage":           ("pnj",       "magenta", build_pnj_sage),
     "pnj_enfant":         ("pnj",       "magenta", build_pnj_enfant),
     "pnj_chien":          ("pnj",       "magenta", build_pnj_chien),
+    # Passe Polish AAA (9 nouveaux assets 52°)
+    "muret_terrasse_52":      ("polish", "magenta", build_muret_terrasse_52),
+    "escalier_terrasse_52":   ("polish", "magenta", build_escalier_terrasse_52),
+    "ble_dore_touffe":        ("polish", "magenta", build_ble_dore_touffe),
+    "fougere_herbes":         ("polish", "magenta", build_fougere_herbes),
+    "panneau_direction":      ("polish", "magenta", build_panneau_direction),
+    "corde_linge":            ("polish", "magenta", build_corde_linge),
+    "jardiniere_pots":        ("polish", "magenta", build_jardiniere_pots),
+    "tapis_feuilles_automne": ("polish", "cyan",    build_tapis_feuilles_automne),
+    "tapis_cailloux_mousse":  ("polish", "magenta", build_tapis_cailloux_mousse),
 }
 
 
-def rendre_asset(nom, chroma, builder):
+def rendre_asset(nom, chroma, builder, ombres_seules=False):
     scene, cam = reset_scene()
     p = pal()
     ortho_scale = builder(p)
@@ -661,30 +793,33 @@ def rendre_asset(nom, chroma, builder):
 
     # --- PASSE 1 : Rendu COULEUR 3D sur fond transparent (puis composé sur chroma en Python) ---
     scene.render.film_transparent = True
-    color_path = os.path.join(OUT_DIR, f"{nom}_color.png")
-    scene.render.filepath = color_path
-    bpy.ops.render.render(write_still=True)
+    if not ombres_seules:
+        color_path = os.path.join(OUT_DIR, f"{nom}_color.png")
+        scene.render.filepath = color_path
+        bpy.ops.render.render(write_still=True)
 
-    # --- PASSE 2 : Rendu OMBRE PORTÉE 3D RÉELLE (shadow catcher au sol z=0) ---
-    # On élargit légèrement la caméra de x1.35 pour capturer toute la longueur de l'ombre diagonale !
-    bpy.ops.mesh.primitive_plane_add(size=40.0, location=(cx, cy, 0.0))
+    # --- PASSE 2 : Rendu OMBRE PORTÉE 3D RÉELLE (shadow catcher au sol z=0, vers BAS-DROITE !) ---
+    # On élargit la caméra de x1.65 pour capturer toute la longueur de l'ombre diagonale sans jamais couper !
+    bpy.ops.mesh.primitive_plane_add(size=44.0, location=(cx, cy, 0.0))
     ground = bpy.context.active_object
     ground.name = "ShadowCatcher"
     ground.is_shadow_catcher = True
     for o in objs:
         o.visible_camera = False  # invisible à la caméra mais projette son ombre 3D complète !
-    cam.data.ortho_scale = ortho_scale * 1.35
+    cam.data.ortho_scale = ortho_scale * SHADOW_ORTHO_MULT
     shadow_path = os.path.join(OUT_DIR, f"{nom}_shadow.png")
     scene.render.filepath = shadow_path
     bpy.ops.render.render(write_still=True)
-    print(f"[blender60] {nom} -> color + shadow OK (ortho={ortho_scale})")
+    tag = "shadow-only" if ombres_seules else "color + shadow"
+    print(f"[blender60] {nom} -> {tag} OK (ortho={ortho_scale})", flush=True)
 
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lot", choices=["pilote", "batiments", "nature", "props", "pnj", "tout"], default="pilote")
+    ap.add_argument("--lot", choices=["pilote", "batiments", "nature", "props", "pnj", "polish", "tout"], default="pilote")
     ap.add_argument("--seul")
+    ap.add_argument("--ombres-seules", action="store_true")
     args = ap.parse_args(argv)
     os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -694,7 +829,7 @@ def main():
                 continue
         elif args.lot != "tout" and lot != args.lot:
             continue
-        rendre_asset(nom, chroma, fn)
+        rendre_asset(nom, chroma, fn, ombres_seules=args.ombres_seules)
 
 
 if __name__ == "__main__":
