@@ -5,15 +5,15 @@ namespace CautionAnomaly.EditorTools
 {
     /// <summary>
     /// Point d'entrée principal du générateur de village : délègue au pipeline
-    /// Moonlighter Pixel Art HD 128x128 (VillageMoonlighter128).
+    /// 2.5D plongeant 52° (Blender + FLUX 3 Klein 128 PPU + terrain organique splatmap).
     /// </summary>
     public static class PoserLeVillage
     {
-        public static string Importer() { return VillageMoonlighter128.Importer(); }
-        public static string Poser() { return VillageMoonlighter128.Construire(); }
-        public static string Verifier() { return VillageMoonlighter128.Verifier(); }
-        public static string SauvegarderEtCapturer() { return VillageMoonlighter128.SauvegarderEtCapturer(); }
-        public static string RapportDeForme() { return VillageMoonlighter128.Verifier(); }
+        public static string Importer() { return Village25DBuilder.Importer(); }
+        public static string Poser() { return Village25DBuilder.Construire(); }
+        public static string Verifier() { return Village25DBuilder.Verifier(); }
+        public static string SauvegarderEtCapturer() { return Village25DBuilder.SauvegarderEtCapturer(); }
+        public static string RapportDeForme() { return Village25DBuilder.Verifier(); }
 
         [MenuItem("Caution Anomaly/60. Poser le village")]
         public static void Menu() { Debug.Log(Poser()); }

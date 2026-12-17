@@ -1,0 +1,338 @@
+{
+  "echoppe_marchand": {
+    "sprite_rel": "Batiments/echoppe_marchand.png",
+    "sprite_pivot": [
+      0.5,
+      0.0086
+    ],
+    "shadow_rel": "Ombres/echoppe_marchand_shadow.png",
+    "shadow_pivot": [
+      0.3352,
+      0.0579
+    ]
+  },
+  "arbre_sapin": {
+    "sprite_rel": "Nature/arbre_sapin.png",
+    "sprite_pivot": [
+      0.4987,
+      0.0132
+    ],
+    "shadow_rel": "Ombres/arbre_sapin_shadow.png",
+    "shadow_pivot": [
+      0.2903,
+      0.0972
+    ]
+  },
+  "puits_central": {
+    "sprite_rel": "Props/puits_central.png",
+    "sprite_pivot": [
+      0.4984,
+      0.0187
+    ],
+    "shadow_rel": "Ombres/puits_central_shadow.png",
+    "shadow_pivot": [
+      0.2802,
+      -0.0281
+    ]
+  },
+  "tonneaux_caisses": {
+    "sprite_rel": "Props/tonneaux_caisses.png",
+    "sprite_pivot": [
+      0.4822,
+      0.0355
+    ],
+    "shadow_rel": "Ombres/tonneaux_caisses_shadow.png",
+    "shadow_pivot": [
+      0.3263,
+      0.0736
+    ]
+  },
+  "pnj_marchande": {
+    "sprite_rel": "PNJ/pnj_marchande.png",
+    "sprite_pivot": [
+      0.506,
+      0.0588
+    ],
+    "shadow_rel": "Ombres/pnj_marchande_shadow.png",
+    "shadow_pivot": [
+      0.1667,
+      0.2377
+    ]
+  },
+  "maison_sage": {
+    "sprite_rel": "Batiments/maison_sage.png",
+    "sprite_pivot": [
+      0.4989,
+      0.0085
+    ],
+    "shadow_rel": "Ombres/maison_sage_shadow.png",
+    "shadow_pivot": [
+      0.3349,
+      0.0019
+    ]
+  },
+  "herboristerie": {
+    "sprite_rel": "Batiments/herboristerie.png",
+    "sprite_pivot": [
+      0.5026,
+      0.0092
+    ],
+    "shadow_rel": "Ombres/herboristerie_shadow.png",
+    "shadow_pivot": [
+      0.3337,
+      -0.0057
+    ]
+  },
+  "forge_atelier": {
+    "sprite_rel": "Batiments/forge_atelier.png",
+    "sprite_pivot": [
+      0.4874,
+      0.0101
+    ],
+    "shadow_rel": "Ombres/forge_atelier_shadow.png",
+    "shadow_pivot": [
+      0.3148,
+      0.1142
+    ]
+  },
+  "cottage_terracotta": {
+    "sprite_rel": "Batiments/cottage_terracotta.png",
+    "sprite_pivot": [
+      0.5008,
+      0.0103
+    ],
+    "shadow_rel": "Ombres/cottage_terracotta_shadow.png",
+    "shadow_pivot": [
+      0.3216,
+      0.0373
+    ]
+  },
+  "cottage_ocre": {
+    "sprite_rel": "Batiments/cottage_ocre.png",
+    "sprite_pivot": [
+      0.5171,
+      0.0101
+    ],
+    "shadow_rel": "Ombres/cottage_ocre_shadow.png",
+    "shadow_pivot": [
+      0.3411,
+      -0.0737
+    ]
+  },
+  "arbre_erable": {
+    "sprite_rel": "Nature/arbre_erable.png",
+    "sprite_pivot": [
+      0.5012,
+      0.0182
+    ],
+    "shadow_rel": "Ombres/arbre_erable_shadow.png",
+    "shadow_pivot": [
+      0.2641,
+      0.1995
+    ]
+  },
+  "arbre_chene": {
+    "sprite_rel": "Nature/arbre_chene.png",
+    "sprite_pivot": [
+      0.5043,
+      0.0161
+    ],
+    "shadow_rel": "Ombres/arbre_chene_shadow.png",
+    "shadow_pivot": [
+      0.2779,
+      0.1794
+    ]
+  },
+  "arbre_fruitier": {
+    "sprite_rel": "Nature/arbre_fruitier.png",
+    "sprite_pivot": [
+      0.5016,
+      0.0217
+    ],
+    "shadow_rel": "Ombres/arbre_fruitier_shadow.png",
+    "shadow_pivot": [
+      0.2595,
+      0.1467
+    ]
+  },
+  "rochers_moussus": {
+    "sprite_rel": "Nature/rochers_moussus.png",
+    "sprite_pivot": [
+      0.5038,
+      0.0338
+    ],
+    "shadow_rel": "Ombres/rochers_moussus_shadow.png",
+    "shadow_pivot": [
+      0.3686,
+      0.1016
+    ]
+  },
+  "souche_buches": {
+    "sprite_rel": "Nature/souche_buches.png",
+    "sprite_pivot": [
+      0.4773,
+      0.0455
+    ],
+    "shadow_rel": "Ombres/souche_buches_shadow.png",
+    "shadow_pivot": [
+      0.4138,
+      0.1019
+    ]
+  },
+  "etal_marche": {
+    "sprite_rel": "Props/etal_marche.png",
+    "sprite_pivot": [
+      0.5075,
+      0.0245
+    ],
+    "shadow_rel": "Ombres/etal_marche_shadow.png",
+    "shadow_pivot": [
+      0.3186,
+      0.0892
+    ]
+  },
+  "charrette_bois": {
+    "sprite_rel": "Props/charrette_bois.png",
+    "sprite_pivot": [
+      0.5126,
+      0.0271
+    ],
+    "shadow_rel": "Ombres/charrette_bois_shadow.png",
+    "shadow_pivot": [
+      0.4312,
+      0.0622
+    ]
+  },
+  "banc_bois": {
+    "sprite_rel": "Props/banc_bois.png",
+    "sprite_pivot": [
+      0.5067,
+      0.0504
+    ],
+    "shadow_rel": "Ombres/banc_bois_shadow.png",
+    "shadow_pivot": [
+      0.3177,
+      0.2365
+    ]
+  },
+  "panneau_quetes": {
+    "sprite_rel": "Props/panneau_quetes.png",
+    "sprite_pivot": [
+      0.4963,
+      0.0311
+    ],
+    "shadow_rel": "Ombres/panneau_quetes_shadow.png",
+    "shadow_pivot": [
+      0.264,
+      -0.0206
+    ]
+  },
+  "tas_buches": {
+    "sprite_rel": "Props/tas_buches.png",
+    "sprite_pivot": [
+      0.5087,
+      0.0407
+    ],
+    "shadow_rel": "Ombres/tas_buches_shadow.png",
+    "shadow_pivot": [
+      0.3772,
+      0.0727
+    ]
+  },
+  "lanterne_rue": {
+    "sprite_rel": "Props/lanterne_rue.png",
+    "sprite_pivot": [
+      0.5212,
+      0.0249
+    ],
+    "shadow_rel": "Ombres/lanterne_rue_shadow.png",
+    "shadow_pivot": [
+      0.1959,
+      -0.0881
+    ]
+  },
+  "cloture_bois": {
+    "sprite_rel": "Props/cloture_bois.png",
+    "sprite_pivot": [
+      0.5,
+      0.0864
+    ],
+    "shadow_rel": "Ombres/cloture_bois_shadow.png",
+    "shadow_pivot": [
+      0.3556,
+      0.2418
+    ]
+  },
+  "arche_entree": {
+    "sprite_rel": "Props/arche_entree.png",
+    "sprite_pivot": [
+      0.5008,
+      0.0194
+    ],
+    "shadow_rel": "Ombres/arche_entree_shadow.png",
+    "shadow_pivot": [
+      0.3269,
+      0.0369
+    ]
+  },
+  "pnj_forgeron": {
+    "sprite_rel": "PNJ/pnj_forgeron.png",
+    "sprite_pivot": [
+      0.5,
+      0.0547
+    ],
+    "shadow_rel": "Ombres/pnj_forgeron_shadow.png",
+    "shadow_pivot": [
+      0.1693,
+      0.1321
+    ]
+  },
+  "pnj_herboriste": {
+    "sprite_rel": "PNJ/pnj_herboriste.png",
+    "sprite_pivot": [
+      0.5227,
+      0.0619
+    ],
+    "shadow_rel": "Ombres/pnj_herboriste_shadow.png",
+    "shadow_pivot": [
+      0.1667,
+      0.2705
+    ]
+  },
+  "pnj_sage": {
+    "sprite_rel": "PNJ/pnj_sage.png",
+    "sprite_pivot": [
+      0.4764,
+      0.0507
+    ],
+    "shadow_rel": "Ombres/pnj_sage_shadow.png",
+    "shadow_pivot": [
+      0.178,
+      0.1357
+    ]
+  },
+  "pnj_enfant": {
+    "sprite_rel": "PNJ/pnj_enfant.png",
+    "sprite_pivot": [
+      0.5164,
+      0.0714
+    ],
+    "shadow_rel": "Ombres/pnj_enfant_shadow.png",
+    "shadow_pivot": [
+      0.1621,
+      0.1064
+    ]
+  },
+  "pnj_chien": {
+    "sprite_rel": "PNJ/pnj_chien.png",
+    "sprite_pivot": [
+      0.7656,
+      0.1029
+    ],
+    "shadow_rel": "Ombres/pnj_chien_shadow.png",
+    "shadow_pivot": [
+      0.3945,
+      0.2179
+    ]
+  }
+}

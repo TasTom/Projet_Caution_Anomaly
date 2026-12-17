@@ -1,35 +1,31 @@
-# Village Moonlighter HD 128×128 — Direction artistique et pipeline
+# Village 2.5D plongeant 52° (128×128 px) — Direction artistique et pipeline
 
-> Mis à jour le **17 décembre 2026** à la demande de l'auteur : **rendu visuel façon Moonlighter** en **pixel art haute définition 128×128 px par tuile (PPU 128)**.
+> Mis à jour le **17 décembre 2026** : refonte complète du Village en **vue top-down 2.5D plongeante à 52° sur grille carrée (128 PPU)** mêlant la chaleur colorée de *Moonlighter* et la densité forestière, les chemins organiques et les ombres portées directionnelles de *Heroes of Hammerwatch II*.
 
-## 1. Standard technique (100 % homogène)
+## 1. Standard technique et verrouillage de la perspective 52°
 
-- **Résolution de référence** : **1 tuile de sol = 128 × 128 px** (`Pixels Per Unit = 128` sur tous les sprites et tuiles du village).
-- **Import Unity** (`VillageMoonlighter128.Importer`) : `FilterMode.Point`, `mipmapEnabled = false`, `TextureImporterCompression.Uncompressed`, `maxTextureSize = 2048`, `npotScale = None`, pivots personnalisés au pied de chaque élément vertical pour le tri Y-sorting 2.5D.
-- **Pipeline de génération locale** : **ComfyUI** (`127.0.0.1:8188`) + **FLUX 3 Image Klein** (`flux3_image_klein_sd_Q4_K_M.gguf`, `qwen3vl_4b_int8_convrot.safetensors` `type: "flux3"`, `flux2-vae.safetensors`, 15 pas, `cfg 1.0`, `er_sde / simple`).
-- **Scripts du pipeline** :
-  - `Tools/comfyui/comfy_client.py`
-  - `Tools/comfyui/workflows/flux3_klein_t2i.json`
-  - `Tools/comfyui/generer_village_128.py` (génération + seamless 2×2 + auto-tiles 16 pièces + détourage chroma & décontamination + quantification pixel-art HD)
-- **Construction & édition Unity** :
-  - `Assets/Scripts/TuilePrairieVillage.cs` (`TileBase` 2×2 seamless sans damier)
-  - `Assets/Scripts/TuileAutoVillage.cs` (`TileBase` auto-tiling 16 pièces + 4 quarts centraux)
-  - `Assets/Scripts/AmbianceVillage.cs` (pulsation douce des halos de lanternes et respiration subtile des PNJ)
-  - `Assets/Editor/VillageMoonlighter128.cs` (import 128 PPU, création de `Palette_Village128.prefab`, construction complète de `Village.unity`, validation physique d'accessibilité et captures `CaptureVues`).
+- **Résolution & grille** : **grille carrée 128 × 128 px par tuile** (`Pixels Per Unit = 128`), `FilterMode.Point` sur les sprites, `mipmapEnabled = false`, `TextureImporterCompression.Uncompressed`, zéro losange isométrique.
+- **Verrouillage 3D dans Blender 5.2** (`Tools/blender/rendre_gabarits_60deg.py`) :
+  - Chaque bâtiment, arbre, rocher, prop et PNJ (28 assets) est d'abord modélisé en volume 3D et rendu sous une **caméra orthographique unique inclinée à 52° plongeant** (`rot_x = 38°`), garantissant ~72 % de toiture/dessus visibles et ~28 % de façade raccourcie sur **100 % des objets**.
+  - Un second rendu Cycles `is_shadow_catcher` génère la **vraie ombre portée 3D directionnelle** (`*_shadow.png`) autour du même centre caméra (`ortho_scale × 1.35`).
+- **Stylisation Pixel Art HD locale** (`Tools/comfyui/styliser_60deg.py`) :
+  - **ComfyUI** (`127.0.0.1:8188`) + **FLUX 3 Image Klein** (`flux3_image_klein_sd_Q4_K_M.gguf`, `qwen3vl_4b_int8_convrot.safetensors` `type: "flux3"`, `flux2-vae.safetensors`, 15 pas, `cfg 1.0`, `er_sde / simple`) en `img2img` (`denoise = 0.72–0.82`) depuis le rendu Blender composé sur fond chroma (`#FF00FF` ou `#00FFFF`).
+  - Détourage chroma BFS extérieur + poches internes + décontamination + suppression d'îlots parasites, quantification pixel-art HD et calcul automatique des pivots normalisés partagés (`Assets/Art/Village60/pivots_60deg.json`) pour que chaque ombre 3D s'aligne au pixel près dans Unity.
+  - Contrôle qualité visuel systématique via `Tools/comfyui/planche_qa_60deg.py` (`Tools/comfyui/planche_village60.png`).
 
-## 2. Catalogue d'assets (`Assets/Art/Village128/`)
+## 2. Terrain organique splatmap & scène Unity
 
-- **Sols (`Sol/`)** :
-  - Prairie calme et lumineuse (`sol_herbe_0..3`, 2×2 seamless)
-  - Chemin de terre chaude (`sol_terre_0..3` + 16 bordures organiques `bord_terre_00..15`)
-  - Place pavée en pierre chaude (`sol_pave_0..3` + 16 bordures taillées `bord_pave_00..15`)
-- **Bâtiments uniques (`Batiments/`, 6 archétypes)** :
-  - `echoppe_marchand` (896×640, toit bleu-sarcelle, auvent bordeaux, étal de potions)
-  - `maison_sage` (896×704, maison du Sage / auberge au nord de la place)
-  - `herboristerie` (768×640, toit prune, auvent vert mousse)
-  - `forge_atelier` (768×640, toit brun-cuivre, foyer rougeoyant, enclume)
-  - `cottage_terracotta` (640×576, toit tuiles terre cuite)
-  - `cottage_ocre` (640×576, toit ocre/miel et soubassement pierre)
-- **Nature (`Nature/`)** : `arbre_erable` (384×448), `arbre_chene` (384×448), `arbre_fruitier` (320×384), `buisson_fleuri` (160×128), `massif_fleurs` (192×128).
-- **Props de place & mobilier (`Props/`)** : `puits_central`, `panneau_quetes`, `etal_marche`, `charrette_bois`, `lanterne_rue`, `banc_bois`, `tonneaux_caisses`, `tas_buches`, `cloture_bois`, `arche_entree`.
-- **Habitants / PNJ (`PNJ/`)** : `pnj_marchande`, `pnj_forgeron`, `pnj_herboriste`, `pnj_sage`, `pnj_enfant`, `pnj_chien`.
+- **Shader terrain 128 PPU** (`Assets/Shader/VillageTerrain25D.shader`) : échantillonnage centré au pixel exact `(floor(worldXY * 128) + 0.5) / 128` sur les planches 2×2 seamless (`Assets/Art/Village128/Sol/sol_*_sheet256.png`) pilotées par `Assets/Art/Village60/SplatMap_Village60.png` (4 canaux bruts non-sRGB : `R` chemins courbes de terre bordés de brins d'herbe, `G` place pavée et parvis du Sage se dissolvant en dalles éparses, `B` sous-bois moussu forestier, `A` touffes de prairie/blé doré).
+- **Constructeur Unity** (`Assets/Editor/Village25DBuilder.cs`, délégué depuis `Assets/Editor/PoserLeVillage.cs`) :
+  - Import automatique des 28 sprites (`FilterMode.Point`) + 28 ombres 3D (`FilterMode.Bilinear`) aux pivots exacts Blender.
+  - Construction de `Assets/Scenes/Village.unity` : terrain organique splatmap, promontoire nord du Sage (falaise moussue + escalier central symétrique de 4 tuiles), 8 bâtiments 52°, place centrale (puits, étal, panneau de quêtes, bancs, charrette, tonneaux/caisses, bûches, clôtures, arche d'entrée sud ouverte), 8 lanternes symétriques + halos chauds, forêt dense chevauchante (~340 arbres mêlant sapins, chênes, érables et fruitiers), rochers moussus, souches/bûches, fleurs et 6 PNJ animés.
+  - Calques de tri : `Sol` → `Mur` → `Ombre_Sol` (ombres 3D) → `Props` (`CustomAxis = Vector3.up`, Y-sorting par pivot).
+  - Validation physique BFS d'accessibilité des 8 seuils (0 script manquant, 0 `.meta` orphelin) et 5 captures `CaptureVues` dans `Tools/vues/village60_*.png`.
+
+## 3. Catalogue des 28 assets 52° (`Assets/Art/Village60/`)
+
+- **Bâtiments (`Batiments/`, 6 archétypes)** : `echoppe_marchand`, `maison_sage`, `herboristerie`, `forge_atelier`, `cottage_terracotta`, `cottage_ocre`.
+- **Nature (`Nature/`, 6 archétypes)** : `arbre_sapin`, `arbre_erable`, `arbre_chene`, `arbre_fruitier`, `rochers_moussus`, `souche_buches` (+ `buisson_fleuri` et `massif_fleurs` de `Village128/Nature/`).
+- **Props (`Props/`, 10 archétypes)** : `puits_central`, `tonneaux_caisses`, `etal_marche`, `charrette_bois`, `banc_bois`, `panneau_quetes`, `tas_buches`, `lanterne_rue`, `cloture_bois`, `arche_entree`.
+- **Habitants / PNJ (`PNJ/`, 6 archétypes)** : `pnj_marchande`, `pnj_forgeron`, `pnj_herboriste`, `pnj_sage`, `pnj_enfant`, `pnj_chien`.
+- **Ombres 3D (`Ombres/`, 28 ombres)** : `<nom>_shadow.png` alignées par `pivots_60deg.json`.

@@ -156,5 +156,9 @@ InitTestScene*.unity*
 /.idea/
 /.vs/
 
-# Sorties brutes 1024x1024 de FLUX 3 Klein (intermédiaires régénérables)
+# Sorties brutes 1024x1024 de FLUX 3 Klein et Blender (intermédiaires régénérables)
 /Tools/comfyui/bruts_village_128/
+/Tools/comfyui/bruts_flux_60/
+/Tools/comfyui/gabarits_blender_60/
+__pycache__/
+*.pyc

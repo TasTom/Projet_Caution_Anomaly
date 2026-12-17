@@ -83,6 +83,9 @@ class ComfyClient:
                 if status.get("status_str") == "error":
                     msgs = [m for m in status.get("messages", []) if m[0] == "execution_error"]
                     raise RuntimeError(f"Échec ComfyUI : {json.dumps(msgs, ensure_ascii=False)[:2000]}")
+                msgs_types = [m[0] for m in status.get("messages", []) if isinstance(m, list) and m]
+                if "execution_interrupted" in msgs_types or status.get("completed") is False:
+                    raise RuntimeError(f"Workflow ComfyUI interrompu ({prompt_id})")
                 if status.get("completed", True):
                     return entry
             time.sleep(0.75)
