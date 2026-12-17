@@ -12,10 +12,9 @@ namespace CautionAnomaly.EditorTools
 {
     /// <summary>
     /// Constructeur du Village 2.5D (angle plongeant 52° verrouillé par Blender 5.2 + FLUX 3 Image Klein,
-    /// grille carrée 128 PPU, planches sol seamless 512x512, terrain organique splatmap, vraies ombres portées 3D
-    /// bas-droite + occlusion de contact, halos additifs chauds, fumées de cheminées et micro-narration).
-    ///
-    /// Hybride assumé entre la chaleur vivante de Moonlighter et la densité forestière de Heroes of Hammerwatch II.
+    /// grille carrée 128 PPU, planches sol seamless 512x512, terrain organique splatmap, vrai plateau nord
+    /// continu avec muret/escalier 52°, quartiers asymétriques sans carrefour en T rigide, vraies ombres
+    /// portées 3D bas-droite + occlusion de contact, halos additifs calibrés et fumées de cheminées).
     /// </summary>
     public static class Village25DBuilder
     {
@@ -25,39 +24,45 @@ namespace CautionAnomaly.EditorTools
         public const float PPU = 128f;
         public static readonly Vector2 CENTRE = new Vector2(75f, 144f);
         const float MONDE_LARG = 84f;
-        const float MONDE_HAUT = 70f;
+        const float MONDE_HAUT = 74f;
+        const float Y_MURET_NORD = 10.60f;
 
         struct Batiment60
         {
             public string nom, asset;
-            public Vector2 pos, colSize, chemineeOffset, fenetreOffset;
+            public Vector2 pos, colSize, chemineeOffset;
+            public Vector2[] fenetresOffsets;
             public float colY;
             public Batiment60(string n, string a, float x, float y, float cw, float ch, float cy,
-                Vector2 chem, Vector2 fen)
+                Vector2 chem, Vector2[] fens)
             {
                 nom = n; asset = a; pos = new Vector2(x, y); colSize = new Vector2(cw, ch); colY = cy;
-                chemineeOffset = chem; fenetreOffset = fen;
+                chemineeOffset = chem; fenetresOffsets = fens;
             }
         }
 
+        // Urbanisme en 3 quartiers cohérents et asymétriques :
+        // 1) Plateau Nord (y >= 14.8, au-dessus du muret continu à y = 10.6) : Maison du Sage + Cottage des Érables
+        // 2) Cœur Commerçant & Place (y = -3.6..+3.8, tous les toits s'arrêtent SOUS y = 10.2 -> zéro toit dans le muret !)
+        // 3) Quartier Sud asymétrique (Cottage Prairie -9.0,-11.8 vs Cottage Sentier +10.4,-10.0 -> zéro miroir rigide !)
         static readonly Batiment60[] BATIMENTS =
         {
-            new Batiment60("Echoppe_des_voyageurs", "echoppe_marchand",  -9.5f,   5.2f, 5.4f, 2.3f, 1.15f,
-                new Vector2(-2.20f, 5.95f), new Vector2( 1.25f, 1.55f)),
-            new Batiment60("Maison_du_Sage",        "maison_sage",        0.0f,  13.2f, 5.8f, 2.5f, 1.25f,
-                new Vector2( 2.35f, 6.10f), new Vector2(-1.85f, 1.45f)),
-            new Batiment60("Herboristerie",         "herboristerie",      9.8f,   5.4f, 4.8f, 2.2f, 1.10f,
-                new Vector2(-0.75f, 5.55f), new Vector2(-1.65f, 1.35f)),
-            new Batiment60("Forge_du_village",      "forge_atelier",     12.2f,  -3.2f, 5.0f, 2.2f, 1.10f,
-                new Vector2( 1.95f, 5.15f), new Vector2( 1.45f, 0.85f)),
-            new Batiment60("Cottage_du_verger",     "cottage_terracotta",-13.0f, -2.8f, 4.2f, 2.0f, 1.00f,
-                new Vector2( 1.45f, 4.95f), new Vector2(-1.10f, 1.15f)),
-            new Batiment60("Cottage_de_la_prairie", "cottage_ocre",       -9.2f,-10.8f, 4.2f, 2.0f, 1.00f,
-                new Vector2(-1.75f, 4.65f), new Vector2( 1.20f, 1.25f)),
-            new Batiment60("Cottage_du_sentier",    "cottage_terracotta",  9.2f,-10.8f, 4.2f, 2.0f, 1.00f,
-                new Vector2( 1.45f, 4.95f), new Vector2( 1.10f, 1.15f)),
-            new Batiment60("Cottage_des_erables",   "cottage_ocre",      -16.2f, 11.2f, 4.2f, 2.0f, 1.00f,
-                new Vector2(-1.75f, 4.65f), new Vector2( 1.20f, 1.25f)),
+            new Batiment60("Echoppe_des_voyageurs", "echoppe_marchand",  -10.2f,   3.4f, 5.4f, 2.3f, 1.15f,
+                new Vector2(-2.22f, 6.05f), new[] { new Vector2(1.38f, 1.25f), new Vector2(0.05f, 3.05f) }),
+            new Batiment60("Maison_du_Sage",        "maison_sage",         0.0f,  15.8f, 5.8f, 2.5f, 1.25f,
+                new Vector2( 2.38f, 6.15f), new[] { new Vector2(-1.82f, 1.25f), new Vector2(1.82f, 1.25f) }),
+            new Batiment60("Herboristerie",         "herboristerie",      10.4f,   3.8f, 4.8f, 2.2f, 1.10f,
+                new Vector2(-0.78f, 5.60f), new[] { new Vector2(-1.68f, 1.10f) }),
+            new Batiment60("Forge_du_village",      "forge_atelier",      12.4f,  -3.6f, 5.0f, 2.2f, 1.10f,
+                new Vector2( 1.98f, 5.15f), new[] { new Vector2( 1.45f, 0.82f) }),
+            new Batiment60("Cottage_du_verger",     "cottage_terracotta", -13.2f, -3.2f, 4.2f, 2.0f, 1.00f,
+                new Vector2( 1.48f, 5.00f), new[] { new Vector2(-1.18f, 1.08f), new Vector2(1.18f, 1.08f) }),
+            new Batiment60("Cottage_de_la_prairie", "cottage_ocre",        -9.0f,-11.8f, 4.2f, 2.0f, 1.00f,
+                new Vector2(-1.78f, 4.70f), new[] { new Vector2(-0.95f, 1.15f), new Vector2(1.35f, 1.12f) }),
+            new Batiment60("Cottage_du_sentier",    "cottage_terracotta",  10.4f,-10.0f, 4.2f, 2.0f, 1.00f,
+                new Vector2( 1.48f, 5.00f), new[] { new Vector2(-1.18f, 1.08f), new Vector2(1.18f, 1.08f) }),
+            new Batiment60("Cottage_des_erables",   "cottage_ocre",       -12.2f, 14.8f, 4.2f, 2.0f, 1.00f,
+                new Vector2(-1.78f, 4.70f), new[] { new Vector2(-0.95f, 1.15f), new Vector2(1.35f, 1.12f) }),
         };
 
         // =========================================================================
@@ -110,7 +115,6 @@ namespace CautionAnomaly.EditorTools
 
             ConfigurerSprite(DOSSIER_60 + "/Ombre_Contact_AO.png", new Vector2(0.5f, 0.5f), FilterMode.Bilinear);
 
-            // Configure les 3 nouvelles planches sol seamless 512x512 (4x4 tuiles 128 PPU) en Repeat + Point
             foreach (string sol in new[] { "sol_herbe_512.png", "sol_terre_512.png", "sol_dalles_512.png" })
             {
                 string p = DOSSIER_60 + "/Sol/" + sol;
@@ -126,7 +130,6 @@ namespace CautionAnomaly.EditorTools
                 imp.SaveAndReimport();
             }
 
-            // Configure la splatmap organique (Bilinear + Clamp, 4 canaux bruts sans transparence alpha)
             var splatImp = AssetImporter.GetAtPath(DOSSIER_60 + "/SplatMap_Village60.png") as TextureImporter;
             if (splatImp != null)
             {
@@ -142,7 +145,7 @@ namespace CautionAnomaly.EditorTools
             }
 
             AssetDatabase.SaveAssets();
-            return $"Import Village 2.5D Polish OK : {manifest.Count} assets ({count} sprites+ombres 128 PPU) + 3 sols 512px + SplatMap + Contact AO.";
+            return $"Import Village 2.5D OK : {manifest.Count} assets ({count} sprites+ombres 128 PPU) + 3 sols 512px + SplatMap + Contact AO.";
         }
 
         static void ConfigurerSprite(string chemin, Vector2 pivot, FilterMode filtre)
@@ -169,7 +172,6 @@ namespace CautionAnomaly.EditorTools
             imp.SaveAndReimport();
         }
 
-        /// <summary>Génère un ovale d'occlusion de contact doux (prune sombre) pour ancrer chaque volume au sol.</summary>
         static void GenererTextureContactAO()
         {
             Directory.CreateDirectory(DOSSIER_60);
@@ -195,7 +197,7 @@ namespace CautionAnomaly.EditorTools
         }
 
         // =========================================================================
-        // 2. GÉNÉRATION DE LA SPLATMAP ORGANIQUE (CHEMINS COURBES, PLACE, BLÉ, FORÊT)
+        // 2. SPLATMAP ORGANIQUE (ROUTES EN S SANS T RIGIDE, PLACE ORGANIQUE, PLATEAU)
         // =========================================================================
 
         static float SmoothEdge(float edge0, float edge1, float x)
@@ -219,73 +221,99 @@ namespace CautionAnomaly.EditorTools
             return d;
         }
 
+        /// <summary>Réseau viaire organique en S & boucles décalées : zéro ligne droite en T, respect strict du muret nord.</summary>
         static float DistanceCheminOrganique(Vector2 p)
         {
-            float wx = (Mathf.PerlinNoise((p.x + 80f) * 0.08f, (p.y + 80f) * 0.08f) - 0.5f) * 1.45f;
-            float wy = (Mathf.PerlinNoise((p.x + 210f) * 0.08f, (p.y + 40f) * 0.08f) - 0.5f) * 1.45f;
-            float amort = (Mathf.Abs(p.x) < 3.5f && ((p.y > -18f && p.y < -12f) || (p.y > 6.5f && p.y < 11.5f))) ? 0.15f : 1.0f;
+            float wx = (Mathf.PerlinNoise((p.x + 80f) * 0.085f, (p.y + 80f) * 0.085f) - 0.5f) * 1.45f;
+            float wy = (Mathf.PerlinNoise((p.x + 210f) * 0.085f, (p.y + 40f) * 0.085f) - 0.5f) * 1.45f;
+            // Reste centré dans l'arche sud et dans l'escalier du Sage
+            float amort = (Mathf.Abs(p.x) < 3.4f && ((p.y > -19.5f && p.y < -14.2f) || (p.y > 8.2f && p.y < 13.8f))) ? 0.12f : 1.0f;
             Vector2 q = p + new Vector2(wx, wy) * amort;
 
+            // 1. Voie royale en S douce : Entrée sud -> Place centrale -> Escalier -> Parvis du Sage
             float d = DistPolyligne(q, new[]
             {
-                new Vector2( 0.0f, -26.0f),
-                new Vector2( 0.3f, -16.0f),
-                new Vector2(-0.6f,  -8.0f),
+                new Vector2( 0.0f, -28.0f),
+                new Vector2( 0.1f, -17.0f),
+                new Vector2(-0.5f, -11.5f),
+                new Vector2( 0.5f,  -6.2f),
                 new Vector2( 0.0f,   0.0f),
-                new Vector2( 0.4f,   6.0f),
-                new Vector2( 0.0f,  12.0f),
+                new Vector2( 0.3f,   6.0f),
+                new Vector2( 0.0f,  10.8f),
+                new Vector2( 0.0f,  14.8f),
             });
 
+            // 2. Boucle ouest sinueuse : Place -> Échoppe -> Verger -> Cottage SW -> bifurcation sud-ouest
             d = Mathf.Min(d, DistPolyligne(q, new[]
             {
-                new Vector2( -4.2f,   0.8f),
-                new Vector2( -9.2f,   3.4f),
-                new Vector2(-13.2f,  -3.8f),
-                new Vector2( -9.5f, -12.0f),
-                new Vector2( -0.5f, -12.2f),
+                new Vector2( -4.6f,   0.6f),
+                new Vector2( -9.8f,   2.0f),
+                new Vector2(-13.8f,  -4.6f),
+                new Vector2(-11.4f,  -9.6f),
+                new Vector2( -9.0f, -13.2f),
+                new Vector2( -4.4f, -13.4f),
+                new Vector2( -0.4f, -12.0f),
             }));
 
+            // 3. Boucle est décalée (rejoint la voie royale PLUS AU NORD qu'à l'ouest -> zéro carrefour en T !)
             d = Mathf.Min(d, DistPolyligne(q, new[]
             {
-                new Vector2( -9.2f,  3.4f),
-                new Vector2(-13.8f,  6.8f),
-                new Vector2(-16.2f,  9.8f),
+                new Vector2(  4.6f,   0.6f),
+                new Vector2( 10.2f,   2.4f),
+                new Vector2( 13.4f,  -4.8f),
+                new Vector2( 12.2f,  -8.6f),
+                new Vector2( 10.2f, -11.4f),
+                new Vector2(  5.2f, -10.8f),
+                new Vector2(  0.2f,  -9.2f),
             }));
 
+            // 4. Sentier haut SUR le plateau nord : Parvis du Sage -> Cottage des Érables (ne traverse JAMAIS le muret !)
             d = Mathf.Min(d, DistPolyligne(q, new[]
             {
-                new Vector2(  4.2f,   0.8f),
-                new Vector2(  9.5f,   3.6f),
-                new Vector2( 12.4f,  -4.4f),
-                new Vector2(  9.5f, -12.0f),
-                new Vector2(  0.5f, -12.2f),
+                new Vector2( -2.8f, 14.0f),
+                new Vector2( -7.2f, 13.7f),
+                new Vector2(-12.2f, 13.7f),
             }));
 
+            // 5. Parvis doux devant chaque seuil
             foreach (var b in BATIMENTS)
-                d = Mathf.Min(d, Vector2.Distance(p, b.pos + new Vector2(0f, -0.7f)) - 0.55f);
+                d = Mathf.Min(d, Vector2.Distance(p, b.pos + new Vector2(0f, -0.75f)) - 0.55f);
+
+            // Aucun chemin de terre ne traverse le muret nord en dehors de l'axe de l'escalier (|x| > 2.4)
+            if (p.y > Y_MURET_NORD - 0.5f && p.y < Y_MURET_NORD + 2.3f && Mathf.Abs(p.x) > 2.6f)
+                d = Mathf.Max(d, 3.0f);
 
             return d;
         }
 
+        /// <summary>Place centrale médiévale organique (carré aux coins arrondis + irrégularité naturelle, zéro forme losange) + parvis du Sage.</summary>
         static float PoidsPlacePavee(Vector2 p)
         {
-            float r1 = new Vector2(p.x / 5.9f, (p.y - 0.2f) / 4.3f).magnitude;
-            float w1 = 1f - SmoothEdge(0.74f, 1.08f, r1);
-            float r2 = new Vector2(p.x / 4.1f, (p.y - 11.4f) / 2.3f).magnitude;
-            float w2 = 1f - SmoothEdge(0.72f, 1.08f, r2);
+            float n = (Mathf.PerlinNoise((p.x + 50f) * 0.24f, (p.y + 50f) * 0.24f) - 0.5f) * 0.22f;
+            // Distance super-ellipse (p=3) : vrai parvis de village aux coins doucement arrondis (ni ovale rigide, ni étoile pointue !)
+            float ax = Mathf.Abs(p.x) / 5.4f;
+            float ay = Mathf.Abs(p.y - 0.15f) / 3.9f;
+            float r1 = Mathf.Pow(ax * ax * ax + ay * ay * ay, 1f / 3f) + n;
+            float w1 = 1f - SmoothEdge(0.76f, 1.06f, r1);
+
+            // Parvis dallé de la Maison du Sage sur le plateau nord (connecté au sommet de l'escalier y = 13.0..15.6)
+            float bx = Mathf.Abs(p.x) / 4.2f;
+            float by = Mathf.Abs(p.y - 14.3f) / 2.2f;
+            float r2 = Mathf.Pow(bx * bx * bx + by * by * by, 1f / 3f) + n * 0.7f;
+            float w2 = 1f - SmoothEdge(0.74f, 1.06f, r2);
             return Mathf.Max(w1, w2);
         }
 
         static readonly (Vector2 c, float rx, float ry)[] ZONES_BLE =
         {
-            (new Vector2( -4.4f,  6.3f), 2.5f, 1.7f),
-            (new Vector2(  4.8f,  6.4f), 2.3f, 1.6f),
-            (new Vector2(-16.8f,  1.2f), 2.8f, 2.0f),
-            (new Vector2( 16.5f,  1.4f), 2.6f, 1.9f),
-            (new Vector2( -5.2f, -7.8f), 2.5f, 1.7f),
-            (new Vector2(  5.2f, -7.8f), 2.5f, 1.7f),
-            (new Vector2( -5.4f, 13.8f), 2.3f, 1.7f),
-            (new Vector2(  5.4f, 13.8f), 2.3f, 1.7f),
+            (new Vector2( -4.8f,  6.8f), 2.3f, 1.6f),
+            (new Vector2(  4.8f,  6.8f), 2.2f, 1.6f),
+            (new Vector2(-17.4f,  0.2f), 2.6f, 2.0f),
+            (new Vector2( 16.8f,  0.8f), 2.5f, 1.8f),
+            (new Vector2( -5.4f, -7.8f), 2.3f, 1.6f),
+            (new Vector2(  5.6f, -6.2f), 2.3f, 1.6f),
+            (new Vector2( -5.8f, 16.8f), 2.2f, 1.6f),
+            (new Vector2(  5.8f, 16.5f), 2.4f, 1.7f),
         };
 
         static void GenererSplatMapOrganique()
@@ -306,15 +334,15 @@ namespace CautionAnomaly.EditorTools
                     Vector2 rel = new Vector2(wx, wy) - CENTRE;
 
                     float dChem = DistanceCheminOrganique(rel);
-                    float r = 1f - SmoothEdge(1.10f, 2.05f, dChem);
+                    float r = 1f - SmoothEdge(1.08f, 2.00f, dChem);
 
                     float g = PoidsPlacePavee(rel);
                     r = Mathf.Max(r, Mathf.Clamp01(g * 1.45f));
 
-                    float clairiere = new Vector2(rel.x / 20.0f, (rel.y - 0.5f) / 16.2f).magnitude;
+                    float clairiere = new Vector2(rel.x / 20.5f, (rel.y - 1.0f) / 17.5f).magnitude;
                     float bruitForet = (Mathf.PerlinNoise((rel.x + 30f) * 0.12f, (rel.y + 30f) * 0.12f) - 0.5f) * 0.30f;
                     float b = SmoothEdge(0.66f, 1.12f, clairiere + bruitForet);
-                    if (Mathf.Abs(rel.x) < 4.5f && rel.y < -12f) b *= 0.25f;
+                    if (Mathf.Abs(rel.x) < 4.6f && rel.y < -12f) b *= 0.25f;
 
                     float a = 0f;
                     foreach (var zb in ZONES_BLE)
@@ -338,7 +366,7 @@ namespace CautionAnomaly.EditorTools
         }
 
         // =========================================================================
-        // 3. CONSTRUCTION DE LA SCÈNE VILLAGE.UNITY (POLISH AAA 2.5D 52°)
+        // 3. CONSTRUCTION DE LA SCÈNE VILLAGE.UNITY (AGENCEMENT ARCHITECTURAL PROPRE)
         // =========================================================================
 
         [MenuItem("Caution Anomaly/66. Construire le Village 2.5D 60°")]
@@ -365,7 +393,7 @@ namespace CautionAnomaly.EditorTools
             {
                 float hw = b.colSize.x * 0.5f + marge;
                 if (p.x >= b.pos.x - hw && p.x <= b.pos.x + hw &&
-                    p.y >= b.pos.y - marge && p.y <= b.pos.y + 4.4f + marge)
+                    p.y >= b.pos.y - marge && p.y <= b.pos.y + 4.8f + marge)
                     return true;
             }
             return false;
@@ -373,7 +401,8 @@ namespace CautionAnomaly.EditorTools
 
         static bool EstSurFalaiseNord(Vector2 p, float marge)
         {
-            return p.x >= -13.5f - marge && p.x <= 13.5f + marge && p.y >= 7.8f - marge && p.y <= 10.6f + marge;
+            // Falaise continue d'ouest en est (de forêt à forêt !)
+            return p.y >= Y_MURET_NORD - 1.2f - marge && p.y <= Y_MURET_NORD + 2.6f + marge;
         }
 
         public static string Construire()
@@ -390,7 +419,7 @@ namespace CautionAnomaly.EditorTools
 
             Undo.IncrementCurrentGroup();
             int groupe = Undo.GetCurrentGroup();
-            Undo.SetCurrentGroupName("Village 2.5D 60° Polish AAA");
+            Undo.SetCurrentGroupName("Village 2.5D 60° Agencement");
             GameObject racine = null;
 
             try
@@ -413,9 +442,9 @@ namespace CautionAnomaly.EditorTools
                 int layerMur = LayerMask.NameToLayer("Mur");
                 int layerPropsSolide = LayerMask.NameToLayer("Props_Solide");
 
-                // -----------------------------------------------------------------
-                // A. TERRAIN ORGANIQUE 512px + MATÉRIAU HALOS ADDITIFS + CONTACT AO
-                // -----------------------------------------------------------------
+                // Registre de TOUS les props fixes pour interdire tout chevauchement aléatoire (rocher/arbre/fougère)
+                var zonesInterdites = new List<(Vector2 pos, float rayon)>();
+
                 CreerTerrainOrganique(terrain);
                 var matHalo = CreerMateriauHaloAdditif();
                 var spContactAO = Charger(DOSSIER_60 + "/Ombre_Contact_AO.png");
@@ -451,25 +480,25 @@ namespace CautionAnomaly.EditorTools
                     anim.dephasage = idx * 0.95f;
                 }
 
-                // Helper qui pose UN OBJET 52° + SA VRAIE OMBRE 3D BAS-DROITE + CONTACT AO OPTIONNEL
                 GameObject PoserAsset60(Transform parent, string nomObjet, string cleAsset, Vector2 relPos,
                     float echelle = 1f, bool flipX = false, Vector2 colSize = default, float colY = 0.4f,
                     float colRadius = 0f, int layer = -1, Color? teinte = null,
-                    Vector2 aoTaille = default, float aoOffY = 0.15f, bool avecOmbre = true)
+                    Vector2 aoTaille = default, float aoOffY = 0.15f, bool avecOmbre = true,
+                    string sortingLayer = "Props", int sortingOrder = 0, float rayonGarde = 0f, float scaleYMult = 1f)
                 {
                     if (!manifest.TryGetValue(cleAsset, out var info))
                         throw new InvalidOperationException("Asset 60° absent du manifest : " + cleAsset);
 
                     var go = Creer(nomObjet, parent);
                     go.transform.position = CENTRE + relPos;
-                    go.transform.localScale = new Vector3(flipX ? -echelle : echelle, echelle, 1f);
+                    go.transform.localScale = new Vector3(flipX ? -echelle : echelle, echelle * scaleYMult, 1f);
                     if (layer >= 0) go.layer = layer;
 
                     var sr = go.AddComponent<SpriteRenderer>();
                     sr.sprite = Charger(DOSSIER_60 + "/" + info.spriteRel);
                     if (teinte.HasValue) sr.color = teinte.Value;
-                    sr.sortingLayerName = "Props";
-                    sr.sortingOrder = 0;
+                    sr.sortingLayerName = sortingLayer;
+                    sr.sortingOrder = sortingOrder;
                     sr.spriteSortPoint = SpriteSortPoint.Pivot;
 
                     if (colRadius > 0f)
@@ -489,7 +518,7 @@ namespace CautionAnomaly.EditorTools
                     {
                         var shGo = Creer("Ombre_" + nomObjet, ombres);
                         shGo.transform.position = CENTRE + relPos;
-                        shGo.transform.localScale = new Vector3(echelle, echelle, 1f);
+                        shGo.transform.localScale = new Vector3(echelle, echelle * scaleYMult, 1f);
                         var shSr = shGo.AddComponent<SpriteRenderer>();
                         shSr.sprite = Charger(DOSSIER_60 + "/" + info.shRel);
                         shSr.sortingLayerName = "Ombre_Sol";
@@ -500,11 +529,13 @@ namespace CautionAnomaly.EditorTools
                     if (aoTaille.x > 0f && aoTaille.y > 0f)
                         PoserContactAO(nomObjet, relPos + new Vector2(0f, aoOffY), aoTaille.x * echelle, aoTaille.y * echelle);
 
+                    if (rayonGarde > 0f)
+                        zonesInterdites.Add((relPos, rayonGarde));
+
                     return go;
                 }
 
-                // Helper pour décals plats au sol (sous les ombres portées pour un fondu naturel !)
-                void PoserDecalSol(string nomDecal, string cleAsset, Vector2 relPos, float echelle, bool flipX, float alpha = 0.92f)
+                void PoserDecalSol(string nomDecal, string cleAsset, Vector2 relPos, float echelle, bool flipX, float alpha = 0.90f)
                 {
                     if (!manifest.TryGetValue(cleAsset, out var info)) return;
                     var go = Creer(nomDecal, decals);
@@ -519,24 +550,34 @@ namespace CautionAnomaly.EditorTools
                 }
 
                 // -----------------------------------------------------------------
-                // B. TERRASSE NORD DU SAGE EN VRAIE PIERRE 52° (MURETS + GRAND ESCALIER)
+                // B. VRAI PLATEAU NORD CONTINU EN PIERRE 52° (DE FORÊT À FORÊT !)
+                //    + GRAND ESCALIER CENTRAL ALIGNÉ À LA MÊME LIGNE DE CRÊTE
                 // -----------------------------------------------------------------
-                // Grand escalier central 52° ouvert au centre (2 colliders uniquement sur ses joues latérales !)
-                var esc = PoserAsset60(relief, "Escalier_Terrasse_Sage", "escalier_terrasse_52", new Vector2(0.0f, 8.55f),
-                    1.0f, false, default, 0f, 0f, layerMur, null, new Vector2(4.5f, 1.3f), 0.25f);
-                var joueG = esc.AddComponent<BoxCollider2D>(); joueG.size = new Vector2(0.75f, 1.35f); joueG.offset = new Vector2(-1.95f, 0.72f);
-                var joueD = esc.AddComponent<BoxCollider2D>(); joueD.size = new Vector2(0.75f, 1.35f); joueD.offset = new Vector2( 1.95f, 0.72f);
-
-                // Segments de muret de soutènement en pierre moussue 52° encadrant proprement l'escalier jusqu'aux façades latérales
-                foreach (float mx in new[] { -4.1f, -7.8f, 4.1f, 7.8f })
+                // Segments contigus de muret de x = -39 à x = +39 (disparaît complètement dans la forêt des deux côtés, sans flip alterné pour éviter toute couture !)
+                for (int k = 1; k <= 10; k++)
                 {
-                    PoserAsset60(relief, "Muret_Terrasse_" + Mathf.RoundToInt(mx), "muret_terrasse_52", new Vector2(mx, 8.65f),
-                        1.0f, mx > 0f, new Vector2(3.75f, 1.15f), 0.58f, 0f, layerMur, null, new Vector2(4.0f, 1.25f), 0.15f);
+                    float distX = 3.95f + (k - 1) * 3.72f;
+                    foreach (float sign in new[] { -1f, 1f })
+                    {
+                        float mx = sign * distX;
+                        PoserAsset60(relief, $"Muret_Terrasse_{(sign < 0 ? "O" : "E")}{k}", "muret_terrasse_52",
+                            new Vector2(mx, Y_MURET_NORD), 1.0f, false,
+                            new Vector2(3.85f, 1.55f), 0.78f, 0f, layerMur, null,
+                            new Vector2(4.0f, 1.15f), 0.08f, avecOmbre: true,
+                            sortingLayer: "Mur", sortingOrder: 0, scaleYMult: 1.06f);
+                    }
                 }
 
+                // Grand escalier central 52° : crête alignée exactement sur celle du muret, passage central 100% libre !
+                var esc = PoserAsset60(relief, "Escalier_Terrasse_Sage", "escalier_terrasse_52",
+                    new Vector2(0.0f, Y_MURET_NORD - 0.18f), 1.0f, false, default, 0f, 0f, layerMur, null,
+                    new Vector2(4.6f, 1.25f), 0.15f, avecOmbre: true,
+                    sortingLayer: "Mur", sortingOrder: 2, rayonGarde: 3.0f, scaleYMult: 0.96f);
+                var joueG = esc.AddComponent<BoxCollider2D>(); joueG.size = new Vector2(0.75f, 1.55f); joueG.offset = new Vector2(-1.95f, 0.85f);
+                var joueD = esc.AddComponent<BoxCollider2D>(); joueD.size = new Vector2(0.75f, 1.55f); joueD.offset = new Vector2( 1.95f, 0.85f);
+
                 // -----------------------------------------------------------------
-                // C. 8 BÂTIMENTS EN VRAIE PERSPECTIVE 52° + OMBRES BAS-DROITE + CONTACT AO
-                //    + HALOS FENÊTRES ADDITIFS + FUMÉES DE CHEMINÉES
+                // C. 8 BÂTIMENTS 52° + OMBRES BAS-DROITE + CONTACT AO + FENÊTRES + FUMÉES
                 // -----------------------------------------------------------------
                 for (int i = 0; i < BATIMENTS.Length; i++)
                 {
@@ -544,105 +585,143 @@ namespace CautionAnomaly.EditorTools
                     PoserAsset60(batiments, b.nom, b.asset, b.pos, 1f, false, b.colSize, b.colY, 0f, layerMur,
                         null, new Vector2(b.colSize.x * 1.18f, 1.85f), 0.35f);
 
-                    // Halos chauds additifs devant les fenêtres allumées / foyer de la forge
                     bool estForge = b.asset == "forge_atelier";
-                    PoserHaloAdditif("Lumiere_" + b.nom, b.pos + b.fenetreOffset,
-                        estForge ? 2.15f : 1.45f,
-                        estForge ? new Color(1.0f, 0.45f, 0.12f, 0.78f) : new Color(1.0f, 0.78f, 0.36f, 0.42f),
-                        i + 20, estForge ? 0.14f : 0.04f);
-
-                    // Fumée douce de cheminée (préchauffée pour être visible immédiatement !)
+                    for (int f = 0; f < b.fenetresOffsets.Length; f++)
+                    {
+                        PoserHaloAdditif($"Lumiere_{b.nom}_{f + 1}", b.pos + b.fenetresOffsets[f],
+                            estForge ? 2.25f : 1.35f,
+                            estForge ? new Color(1.0f, 0.45f, 0.12f, 0.82f) : new Color(1.0f, 0.80f, 0.38f, 0.46f),
+                            i * 3 + f + 20, estForge ? 0.14f : 0.04f);
+                    }
                     CreerFumeeCheminee(ambiance, "Fumee_" + b.nom, b.pos + b.chemineeOffset, estForge);
                 }
 
                 // -----------------------------------------------------------------
-                // D. PLACE CENTRALE, MICRO-NARRATION & MOBILIER 52°
+                // D. PLACE CENTRALE STRUCTURÉE, VRAIS ENCLOS DE CLÔTURES & MICRO-NARRATION
                 // -----------------------------------------------------------------
-                PoserAsset60(mobilier, "Puits_Central", "puits_central", new Vector2(-0.8f, 0.5f),
-                    1.0f, false, new Vector2(1.7f, 1.3f), 0.7f, 0f, layerPropsSolide, null, new Vector2(2.4f, 1.5f), 0.35f);
-                // Scintillement turquoise subtil sur l'eau du puits
-                PoserHaloAdditif("Reflet_Puits", new Vector2(-0.8f, 1.25f), 1.15f, new Color(0.28f, 0.92f, 0.98f, 0.42f), 99, 0.12f);
+                // Puits centré proprement sur la place centrale !
+                PoserAsset60(mobilier, "Puits_Central", "puits_central", new Vector2(0.0f, 0.35f),
+                    1.0f, false, new Vector2(1.7f, 1.3f), 0.7f, 0f, layerPropsSolide, null,
+                    new Vector2(2.4f, 1.5f), 0.35f, rayonGarde: 2.2f);
+                PoserHaloAdditif("Reflet_Puits", new Vector2(0.0f, 1.12f), 1.15f, new Color(0.28f, 0.92f, 0.98f, 0.44f), 99, 0.12f);
 
-                PoserAsset60(mobilier, "Etal_Marche", "etal_marche", new Vector2(-4.5f, 1.2f),
-                    1.0f, false, new Vector2(2.0f, 1.0f), 0.5f, 0f, layerPropsSolide, null, new Vector2(2.7f, 1.3f), 0.25f);
-                PoserAsset60(mobilier, "Panneau_Quetes", "panneau_quetes", new Vector2(3.8f, 2.8f),
-                    1.0f, false, new Vector2(1.2f, 0.6f), 0.35f, 0f, layerPropsSolide, null, new Vector2(1.9f, 0.9f), 0.18f);
-                PoserAsset60(mobilier, "Banc_Ouest", "banc_bois", new Vector2(-3.1f, -2.7f),
-                    1.0f, false, new Vector2(1.5f, 0.6f), 0.35f, 0f, layerPropsSolide, null, new Vector2(2.0f, 0.85f), 0.15f);
-                PoserAsset60(mobilier, "Banc_Est", "banc_bois", new Vector2(3.1f, -2.7f),
-                    1.0f, false, new Vector2(1.5f, 0.6f), 0.35f, 0f, layerPropsSolide, null, new Vector2(2.0f, 0.85f), 0.15f);
+                // Mobilier posé FRANCHEMENT sur les dalles de la place (zéro prop à cheval sur la bordure !)
+                PoserAsset60(mobilier, "Etal_Marche", "etal_marche", new Vector2(-3.55f, 1.25f),
+                    1.0f, false, new Vector2(2.0f, 1.0f), 0.5f, 0f, layerPropsSolide, null,
+                    new Vector2(2.7f, 1.3f), 0.25f, rayonGarde: 2.2f);
+                PoserAsset60(mobilier, "Panneau_Quetes", "panneau_quetes", new Vector2(3.55f, 1.95f),
+                    1.0f, false, new Vector2(1.2f, 0.6f), 0.35f, 0f, layerPropsSolide, null,
+                    new Vector2(1.9f, 0.9f), 0.18f, rayonGarde: 1.8f);
+                PoserAsset60(mobilier, "Banc_Ouest", "banc_bois", new Vector2(-2.75f, -2.35f),
+                    1.0f, false, new Vector2(1.5f, 0.6f), 0.35f, 0f, layerPropsSolide, null,
+                    new Vector2(2.0f, 0.85f), 0.15f, rayonGarde: 1.6f);
+                PoserAsset60(mobilier, "Banc_Est", "banc_bois", new Vector2(2.75f, -2.35f),
+                    1.0f, false, new Vector2(1.5f, 0.6f), 0.35f, 0f, layerPropsSolide, null,
+                    new Vector2(2.0f, 0.85f), 0.15f, rayonGarde: 1.6f);
 
-                PoserAsset60(mobilier, "Charrette_Marchande", "charrette_bois", new Vector2(-14.6f, 4.2f),
-                    1.0f, false, new Vector2(1.9f, 1.1f), 0.55f, 0f, layerPropsSolide, null, new Vector2(2.6f, 1.3f), 0.25f);
-                PoserAsset60(mobilier, "Tonneaux_Echoppe", "tonneaux_caisses", new Vector2(-5.8f, 4.8f),
-                    1.0f, false, new Vector2(1.3f, 0.9f), 0.45f, 0f, layerPropsSolide, null, new Vector2(1.9f, 1.0f), 0.22f);
-                PoserAsset60(mobilier, "Tonneaux_Forge", "tonneaux_caisses", new Vector2(15.4f, -3.2f),
-                    0.95f, false, new Vector2(1.2f, 0.85f), 0.45f, 0f, layerPropsSolide, null, new Vector2(1.8f, 1.0f), 0.22f);
-                PoserAsset60(mobilier, "Tas_Buches_Forge", "tas_buches", new Vector2(8.8f, -3.4f),
-                    1.0f, false, new Vector2(1.3f, 0.7f), 0.35f, 0f, layerPropsSolide, null, new Vector2(1.6f, 0.9f), 0.18f);
-                PoserAsset60(mobilier, "Tas_Buches_Sage", "tas_buches", new Vector2(-4.4f, 13.4f),
-                    0.95f, false, new Vector2(1.2f, 0.7f), 0.35f, 0f, layerPropsSolide, null, new Vector2(1.5f, 0.9f), 0.18f);
+                // Cour marchande, forge et bûchers
+                PoserAsset60(mobilier, "Charrette_Marchande", "charrette_bois", new Vector2(-15.2f, 2.4f),
+                    1.0f, false, new Vector2(1.9f, 1.1f), 0.55f, 0f, layerPropsSolide, null,
+                    new Vector2(2.6f, 1.3f), 0.25f, rayonGarde: 3.4f);
+                PoserAsset60(mobilier, "Tonneaux_Echoppe", "tonneaux_caisses", new Vector2(-7.15f, 3.35f),
+                    1.0f, false, new Vector2(1.3f, 0.9f), 0.45f, 0f, layerPropsSolide, null,
+                    new Vector2(1.9f, 1.0f), 0.22f, rayonGarde: 1.8f);
+                PoserAsset60(mobilier, "Tonneaux_Forge", "tonneaux_caisses", new Vector2(15.6f, -3.5f),
+                    0.95f, false, new Vector2(1.2f, 0.85f), 0.45f, 0f, layerPropsSolide, null,
+                    new Vector2(1.8f, 1.0f), 0.22f, rayonGarde: 1.8f);
+                PoserAsset60(mobilier, "Tas_Buches_Forge", "tas_buches", new Vector2(9.2f, -3.7f),
+                    1.0f, false, new Vector2(1.3f, 0.7f), 0.35f, 0f, layerPropsSolide, null,
+                    new Vector2(1.6f, 0.9f), 0.18f, rayonGarde: 1.6f);
+                PoserAsset60(mobilier, "Tas_Buches_Sage", "tas_buches", new Vector2(-4.4f, 15.8f),
+                    0.95f, false, new Vector2(1.2f, 0.7f), 0.35f, 0f, layerPropsSolide, null,
+                    new Vector2(1.5f, 0.9f), 0.18f, rayonGarde: 1.6f);
 
-                // Micro-narration Moonlighter : panneaux indicateurs aux carrefours, cordes à linge, jardinières aux façades !
-                PoserAsset60(mobilier, "Panneau_Carrefour_Sud", "panneau_direction", new Vector2(2.6f, -10.3f),
-                    0.95f, false, new Vector2(0.55f, 0.45f), 0.25f, 0f, layerPropsSolide, null, new Vector2(1.0f, 0.55f), 0.12f);
-                PoserAsset60(mobilier, "Panneau_Carrefour_Place", "panneau_direction", new Vector2(5.4f, -0.3f),
-                    0.95f, true, new Vector2(0.55f, 0.45f), 0.25f, 0f, layerPropsSolide, null, new Vector2(1.0f, 0.55f), 0.12f);
+                // Panneaux directionnels posés aux VRAIS carrefours de chemins (jamais sur les dalles !)
+                PoserAsset60(mobilier, "Panneau_Carrefour_Sud", "panneau_direction", new Vector2(2.4f, -8.8f),
+                    0.95f, false, new Vector2(0.55f, 0.45f), 0.25f, 0f, layerPropsSolide, null,
+                    new Vector2(1.0f, 0.55f), 0.12f, rayonGarde: 1.6f);
+                PoserAsset60(mobilier, "Panneau_Carrefour_Ouest", "panneau_direction", new Vector2(-6.6f, -0.9f),
+                    0.95f, true, new Vector2(0.55f, 0.45f), 0.25f, 0f, layerPropsSolide, null,
+                    new Vector2(1.0f, 0.55f), 0.12f, rayonGarde: 1.6f);
 
-                PoserAsset60(mobilier, "Corde_Linge_Nord", "corde_linge", new Vector2(-5.4f, 11.4f),
-                    0.96f, false, new Vector2(2.3f, 0.5f), 0.25f, 0f, layerPropsSolide, null, new Vector2(2.6f, 0.7f), 0.12f);
-                PoserAsset60(mobilier, "Corde_Linge_SudOuest", "corde_linge", new Vector2(-13.4f, -9.6f),
-                    0.96f, true, new Vector2(2.3f, 0.5f), 0.25f, 0f, layerPropsSolide, null, new Vector2(2.6f, 0.7f), 0.12f);
+                // Cordes à linge chaleureuses sur les pelouses (jamais en travers d'un sentier !)
+                PoserAsset60(mobilier, "Corde_Linge_Nord", "corde_linge", new Vector2(-16.2f, 15.6f),
+                    0.96f, false, new Vector2(2.3f, 0.5f), 0.25f, 0f, layerPropsSolide, null,
+                    new Vector2(2.6f, 0.7f), 0.12f, rayonGarde: 2.4f);
+                PoserAsset60(mobilier, "Corde_Linge_SudOuest", "corde_linge", new Vector2(-13.2f, -10.8f),
+                    0.96f, true, new Vector2(2.3f, 0.5f), 0.25f, 0f, layerPropsSolide, null,
+                    new Vector2(2.6f, 0.7f), 0.12f, rayonGarde: 2.2f);
 
+                // Jardinières fleuries calées contre les façades
                 (string n, Vector2 p, bool fl)[] jardinieres =
                 {
-                    ("Jardiniere_Echoppe",  new Vector2(-12.5f,  5.0f), false),
-                    ("Jardiniere_Sage",     new Vector2(  3.5f, 13.0f), true),
-                    ("Jardiniere_Herbo",    new Vector2( 12.6f,  5.1f), false),
-                    ("Jardiniere_Verger",   new Vector2(-10.4f, -3.0f), true),
-                    ("Jardiniere_Prairie",  new Vector2( -6.6f,-10.9f), false),
-                    ("Jardiniere_Sentier",  new Vector2(  6.6f,-10.9f), true),
+                    ("Jardiniere_Echoppe",  new Vector2(-13.1f,  3.2f), false),
+                    ("Jardiniere_Sage",     new Vector2(  3.5f, 15.6f), true),
+                    ("Jardiniere_Herbo",    new Vector2( 13.2f,  3.6f), false),
+                    ("Jardiniere_Verger",   new Vector2(-10.5f, -3.3f), true),
+                    ("Jardiniere_Prairie",  new Vector2( -6.4f,-11.9f), false),
+                    ("Jardiniere_Sentier",  new Vector2(  7.8f,-10.1f), true),
+                    ("Jardiniere_Erables",  new Vector2( -9.6f, 14.7f), false),
                 };
                 foreach (var j in jardinieres)
                     PoserAsset60(mobilier, j.n, "jardiniere_pots", j.p, 0.92f, j.fl, new Vector2(1.1f, 0.55f), 0.28f, 0f, layerPropsSolide,
-                        null, new Vector2(1.4f, 0.7f), 0.14f);
+                        null, new Vector2(1.4f, 0.7f), 0.14f, rayonGarde: 1.5f);
 
-                foreach (var cp in new[]
+                // VRAIS ENCLOS DE CLÔTURES (groupes continus de 2 segments liés à des jardins — FINI les clôtures seules dans le vide !)
+                (string nomGrp, Vector2 debut, int nb)[] enclos =
                 {
-                    new Vector2(-16.2f, -3.8f), new Vector2(-12.2f, -11.6f),
-                    new Vector2( 12.2f, -11.6f), new Vector2(  6.5f,   5.4f)
-                })
+                    ("Enclos_Herboristerie", new Vector2(  5.7f,   4.1f), 2),
+                    ("Enclos_Verger",        new Vector2(-17.8f,  -4.0f), 2),
+                    ("Enclos_Prairie_SW",    new Vector2(-13.8f, -12.6f), 2),
+                    ("Enclos_Sentier_SE",    new Vector2( 13.2f, -10.7f), 2),
+                    ("Enclos_Plateau_Ouest", new Vector2(-16.8f,  14.2f), 2),
+                };
+                foreach (var enc in enclos)
                 {
-                    PoserAsset60(mobilier, "Cloture", "cloture_bois", cp, 1.0f, false, new Vector2(1.9f, 0.45f), 0.25f, 0f, layerPropsSolide,
-                        null, new Vector2(2.1f, 0.6f), 0.10f);
+                    for (int s = 0; s < enc.nb; s++)
+                    {
+                        var cp = enc.debut + new Vector2(s * 1.92f, 0f);
+                        PoserAsset60(mobilier, $"{enc.nomGrp}_{s + 1}", "cloture_bois", cp, 1.0f, false,
+                            new Vector2(1.92f, 0.45f), 0.25f, 0f, layerPropsSolide, null,
+                            new Vector2(2.1f, 0.6f), 0.10f, rayonGarde: 1.4f);
+                    }
                 }
 
-                // Arche d'entrée sud (2 piliers solides -> passage central 100% ouvert + halos additifs sur ses 2 lanternes !)
-                var arche = PoserAsset60(mobilier, "Arche_Entree_Sud", "arche_entree", new Vector2(0.0f, -15.6f), 1.0f, false,
-                    default, 0f, 0f, layerPropsSolide, null, default, 0f);
+                // Arche d'entrée sud bien dégagée en avant du carrefour (2 piliers solides -> passage central 100% ouvert)
+                var arche = PoserAsset60(mobilier, "Arche_Entree_Sud", "arche_entree", new Vector2(0.0f, -16.8f), 1.0f, false,
+                    default, 0f, 0f, layerPropsSolide, null, default, 0f, rayonGarde: 4.5f);
                 var pG = arche.AddComponent<BoxCollider2D>(); pG.size = new Vector2(0.75f, 0.75f); pG.offset = new Vector2(-1.75f, 0.45f);
                 var pD = arche.AddComponent<BoxCollider2D>(); pD.size = new Vector2(0.75f, 0.75f); pD.offset = new Vector2( 1.75f, 0.45f);
-                PoserContactAO("Arche_PilierG", new Vector2(-1.75f, -15.45f), 1.35f, 0.85f);
-                PoserContactAO("Arche_PilierD", new Vector2( 1.75f, -15.45f), 1.35f, 0.85f);
-                PoserHaloAdditif("Halo_Arche_G", new Vector2(-1.35f, -14.70f), 1.40f, new Color(1.0f, 0.84f, 0.45f, 0.75f), 11);
-                PoserHaloAdditif("Halo_Arche_D", new Vector2( 1.35f, -14.70f), 1.40f, new Color(1.0f, 0.84f, 0.45f, 0.75f), 12);
+                PoserContactAO("Arche_PilierG", new Vector2(-1.75f, -16.65f), 1.35f, 0.85f);
+                PoserContactAO("Arche_PilierD", new Vector2( 1.75f, -16.65f), 1.35f, 0.85f);
+                PoserHaloAdditif("Halo_Arche_G", new Vector2(-1.35f, -15.90f), 1.40f, new Color(1.0f, 0.84f, 0.45f, 0.78f), 11);
+                PoserHaloAdditif("Halo_Arche_D", new Vector2( 1.35f, -15.90f), 1.40f, new Color(1.0f, 0.84f, 0.45f, 0.78f), 12);
 
-                // Lanternes de rue symétriques + halos additifs chauds centrés sur chaque flamme
+                // Lanternes symétriques posées PROPREMENT aux 4 coins extérieurs de la place + pied/haut de l'escalier (zéro lanterne sur un mur !)
                 Vector2[] lanternes =
                 {
-                    new Vector2(-4.8f,  3.5f), new Vector2( 4.8f,  3.5f),
-                    new Vector2(-4.6f, -3.4f), new Vector2( 4.6f, -3.4f),
-                    new Vector2(-2.6f, 10.5f), new Vector2( 2.6f, 10.5f),
-                    new Vector2(-2.6f,  7.5f), new Vector2( 2.6f,  7.5f),
+                    new Vector2(-5.4f,  3.3f), new Vector2( 5.4f,  3.3f),
+                    new Vector2(-5.3f, -3.3f), new Vector2( 5.3f, -3.3f),
+                    new Vector2(-2.9f,  9.2f), new Vector2( 2.9f,  9.2f),  // pied de l'escalier (sur la terre devant le muret !)
+                    new Vector2(-3.2f, 13.4f), new Vector2( 3.2f, 13.4f),  // haut de l'escalier (sur le parvis du Sage !)
                 };
                 for (int i = 0; i < lanternes.Length; i++)
                 {
                     var lp = lanternes[i];
                     bool flipL = lp.x > 0f;
                     PoserAsset60(mobilier, "Lanterne_" + (i + 1), "lanterne_rue", lp, 0.95f, flipL,
-                        new Vector2(0.42f, 0.38f), 0.2f, 0f, layerPropsSolide, null, new Vector2(0.85f, 0.55f), 0.12f);
+                        new Vector2(0.42f, 0.38f), 0.2f, 0f, layerPropsSolide, null,
+                        new Vector2(0.85f, 0.55f), 0.12f, rayonGarde: 1.5f);
                     PoserHaloAdditif("Halo_" + (i + 1), lp + new Vector2(flipL ? -0.54f : 0.54f, 1.18f),
                         1.75f, new Color(1.0f, 0.86f, 0.48f, 0.78f), i);
+                }
+
+                bool EstProchePropFixe(Vector2 p, float extra = 0f)
+                {
+                    foreach (var z in zonesInterdites)
+                        if ((z.pos - p).sqrMagnitude < (z.rayon + extra) * (z.rayon + extra))
+                            return true;
+                    return false;
                 }
 
                 // -----------------------------------------------------------------
@@ -652,15 +731,14 @@ namespace CautionAnomaly.EditorTools
                 int idxBle = 0;
                 foreach (var zb in ZONES_BLE)
                 {
-                    int nbTouffes = 6;
-                    for (int k = 0; k < nbTouffes; k++)
+                    for (int k = 0; k < 6; k++)
                     {
-                        float ox = ((float)rng.NextDouble() * 2f - 1f) * (zb.rx * 0.62f);
-                        float oy = ((float)rng.NextDouble() * 2f - 1f) * (zb.ry * 0.58f);
+                        float ox = ((float)rng.NextDouble() * 2f - 1f) * (zb.rx * 0.60f);
+                        float oy = ((float)rng.NextDouble() * 2f - 1f) * (zb.ry * 0.56f);
                         var bp = zb.c + new Vector2(ox, oy);
-                        if (DistanceCheminOrganique(bp) < 1.9f || PoidsPlacePavee(bp) > 0.15f
-                            || EstDansEmpriseBatiment(bp, 1.1f) || EstSurFalaiseNord(bp, 0.8f)) continue;
-                        float sc = 0.78f + (float)rng.NextDouble() * 0.30f;
+                        if (DistanceCheminOrganique(bp) < 1.95f || PoidsPlacePavee(bp) > 0.14f
+                            || EstDansEmpriseBatiment(bp, 1.1f) || EstSurFalaiseNord(bp, 0.8f) || EstProchePropFixe(bp, 0.3f)) continue;
+                        float sc = 0.78f + (float)rng.NextDouble() * 0.28f;
                         PoserAsset60(foret, "Ble_Dore_" + (idxBle++), "ble_dore_touffe", bp, sc, rng.Next(2) == 0,
                             default, 0f, 0f, -1, new Color(1.0f, 0.96f + (float)rng.NextDouble() * 0.06f, 0.88f, 1f),
                             new Vector2(1.45f, 0.65f), 0.15f);
@@ -668,15 +746,14 @@ namespace CautionAnomaly.EditorTools
                 }
 
                 // -----------------------------------------------------------------
-                // F. FORÊT DENSE CHEVAUCHANTE (~340 ARBRES TEINTES VARIÉES) + FEUILLES D'AUTOMNE
-                //    + FOUGÈRES + ROCHERS/SOUCHES + CAILLOUX + FLEURS
+                // F. FORÊT DENSE CHEVAUCHANTE (~340 ARBRES) + FEUILLES + CAILLOUX ESPACÉS
+                //    (Clairière intérieure lumineuse : fruitiers/chênes/érables ; sapins en périphérie & plateau haut !)
                 // -----------------------------------------------------------------
                 var arbresPos = new List<Vector2>();
                 var erablesPos = new List<Vector2>();
 
                 void PoserArbre60(string nom, string cle, Vector2 p, float sc, bool flip)
                 {
-                    // Légère variation naturelle de teinte pour supprimer tout effet "copier-coller" dans la forêt !
                     float dr = 0.93f + (float)rng.NextDouble() * 0.13f;
                     float dg = 0.94f + (float)rng.NextDouble() * 0.12f;
                     float db = 0.90f + (float)rng.NextDouble() * 0.13f;
@@ -688,103 +765,108 @@ namespace CautionAnomaly.EditorTools
 
                 (Vector2 p, string c, float s)[] arbresVedettes =
                 {
-                    (new Vector2( -5.8f, 14.5f), "arbre_erable",   1.02f),
-                    (new Vector2(  5.8f, 14.5f), "arbre_erable",   1.00f),
-                    (new Vector2( -8.2f, 12.2f), "arbre_sapin",    1.04f),
-                    (new Vector2(  8.2f, 12.2f), "arbre_sapin",    1.04f),
-                    (new Vector2( -5.6f,  7.4f), "arbre_fruitier", 0.95f),
-                    (new Vector2(  5.6f,  7.3f), "arbre_chene",    0.94f),
-                    (new Vector2(-17.4f,  2.2f), "arbre_fruitier", 1.00f),
-                    (new Vector2(-16.5f, -6.5f), "arbre_erable",   1.05f),
-                    (new Vector2( -5.8f, -8.8f), "arbre_chene",    0.96f),
-                    (new Vector2(  5.8f, -8.8f), "arbre_erable",   0.98f),
-                    (new Vector2( 16.5f,  2.6f), "arbre_erable",   1.04f),
-                    (new Vector2( 17.0f, -7.2f), "arbre_sapin",    1.06f),
-                    (new Vector2( -5.8f,-15.5f), "arbre_erable",   1.02f),
-                    (new Vector2(  5.8f,-15.5f), "arbre_chene",    1.04f),
-                    (new Vector2( -8.2f,-16.8f), "arbre_sapin",    1.08f),
-                    (new Vector2(  8.2f,-16.8f), "arbre_sapin",    1.08f),
+                    // Plateau Nord (encadrement majestueux de la Maison du Sage et du Cottage des Érables)
+                    (new Vector2( -6.2f, 17.8f), "arbre_erable",   1.02f),
+                    (new Vector2(  6.2f, 17.6f), "arbre_erable",   1.00f),
+                    (new Vector2( -8.5f, 15.8f), "arbre_sapin",    1.04f),
+                    (new Vector2(  8.8f, 15.6f), "arbre_sapin",    1.04f),
+                    (new Vector2(-17.4f, 16.4f), "arbre_erable",   1.02f),
+                    // Cœur lumineux du village (fruitiers & feuillus — aucun sapin sombre au ras des maisons !)
+                    (new Vector2( -5.4f,  8.6f), "arbre_fruitier", 0.94f),
+                    (new Vector2(  5.6f,  8.5f), "arbre_chene",    0.92f),
+                    (new Vector2(-17.6f,  0.4f), "arbre_fruitier", 1.00f),
+                    (new Vector2(-16.8f, -7.2f), "arbre_erable",   1.04f),
+                    (new Vector2( -5.6f, -9.0f), "arbre_chene",    0.94f),
+                    (new Vector2(  6.2f, -7.8f), "arbre_erable",   0.96f),
+                    (new Vector2( 16.8f,  2.2f), "arbre_erable",   1.04f),
+                    (new Vector2( 17.2f, -7.4f), "arbre_sapin",    1.06f),
+                    // Cadre forestier symétrique mais vivant autour de l'arche sud (piliers 100% dégagés !)
+                    (new Vector2( -5.8f,-16.8f), "arbre_erable",   1.02f),
+                    (new Vector2(  5.8f,-16.8f), "arbre_chene",    1.04f),
+                    (new Vector2( -8.4f,-17.8f), "arbre_sapin",    1.08f),
+                    (new Vector2(  8.4f,-17.8f), "arbre_sapin",    1.08f),
                 };
                 for (int i = 0; i < arbresVedettes.Length; i++)
                     PoserArbre60("Arbre_Vedette_" + (i + 1), arbresVedettes[i].c, arbresVedettes[i].p, arbresVedettes[i].s, i % 2 == 1);
 
-                string[] essencesForet = { "arbre_sapin", "arbre_sapin", "arbre_chene", "arbre_erable", "arbre_chene", "arbre_fruitier" };
-                for (int i = 0; i < 8000 && arbresPos.Count < 340; i++)
+                string[] essencesClairiere = { "arbre_chene", "arbre_erable", "arbre_fruitier", "arbre_chene" };
+                for (int i = 0; i < 8500 && arbresPos.Count < 350; i++)
                 {
-                    float rx = (float)(rng.NextDouble() * 76.0 - 38.0);
-                    float ry = (float)(rng.NextDouble() * 62.0 - 29.0);
+                    float rx = (float)(rng.NextDouble() * 78.0 - 39.0);
+                    float ry = (float)(rng.NextDouble() * 66.0 - 30.0);
                     var p = new Vector2(rx, ry);
 
-                    if (PoidsPlacePavee(p) > 0.08f || DistanceCheminOrganique(p) < 2.55f
-                        || EstDansEmpriseBatiment(p, 2.1f) || EstSurFalaiseNord(p, 1.5f)) continue;
-                    if (Mathf.Abs(p.x) < 7.8f && p.y > -6.5f && p.y < 8.5f) continue;
-                    // Garde les deux piliers et lanternes de l'arche d'entrée sud 100% dégagés
-                    if (Mathf.Abs(p.x) < 4.6f && p.y > -18.5f && p.y < -12.8f) continue;
-                    // Garde la charrette et les abords immédiats des cordes à linge dégagés
-                    if (Vector2.Distance(p, new Vector2(-14.6f, 4.2f)) < 3.4f) continue;
+                    if (PoidsPlacePavee(p) > 0.08f || DistanceCheminOrganique(p) < 2.60f
+                        || EstDansEmpriseBatiment(p, 2.2f) || EstSurFalaiseNord(p, 1.4f) || EstProchePropFixe(p, 1.0f)) continue;
+                    // Garde le cœur de la place et le parvis entre Cottage du Verger et Place ouverts et respirants !
+                    if (Mathf.Abs(p.x) < 8.4f && p.y > -7.2f && p.y < 9.5f) continue;
+                    if (Mathf.Abs(p.x) < 4.8f && p.y > -19.8f && p.y < -13.6f) continue;
 
-                    float distCentre = new Vector2(p.x / 19f, p.y / 15.5f).magnitude;
-                    float distMinSq = distCentre > 0.95f ? 3.2f : 9.8f;
+                    float distCentre = new Vector2(p.x / 19.5f, (p.y - 0.5f) / 16.5f).magnitude;
+                    float distMinSq = distCentre > 0.96f ? 3.2f : 11.0f;
                     if (arbresPos.Any(a => (a - p).sqrMagnitude < distMinSq)) continue;
 
-                    string ess = distCentre > 1.10f
+                    // Sapins en forêt périphérique & hauteurs nord ; feuillus/fruitiers chaleureux dans la clairière
+                    string ess = (distCentre > 1.05f || p.y > 16.5f)
                         ? (rng.Next(3) < 2 ? "arbre_sapin" : (rng.Next(2) == 0 ? "arbre_chene" : "arbre_erable"))
-                        : essencesForet[rng.Next(essencesForet.Length)];
+                        : essencesClairiere[rng.Next(essencesClairiere.Length)];
                     float sc = 0.86f + (float)rng.NextDouble() * 0.30f;
                     PoserArbre60("Arbre_" + arbresPos.Count, ess, p, sc, rng.Next(2) == 0);
                 }
 
-                // Tapis de feuilles d'automne au pied des érables !
+                // Tapis de feuilles d'automne au pied des érables
                 int idxFeuille = 0;
                 foreach (var ep in erablesPos)
                 {
                     if (ep.magnitude > 28f) continue;
                     for (int k = 0; k < 2; k++)
                     {
-                        var fp = ep + new Vector2((float)(rng.NextDouble() * 2.6 - 1.3), (float)(rng.NextDouble() * 1.6 - 1.1));
+                        var fp = ep + new Vector2((float)(rng.NextDouble() * 2.5 - 1.25), (float)(rng.NextDouble() * 1.5 - 1.0));
+                        if (EstSurFalaiseNord(fp, 0.3f)) continue;
                         PoserDecalSol("Feuilles_Automne_" + (idxFeuille++), "tapis_feuilles_automne",
-                            fp, 0.75f + (float)rng.NextDouble() * 0.35f, rng.Next(2) == 0, 0.90f);
+                            fp, 0.72f + (float)rng.NextDouble() * 0.32f, rng.Next(2) == 0, 0.88f);
                     }
                 }
 
-                // Décals cailloux/dalles usées & mousse le long des courbes des sentiers et lisières de place
-                int idxCaillou = 0;
-                for (int i = 0; i < 650 && idxCaillou < 48; i++)
+                // Décals cailloux/dalles usées BIEN ESPACÉS (>= 6 u entre eux) uniquement en bordure de sentiers (FINI le spam au milieu des routes !)
+                var caillouxPos = new List<Vector2>();
+                for (int i = 0; i < 650 && caillouxPos.Count < 18; i++)
                 {
-                    var p = new Vector2((float)(rng.NextDouble() * 48.0 - 24.0), (float)(rng.NextDouble() * 40.0 - 19.0));
+                    var p = new Vector2((float)(rng.NextDouble() * 44.0 - 22.0), (float)(rng.NextDouble() * 38.0 - 18.0));
                     float dc = DistanceCheminOrganique(p);
-                    if (dc < 0.7f || dc > 2.4f || PoidsPlacePavee(p) > 0.55f || EstDansEmpriseBatiment(p, 0.8f)) continue;
-                    PoserDecalSol("Cailloux_Sentier_" + (idxCaillou++), "tapis_cailloux_mousse",
-                        p, 0.65f + (float)rng.NextDouble() * 0.32f, rng.Next(2) == 0, 0.86f);
+                    if (dc < 1.35f || dc > 2.25f || PoidsPlacePavee(p) > 0.35f
+                        || EstDansEmpriseBatiment(p, 1.0f) || EstSurFalaiseNord(p, 0.5f)) continue;
+                    if (caillouxPos.Any(c => (c - p).sqrMagnitude < 36.0f)) continue;
+                    PoserDecalSol("Cailloux_Sentier_" + caillouxPos.Count, "tapis_cailloux_mousse",
+                        p, 0.62f + (float)rng.NextDouble() * 0.28f, rng.Next(2) == 0, 0.84f);
+                    caillouxPos.Add(p);
                 }
 
-                // Rochers moussus & souches (22 emplacements naturels choisis, sans répétition excessive)
+                // Rochers moussus & souches en lisière (jamais sur un prop fixe ni sur la place !)
                 var rochersPos = new List<Vector2>();
-                for (int i = 0; i < 800 && rochersPos.Count < 22; i++)
+                for (int i = 0; i < 800 && rochersPos.Count < 20; i++)
                 {
-                    var p = new Vector2((float)(rng.NextDouble() * 54.0 - 27.0), (float)(rng.NextDouble() * 44.0 - 21.0));
-                    if (p.magnitude < 8.2f || PoidsPlacePavee(p) > 0.05f
-                        || DistanceCheminOrganique(p) < 2.20f || DistanceCheminOrganique(p) > 8.0f) continue;
-                    if (EstDansEmpriseBatiment(p, 2.0f) || EstSurFalaiseNord(p, 1.5f)
-                        || Vector2.Distance(p, new Vector2(-14.6f, 4.2f)) < 3.6f
-                        || (Mathf.Abs(p.x) < 4.6f && p.y > -18.5f && p.y < -12.8f)
-                        || arbresPos.Any(a => (a - p).sqrMagnitude < 2.6f)
-                        || rochersPos.Any(r0 => (r0 - p).sqrMagnitude < 16.0f)) continue;
+                    var p = new Vector2((float)(rng.NextDouble() * 54.0 - 27.0), (float)(rng.NextDouble() * 46.0 - 22.0));
+                    if (p.magnitude < 8.5f || PoidsPlacePavee(p) > 0.05f
+                        || DistanceCheminOrganique(p) < 2.30f || DistanceCheminOrganique(p) > 8.0f) continue;
+                    if (EstDansEmpriseBatiment(p, 2.2f) || EstSurFalaiseNord(p, 1.4f) || EstProchePropFixe(p, 1.2f)
+                        || arbresPos.Any(a => (a - p).sqrMagnitude < 2.8f)
+                        || rochersPos.Any(r0 => (r0 - p).sqrMagnitude < 20.0f)) continue;
                     string cle = (rochersPos.Count % 2 == 0) ? "rochers_moussus" : "souche_buches";
-                    PoserAsset60(foret, cle + "_" + rochersPos.Count, cle, p, 0.82f + (float)rng.NextDouble() * 0.24f, rng.Next(2) == 0,
+                    PoserAsset60(foret, cle + "_" + rochersPos.Count, cle, p, 0.82f + (float)rng.NextDouble() * 0.22f, rng.Next(2) == 0,
                         default, 0.35f, 0.45f, layerPropsSolide, null, new Vector2(1.4f, 0.75f), 0.15f);
                     rochersPos.Add(p);
                 }
 
-                // Fougères & herbes hautes forestières 2.5D en lisière de forêt, au bord des chemins et près des rochers !
+                // Fougères & herbes hautes forestières 2.5D (lisières, pied du muret nord, bordures d'arbres)
                 int nbFougeres = 0;
-                for (int i = 0; i < 1200 && nbFougeres < 85; i++)
+                for (int i = 0; i < 1200 && nbFougeres < 80; i++)
                 {
-                    var p = new Vector2((float)(rng.NextDouble() * 58.0 - 29.0), (float)(rng.NextDouble() * 48.0 - 23.0));
-                    if (PoidsPlacePavee(p) > 0.12f || DistanceCheminOrganique(p) < 1.85f
-                        || EstDansEmpriseBatiment(p, 0.9f) || EstSurFalaiseNord(p, 0.85f)) continue;
+                    var p = new Vector2((float)(rng.NextDouble() * 58.0 - 29.0), (float)(rng.NextDouble() * 50.0 - 24.0));
+                    if (PoidsPlacePavee(p) > 0.12f || DistanceCheminOrganique(p) < 1.90f
+                        || EstDansEmpriseBatiment(p, 1.0f) || EstSurFalaiseNord(p, 0.5f) || EstProchePropFixe(p, 0.4f)) continue;
                     if (arbresPos.Any(a => (a - p).sqrMagnitude < 1.1f)) continue;
-                    float sc = 0.68f + (float)rng.NextDouble() * 0.36f;
+                    float sc = 0.68f + (float)rng.NextDouble() * 0.34f;
                     PoserAsset60(foret, "Fougere_" + (nbFougeres++), "fougere_herbes", p, sc, rng.Next(2) == 0,
                         default, 0f, 0f, -1, new Color(0.92f + (float)rng.NextDouble() * 0.12f, 0.95f + (float)rng.NextDouble() * 0.08f, 0.90f, 1f),
                         default, 0f, avecOmbre: false);
@@ -794,16 +876,16 @@ namespace CautionAnomaly.EditorTools
                 var spBuisson = Charger(DOSSIER_128 + "/Nature/buisson_fleuri.png");
                 var spFleurs = Charger(DOSSIER_128 + "/Nature/massif_fleurs.png");
                 int nbFlore = 0;
-                for (int i = 0; i < 900 && nbFlore < 90; i++)
+                for (int i = 0; i < 900 && nbFlore < 85; i++)
                 {
-                    var p = new Vector2((float)(rng.NextDouble() * 56.0 - 28.0), (float)(rng.NextDouble() * 46.0 - 22.0));
-                    if (PoidsPlacePavee(p) > 0.12f || DistanceCheminOrganique(p) < 1.80f
-                        || EstDansEmpriseBatiment(p, 0.9f) || EstSurFalaiseNord(p, 0.9f)) continue;
+                    var p = new Vector2((float)(rng.NextDouble() * 56.0 - 28.0), (float)(rng.NextDouble() * 48.0 - 23.0));
+                    if (PoidsPlacePavee(p) > 0.12f || DistanceCheminOrganique(p) < 1.85f
+                        || EstDansEmpriseBatiment(p, 1.0f) || EstSurFalaiseNord(p, 0.6f) || EstProchePropFixe(p, 0.4f)) continue;
                     if (arbresPos.Any(a => (a - p).sqrMagnitude < 1.3f)
                         || rochersPos.Any(r0 => (r0 - p).sqrMagnitude < 1.6f)) continue;
                     var go = Creer((nbFlore % 3 == 0 ? "Buisson_" : "Fleurs_") + nbFlore, foret);
                     go.transform.position = CENTRE + p;
-                    float sc = 0.70f + (float)rng.NextDouble() * 0.32f;
+                    float sc = 0.70f + (float)rng.NextDouble() * 0.30f;
                     go.transform.localScale = new Vector3(rng.Next(2) == 0 ? sc : -sc, sc, 1f);
                     var sr = go.AddComponent<SpriteRenderer>();
                     sr.sprite = (nbFlore % 3 == 0) ? spBuisson : spFleurs;
@@ -813,21 +895,21 @@ namespace CautionAnomaly.EditorTools
                 }
 
                 // -----------------------------------------------------------------
-                // G. 6 HABITANTS / PNJ EN VUE PLONGEANTE 52° + OMBRES + CONTACT AO
+                // G. 6 HABITANTS / PNJ ANCRÉS DANS LEUR QUARTIER
                 // -----------------------------------------------------------------
                 (string nom, string cle, Vector2 pos)[] pnjs =
                 {
-                    ("PNJ_Marchande",  "pnj_marchande",  new Vector2( -8.8f,  3.5f)),
-                    ("PNJ_Sage",       "pnj_sage",       new Vector2(  1.1f, 11.4f)),
-                    ("PNJ_Herboriste", "pnj_herboriste", new Vector2(  9.4f,  3.8f)),
-                    ("PNJ_Forgeron",   "pnj_forgeron",   new Vector2( 11.6f, -4.8f)),
-                    ("PNJ_Enfant",     "pnj_enfant",     new Vector2(  2.1f, -1.2f)),
-                    ("PNJ_Chien",      "pnj_chien",      new Vector2(  3.1f, -1.5f)),
+                    ("PNJ_Marchande",  "pnj_marchande",  new Vector2( -9.2f,  1.8f)),
+                    ("PNJ_Sage",       "pnj_sage",       new Vector2(  1.1f, 13.8f)),
+                    ("PNJ_Herboriste", "pnj_herboriste", new Vector2( 10.2f,  2.2f)),
+                    ("PNJ_Forgeron",   "pnj_forgeron",   new Vector2( 13.4f, -4.6f)),
+                    ("PNJ_Enfant",     "pnj_enfant",     new Vector2(  1.7f, -0.7f)),
+                    ("PNJ_Chien",      "pnj_chien",      new Vector2(  2.5f, -1.0f)),
                 };
                 for (int i = 0; i < pnjs.Length; i++)
                 {
                     var go = PoserAsset60(habitants, pnjs[i].nom, pnjs[i].cle, pnjs[i].pos, 1.0f, false,
-                        default, 0f, 0f, -1, null, new Vector2(0.85f, 0.45f), 0.08f);
+                        default, 0f, 0f, -1, null, new Vector2(0.88f, 0.48f), 0.08f);
                     var anim = go.AddComponent<AmbianceVillage>();
                     anim.mode = AmbianceVillage.Mode.RespirationPnj;
                     anim.amplitude = 0.025f;
@@ -836,15 +918,15 @@ namespace CautionAnomaly.EditorTools
                 }
 
                 // -----------------------------------------------------------------
-                // H. PARTICULES DE FEUILLES D'AUTOMNE & POUSSIÈRES DORÉES + CAMÉRA
+                // H. PARTICULES DE FEUILLES D'AUTOMNE & CAMÉRA
                 // -----------------------------------------------------------------
                 CreerParticulesAmbiance(ambiance);
 
                 var cam = cameras[0];
-                Undo.RecordObjects(new Object[] { cam, cam.transform }, "Cadrer Village 2.5D Polish");
+                Undo.RecordObjects(new Object[] { cam, cam.transform }, "Cadrer Village 2.5D");
                 cam.orthographic = true;
                 cam.orthographicSize = 8.2f;
-                cam.transform.position = new Vector3(CENTRE.x, CENTRE.y + 1.2f, -10f);
+                cam.transform.position = new Vector3(CENTRE.x, CENTRE.y + 1.0f, -10f);
                 cam.allowMSAA = false;
                 cam.allowHDR = false;
                 cam.backgroundColor = new Color(0.18f, 0.28f, 0.14f, 1f);
@@ -866,7 +948,7 @@ namespace CautionAnomaly.EditorTools
                     postFx.intensifyNearAnomaly = false;
                 }
 
-                Undo.RegisterCreatedObjectUndo(racine, "Village 2.5D 60° Polish AAA");
+                Undo.RegisterCreatedObjectUndo(racine, "Village 2.5D 60° Agencement");
                 EditorSceneManager.MarkSceneDirty(scene);
                 AssetDatabase.SaveAssets();
                 Undo.FlushUndoRecordObjects();
@@ -941,18 +1023,18 @@ namespace CautionAnomaly.EditorTools
             var ps = go.AddComponent<ParticleSystem>();
             var main = ps.main;
             main.loop = true;
-            main.prewarm = true; // visible dès la capture statique !
+            main.prewarm = true;
             main.startLifetime = new ParticleSystem.MinMaxCurve(2.6f, 4.2f);
-            main.startSpeed = new ParticleSystem.MinMaxCurve(0.28f, 0.50f);
-            main.startSize = new ParticleSystem.MinMaxCurve(estForge ? 0.24f : 0.16f, estForge ? 0.42f : 0.28f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.26f, 0.48f);
+            main.startSize = new ParticleSystem.MinMaxCurve(estForge ? 0.28f : 0.18f, estForge ? 0.46f : 0.30f);
             main.startColor = estForge
-                ? new ParticleSystem.MinMaxGradient(new Color(0.95f, 0.88f, 0.80f, 0.46f), new Color(0.86f, 0.78f, 0.74f, 0.34f))
-                : new ParticleSystem.MinMaxGradient(new Color(0.98f, 0.95f, 0.90f, 0.34f), new Color(0.92f, 0.90f, 0.88f, 0.24f));
-            main.maxParticles = 24;
+                ? new ParticleSystem.MinMaxGradient(new Color(0.95f, 0.88f, 0.80f, 0.50f), new Color(0.86f, 0.78f, 0.74f, 0.36f))
+                : new ParticleSystem.MinMaxGradient(new Color(0.98f, 0.96f, 0.92f, 0.38f), new Color(0.92f, 0.90f, 0.88f, 0.26f));
+            main.maxParticles = 28;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
 
             var em = ps.emission;
-            em.rateOverTime = estForge ? 3.8f : 2.0f;
+            em.rateOverTime = estForge ? 4.2f : 2.4f;
 
             var sh = ps.shape;
             sh.shapeType = ParticleSystemShapeType.Circle;
@@ -960,19 +1042,19 @@ namespace CautionAnomaly.EditorTools
 
             var vel = ps.velocityOverLifetime;
             vel.enabled = true;
-            vel.x = new ParticleSystem.MinMaxCurve(0.22f, 0.42f);
-            vel.y = new ParticleSystem.MinMaxCurve(0.45f, 0.72f);
+            vel.x = new ParticleSystem.MinMaxCurve(0.24f, 0.44f);
+            vel.y = new ParticleSystem.MinMaxCurve(0.45f, 0.74f);
 
             var sz = ps.sizeOverLifetime;
             sz.enabled = true;
-            sz.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.55f), new Keyframe(1f, 1.85f)));
+            sz.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.55f), new Keyframe(1f, 1.90f)));
 
             var col = ps.colorOverLifetime;
             col.enabled = true;
             var grad = new Gradient();
             grad.SetKeys(
                 new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.2f), new GradientAlphaKey(0f, 1f) });
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.22f), new GradientAlphaKey(0f, 1f) });
             col.color = grad;
 
             var rend = go.GetComponent<ParticleSystemRenderer>();
@@ -992,14 +1074,14 @@ namespace CautionAnomaly.EditorTools
             main.prewarm = true;
             main.startLifetime = new ParticleSystem.MinMaxCurve(6f, 11f);
             main.startSpeed = new ParticleSystem.MinMaxCurve(0.25f, 0.65f);
-            main.startSize = new ParticleSystem.MinMaxCurve(0.10f, 0.19f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.11f, 0.20f);
             main.startColor = new ParticleSystem.MinMaxGradient(
-                new Color(1.0f, 0.88f, 0.48f, 0.72f),
-                new Color(0.95f, 0.46f, 0.16f, 0.68f));
-            main.maxParticles = 75;
+                new Color(1.0f, 0.88f, 0.48f, 0.74f),
+                new Color(0.95f, 0.46f, 0.16f, 0.70f));
+            main.maxParticles = 80;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
-            var em = ps.emission; em.rateOverTime = 7f;
-            var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(42f, 34f, 0.1f);
+            var em = ps.emission; em.rateOverTime = 7.5f;
+            var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(42f, 36f, 0.1f);
             var vel = ps.velocityOverLifetime; vel.enabled = true;
             vel.x = new ParticleSystem.MinMaxCurve(0.32f, 0.78f);
             vel.y = new ParticleSystem.MinMaxCurve(-0.42f, -0.12f);
@@ -1011,7 +1093,7 @@ namespace CautionAnomaly.EditorTools
         }
 
         // =========================================================================
-        // 4. VALIDATION PHYSIQUE & CAPTURES
+        // 4. VALIDATION PHYSIQUE (ACCESSIBILITÉ 8 SEUILS + BARRIÈRE TERRASSE) & CAPTURES
         // =========================================================================
 
         public static string Verifier()
@@ -1030,7 +1112,7 @@ namespace CautionAnomaly.EditorTools
 
             var vus = new HashSet<Vector2Int>();
             var file = new Queue<Vector2Int>();
-            var depart = new Vector2Int(0, -19);
+            var depart = new Vector2Int(0, -20);
             if (!Libre(depart)) erreurs.Add("Départ sud bloqué.");
             vus.Add(depart);
             file.Enqueue(depart);
@@ -1042,7 +1124,7 @@ namespace CautionAnomaly.EditorTools
                 foreach (var d in dirs)
                 {
                     var n = c + d;
-                    if (Mathf.Abs(n.x) > 34 || n.y < -22 || n.y > 22 || vus.Contains(n) || !Libre(n)) continue;
+                    if (Mathf.Abs(n.x) > 34 || n.y < -24 || n.y > 24 || vus.Contains(n) || !Libre(n)) continue;
                     vus.Add(n);
                     file.Enqueue(n);
                 }
@@ -1051,12 +1133,16 @@ namespace CautionAnomaly.EditorTools
             foreach (var b in BATIMENTS)
             {
                 if (!tous.Any(t => t.name == b.nom)) erreurs.Add("Bâtiment absent : " + b.nom);
-                var seuil = Vector2Int.RoundToInt(b.pos + Vector2.down * 1.1f);
+                var seuil = Vector2Int.RoundToInt(b.pos + Vector2.down * 1.15f);
                 if (!vus.Contains(seuil)) erreurs.Add($"Seuil inaccessible : {b.nom} ({seuil})");
             }
 
+            // Vérifie que le muret nord bloque bien le passage hors de l'escalier central (x = -8, y = 11)
+            if (Libre(new Vector2(-8f, Y_MURET_NORD + 0.8f)) || Libre(new Vector2(8f, Y_MURET_NORD + 0.8f)))
+                erreurs.Add("Muret nord traversable hors escalier !");
+
             return erreurs.Count == 0
-                ? $"Validation 2.5D Polish AAA OK : {BATIMENTS.Length} bâtiments 52° + ombres bas-droite + contact AO, sols 512px, terrasse 52°, blé 2.5D, halos additifs & fumées, 0 script manquant, tous les seuils accessibles ({vus.Count} cellules)."
+                ? $"Validation Agencement 2.5D OK : 8 bâtiments sans chevauchement, plateau nord continu accessible uniquement par l'escalier, 0 script manquant, tous les seuils accessibles ({vus.Count} cellules)."
                 : "ÉCHEC :\n" + string.Join("\n", erreurs);
         }
 
@@ -1070,20 +1156,25 @@ namespace CautionAnomaly.EditorTools
             if (!rapport.StartsWith("Validation")) return rapport;
 
             EditorSceneManager.SaveScene(scene);
+
+            // Simule les fumées de cheminées et feuilles flottantes en Edit Mode avant la capture !
+            foreach (var ps in scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<ParticleSystem>(true)))
+                ps.Simulate(3.8f, true, true, true);
+
             CaptureVues.Capturer(new[]
             {
-                new CaptureVues.Vue { nom = "village60_gameplay", cible = CENTRE + new Vector2(-1.5f, 2.0f), taille = 8.2f },
-                new CaptureVues.Vue { nom = "village60_echoppe",  cible = CENTRE + new Vector2(-8.8f, 5.2f), taille = 5.0f },
-                new CaptureVues.Vue { nom = "village60_nord",     cible = CENTRE + new Vector2( 0.0f, 11.2f), taille = 6.8f },
-                new CaptureVues.Vue { nom = "village60_entree",   cible = CENTRE + new Vector2( 0.0f, -12.8f), taille = 6.8f },
-                new CaptureVues.Vue { nom = "village60_ensemble", cible = CENTRE + new Vector2( 0.0f,  0.5f), taille = 16.5f },
+                new CaptureVues.Vue { nom = "village60_gameplay", cible = CENTRE + new Vector2(-1.2f,  1.2f), taille = 8.4f },
+                new CaptureVues.Vue { nom = "village60_echoppe",  cible = CENTRE + new Vector2(-9.5f,  3.8f), taille = 5.4f },
+                new CaptureVues.Vue { nom = "village60_nord",     cible = CENTRE + new Vector2(-2.2f, 13.6f), taille = 7.4f },
+                new CaptureVues.Vue { nom = "village60_entree",   cible = CENTRE + new Vector2( 0.0f,-13.2f), taille = 7.4f },
+                new CaptureVues.Vue { nom = "village60_ensemble", cible = CENTRE + new Vector2( 0.0f,  1.2f), taille = 18.2f },
             });
             return rapport;
         }
 
         public static void BatchConstruireEtCapturer()
         {
-            Debug.Log("[Village60] === Début import + construction 2.5D Polish AAA + capture ===");
+            Debug.Log("[Village60] === Début import + construction Agencement 2.5D + capture ===");
             Debug.Log("[Village60] " + Importer());
             EditorSceneManager.OpenScene("Assets/Scenes/Village.unity", OpenSceneMode.Single);
             string rapport = Construire();

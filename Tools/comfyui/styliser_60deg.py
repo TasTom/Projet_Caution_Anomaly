@@ -670,8 +670,25 @@ def finaliser_sprite_et_ombre(nom, spec, flux_path, blender_alpha, shadow_blende
         raise RuntimeError(f"Sprite vide après détourage pour {nom}")
     x0, x1 = max(0, int(xs.min()) - 4), min(color_full_px, int(xs.max()) + 5)
     y0, y1 = max(0, int(ys.min()) - 4), min(color_full_px, int(ys.max()) + 5)
-    cropped = full_sprite[y0:y1, x0:x1]
+    cropped = full_sprite[y0:y1, x0:x1].copy()
     cw, ch = x1 - x0, y1 - y0
+
+    # Harmonisation colorimétrique & fondu touffes d'herbe sur le haut du muret nord pour qu'il se fonde dans sol_herbe_512
+    if nom == "muret_terrasse_52":
+        cf = cropped.astype(np.float32)
+        yy_m = np.arange(ch, dtype=np.float32)[:, None]
+        xx_m = np.arange(cw, dtype=np.float32)[None, :]
+        # Zone herbeuse supérieure (vert dominant dans la moitié haute)
+        is_grass = (yy_m < ch * 0.56) & (cf[:, :, 1] > cf[:, :, 0] * 0.92) & (cf[:, :, 1] > cf[:, :, 2] * 1.12)
+        cf[:, :, 0] = np.where(is_grass, np.clip(cf[:, :, 0] * 0.90, 0, 255), cf[:, :, 0])
+        cf[:, :, 1] = np.where(is_grass, np.clip(cf[:, :, 1] * 0.77, 0, 255), cf[:, :, 1])
+        cf[:, :, 2] = np.where(is_grass, np.clip(cf[:, :, 2] * 0.62, 0, 255), cf[:, :, 2])
+        # Fondu progressif du plateau d'herbe supérieur (y = 28..88) pour laisser apparaître la prairie texturée 512px sans couture ni ligne droite,
+        # tout en gardant 100% opaque la retombée de brins d'herbe au-dessus des pierres !
+        tuft = (np.sin(xx_m * 0.16) * 6.0 + np.sin(xx_m * 0.48 + 1.2) * 3.5 + np.cos(xx_m * 1.05) * 2.0)
+        top_fade = np.clip((yy_m - (44.0 + tuft)) / 42.0, 0.0, 1.0)
+        cf[:, :, 3] = np.where(yy_m < 105.0, cf[:, :, 3] * top_fade, cf[:, :, 3])
+        cropped = np.clip(cf, 0, 255).astype(np.uint8)
 
     # Le centre caméra Blender est (color_full_px/2, color_full_px/2) en coordonnées image.
     # Le point d'ancrage au sol de référence = (center_x, y_bottom_sprite - 4px)
