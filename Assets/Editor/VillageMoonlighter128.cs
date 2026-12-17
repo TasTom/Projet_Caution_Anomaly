@@ -51,14 +51,14 @@ namespace CautionAnomaly.EditorTools
 
         static readonly BatimentSpec[] BATIMENTS =
         {
-            new BatimentSpec("Echoppe_des_voyageurs", "echoppe_marchand",  -10.5f,   6.5f, 6.0f, 1.9f, 0.95f, 7.2f, 1.6f),
-            new BatimentSpec("Maison_du_Sage",        "maison_sage",         0.0f,  13.5f, 6.2f, 2.0f, 1.00f, 7.4f, 1.7f),
-            new BatimentSpec("Herboristerie",         "herboristerie",      11.0f,   7.0f, 5.2f, 1.8f, 0.90f, 6.3f, 1.5f),
-            new BatimentSpec("Forge_du_village",      "forge_atelier",      14.5f,  -3.5f, 5.2f, 1.8f, 0.90f, 6.3f, 1.5f),
-            new BatimentSpec("Cottage_du_verger",     "cottage_terracotta", -15.5f, -2.5f, 4.2f, 1.6f, 0.80f, 5.2f, 1.3f),
-            new BatimentSpec("Cottage_de_la_prairie", "cottage_ocre",       -11.5f,-12.0f, 4.2f, 1.6f, 0.80f, 5.2f, 1.3f),
-            new BatimentSpec("Cottage_du_sentier",    "cottage_terracotta",  11.5f,-12.0f, 4.2f, 1.6f, 0.80f, 5.2f, 1.3f),
-            new BatimentSpec("Cottage_des_erables",   "cottage_ocre",       -18.5f, 14.0f, 4.2f, 1.6f, 0.80f, 5.2f, 1.3f),
+            new BatimentSpec("Echoppe_des_voyageurs", "echoppe_marchand",  -13.5f,   5.5f, 6.0f, 1.9f, 0.95f, 7.4f, 1.7f),
+            new BatimentSpec("Maison_du_Sage",        "maison_sage",         0.0f,  14.8f, 6.2f, 2.0f, 1.00f, 7.6f, 1.8f),
+            new BatimentSpec("Herboristerie",         "herboristerie",      14.0f,   5.6f, 5.2f, 1.8f, 0.90f, 6.4f, 1.6f),
+            new BatimentSpec("Forge_du_village",      "forge_atelier",      15.5f,  -4.0f, 5.2f, 1.8f, 0.90f, 6.4f, 1.6f),
+            new BatimentSpec("Cottage_du_verger",     "cottage_terracotta", -16.0f, -3.5f, 4.2f, 1.6f, 0.80f, 5.4f, 1.4f),
+            new BatimentSpec("Cottage_de_la_prairie", "cottage_ocre",       -12.0f,-13.0f, 4.2f, 1.6f, 0.80f, 5.4f, 1.4f),
+            new BatimentSpec("Cottage_du_sentier",    "cottage_terracotta",  12.0f,-13.0f, 4.2f, 1.6f, 0.80f, 5.4f, 1.4f),
+            new BatimentSpec("Cottage_des_erables",   "cottage_ocre",       -20.0f, 13.5f, 4.2f, 1.6f, 0.80f, 5.4f, 1.4f),
         };
 
         // =========================================================================
@@ -81,7 +81,9 @@ namespace CautionAnomaly.EditorTools
                 if (imp == null) continue;
 
                 bool estSol = chemin.Contains("/Sol/");
-                bool estUtilitaire = chemin.EndsWith("ombre_douce.png") || chemin.EndsWith("halo_lanterne.png");
+                bool estUtilitaire = chemin.EndsWith("ombre_douce.png")
+                                  || chemin.EndsWith("halo_lanterne.png")
+                                  || chemin.EndsWith("ombre_pied_mur.png");
 
                 imp.textureType = TextureImporterType.Sprite;
                 imp.spriteImportMode = SpriteImportMode.Single;
@@ -112,7 +114,8 @@ namespace CautionAnomaly.EditorTools
 
         static Vector2 CalculerPivot(string chemin)
         {
-            if (chemin.Contains("/Sol/") || chemin.EndsWith("ombre_douce.png") || chemin.EndsWith("halo_lanterne.png"))
+            if (chemin.Contains("/Sol/") || chemin.Contains("/Relief25D/")
+                || chemin.EndsWith("ombre_douce.png") || chemin.EndsWith("halo_lanterne.png"))
                 return new Vector2(0.5f, 0.5f);
             if (chemin.Contains("/Batiments/")) return new Vector2(0.5f, 0.04f);
             if (chemin.Contains("/Nature/"))
@@ -196,24 +199,60 @@ namespace CautionAnomaly.EditorTools
             pave.quartsCentre = Enumerable.Range(0, 4).Select(i => ChargerSprite($"Sol/sol_pave_{i}.png")).ToArray();
             EditorUtility.SetDirty(pave);
 
-            // 4. Palette Unity native dans DOSSIER_ART pour permettre la retouche directe au pinceau
-            string palettePath = DOSSIER_ART + "/Palette_Village128.prefab";
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(palettePath) == null)
+            // 4. Tuiles de Relief 2.5D (Falaises, Murets Pierre, Escaliers, Ombre de pied)
+            string dossierReliefTuiles = DOSSIER_TUILES + "/Relief25D";
+            Directory.CreateDirectory(dossierReliefTuiles);
+            (string nom, string rel, Tile.ColliderType col)[] piecesRelief =
             {
-                var paletteGo = GridPaletteUtility.CreateNewPalette(DOSSIER_ART, "Palette_Village128",
+                ("Falaise_Centre",      "Relief25D/Falaise/falaise_centre.png",          Tile.ColliderType.Grid),
+                ("Falaise_Gauche",      "Relief25D/Falaise/falaise_gauche.png",          Tile.ColliderType.Grid),
+                ("Falaise_Droite",      "Relief25D/Falaise/falaise_droite.png",          Tile.ColliderType.Grid),
+                ("Falaise_Flanc_G",     "Relief25D/Falaise/falaise_flanc_gauche.png",    Tile.ColliderType.Grid),
+                ("Falaise_Flanc_D",     "Relief25D/Falaise/falaise_flanc_droite.png",    Tile.ColliderType.Grid),
+                ("Muret_Centre",        "Relief25D/MuretPierre/muret_centre.png",        Tile.ColliderType.Grid),
+                ("Muret_Gauche",        "Relief25D/MuretPierre/muret_gauche.png",        Tile.ColliderType.Grid),
+                ("Muret_Droite",        "Relief25D/MuretPierre/muret_droite.png",        Tile.ColliderType.Grid),
+                ("Muret_Flanc_G",       "Relief25D/MuretPierre/muret_flanc_gauche.png",  Tile.ColliderType.Grid),
+                ("Muret_Flanc_D",       "Relief25D/MuretPierre/muret_flanc_droite.png",  Tile.ColliderType.Grid),
+                ("Escalier_Centre",     "Relief25D/Escalier/escalier_centre.png",        Tile.ColliderType.None),
+                ("Escalier_Gauche",     "Relief25D/Escalier/escalier_gauche.png",        Tile.ColliderType.None),
+                ("Escalier_Droite",     "Relief25D/Escalier/escalier_droite.png",        Tile.ColliderType.None),
+                ("Ombre_Pied_Mur",      "Relief25D/ombre_pied_mur.png",                  Tile.ColliderType.None),
+            };
+            var tuilesReliefCreees = new List<Tile>();
+            foreach (var pr in piecesRelief)
+            {
+                var t = ChargerOuCreer<Tile>(dossierReliefTuiles + "/" + pr.nom + ".asset");
+                t.sprite = ChargerSprite(pr.rel);
+                t.colliderType = pr.col;
+                t.color = Color.white;
+                t.transform = Matrix4x4.identity;
+                t.flags = TileFlags.LockTransform;
+                EditorUtility.SetDirty(t);
+                tuilesReliefCreees.Add(t);
+            }
+
+            // 5. Palette Unity native dans DOSSIER_ART pour permettre la retouche directe au pinceau
+            string palettePath = DOSSIER_ART + "/Palette_Village128.prefab";
+            var paletteGo = AssetDatabase.LoadAssetAtPath<GameObject>(palettePath);
+            if (paletteGo == null)
+            {
+                paletteGo = GridPaletteUtility.CreateNewPalette(DOSSIER_ART, "Palette_Village128",
                     GridLayout.CellLayout.Rectangle, GridPalette.CellSizing.Automatic, new Vector3(1f, 1f, 0f),
                     GridLayout.CellSwizzle.XYZ, TransparencySortMode.Default, Vector3.forward);
-                if (paletteGo != null)
+            }
+            if (paletteGo != null)
+            {
+                var tm = paletteGo.GetComponentInChildren<Tilemap>();
+                if (tm != null)
                 {
-                    var tm = paletteGo.GetComponentInChildren<Tilemap>();
-                    if (tm != null)
-                    {
-                        tm.SetTile(new Vector3Int(0, 0, 0), prairie);
-                        tm.SetTile(new Vector3Int(1, 0, 0), terre);
-                        tm.SetTile(new Vector3Int(2, 0, 0), pave);
-                    }
-                    EditorUtility.SetDirty(paletteGo);
+                    tm.SetTile(new Vector3Int(0, 0, 0), prairie);
+                    tm.SetTile(new Vector3Int(1, 0, 0), terre);
+                    tm.SetTile(new Vector3Int(2, 0, 0), pave);
+                    for (int i = 0; i < tuilesReliefCreees.Count; i++)
+                        tm.SetTile(new Vector3Int(i, -1, 0), tuilesReliefCreees[i]);
                 }
+                EditorUtility.SetDirty(paletteGo);
             }
         }
 
@@ -277,43 +316,43 @@ namespace CautionAnomaly.EditorTools
         /// <summary>Distance minimale au réseau organique des chemins de terre du village.</summary>
         static float DistanceChemin(Vector2 p)
         {
-            // Axe principal sud -> place -> nord (légèrement courbé, jamais raide)
+            // Axe principal sud -> escalier sud -> place -> escalier nord -> Maison du Sage
             Vector2[] axePrincipal =
             {
                 new Vector2(0f, -26f),
-                new Vector2(0.5f, -16f),
-                new Vector2(-0.5f, -7f),
+                new Vector2(0f, -17f),
+                new Vector2(0f, -7f),
                 new Vector2(0f, 0f),
-                new Vector2(0.5f, 7f),
-                new Vector2(0f, 12.5f),
+                new Vector2(0f, 10f),
+                new Vector2(0f, 13.5f),
             };
             float d = 999f;
             for (int i = 1; i < axePrincipal.Length; i++)
                 d = Mathf.Min(d, DistSegment(p, axePrincipal[i - 1], axePrincipal[i]));
 
-            // Promenade ouest (vers Échoppe, Verger, Bosquet nord-ouest)
+            // Promenade ouest (sortie ouest de la place -> Échoppe -> Verger -> Cottage sud-ouest -> jonction sud)
             Vector2[] ouest =
             {
-                new Vector2(-4f, 1f),
-                new Vector2(-10.5f, 4.5f),
-                new Vector2(-15.5f, -3.5f),
-                new Vector2(-11.5f, -13.0f),
-                new Vector2(-1f, -13.5f),
+                new Vector2(-6f, 1f),
+                new Vector2(-12.5f, 3.8f),
+                new Vector2(-16.0f, -4.5f),
+                new Vector2(-12.0f, -14.0f),
+                new Vector2(-1f, -14.2f),
             };
             for (int i = 1; i < ouest.Length; i++)
                 d = Mathf.Min(d, DistSegment(p, ouest[i - 1], ouest[i]));
 
             // Embranchement nord-ouest vers le cottage des érables
-            d = Mathf.Min(d, DistSegment(p, new Vector2(-10.5f, 4.5f), new Vector2(-18.5f, 12.5f)));
+            d = Mathf.Min(d, DistSegment(p, new Vector2(-12.5f, 3.8f), new Vector2(-20.0f, 12.2f)));
 
-            // Promenade est (vers Herboristerie, Forge, Cottage sud-est)
+            // Promenade est (sortie est de la place -> Herboristerie -> Forge -> Cottage sud-est -> jonction sud)
             Vector2[] est =
             {
-                new Vector2(4f, 1f),
-                new Vector2(11.0f, 5.2f),
-                new Vector2(14.5f, -4.5f),
-                new Vector2(11.5f, -13.0f),
-                new Vector2(1f, -13.5f),
+                new Vector2(6f, 1f),
+                new Vector2(12.5f, 4.2f),
+                new Vector2(15.5f, -5.0f),
+                new Vector2(12.0f, -14.0f),
+                new Vector2(1f, -14.2f),
             };
             for (int i = 1; i < est.Length; i++)
                 d = Mathf.Min(d, DistSegment(p, est[i - 1], est[i]));
@@ -325,18 +364,35 @@ namespace CautionAnomaly.EditorTools
                 d = Mathf.Min(d, Vector2.Distance(p, seuil) - 0.6f);
             }
 
-            // Légère ondulation organique
-            float onde = (Mathf.PerlinNoise((p.x + 50f) * 0.14f, (p.y + 50f) * 0.14f) - 0.5f) * 0.85f;
+            // Légère ondulation organique (amortie près des escaliers pour des accès rectilignes propres)
+            float onde = (Mathf.PerlinNoise((p.x + 50f) * 0.14f, (p.y + 50f) * 0.14f) - 0.5f) * 0.55f;
+            if (Mathf.Abs(p.x) < 4f && ((p.y > -9f && p.y < -4f) || (p.y > 7f && p.y < 13f))) onde = 0f;
             return d + onde;
         }
 
-        /// <summary>Vrai si le point appartient à la place centrale pavée (octogone adouci).</summary>
+        /// <summary>Vrai si le point appartient à la place centrale pavée (terrasse +1) ou au parvis du Sage (terrasse +2).</summary>
         static bool EstSurLaPlace(Vector2 p)
         {
-            float ax = Mathf.Abs(p.x) / 6.8f;
-            float ay = Mathf.Abs(p.y - 0.5f) / 5.4f;
-            // Norme L1 + L2 combinée = beau rectangle aux coins chanfreinés façon place de Rynoka
-            return (ax <= 1f && ay <= 1f && (ax + ay) <= 1.58f);
+            int rx = Mathf.FloorToInt(p.x);
+            int ry = Mathf.FloorToInt(p.y);
+            // Place centrale surélevée (terrasse pierre +1) : cellules rx = -7..+7, ry = -5..+5 (aligné au pixel sur le muret ry = -6)
+            bool placeCentrale = (rx >= -7 && rx <= 7 && ry >= -5 && ry <= 5);
+            // Parvis pavé devant la Maison du Sage (terrasse falaise +2) : cellules rx = -4..+4, ry = +11..+15
+            bool parvisSage = (rx >= -4 && rx <= 4 && ry >= 11 && ry <= 15);
+            return placeCentrale || parvisSage;
+        }
+
+        /// <summary>Vrai si le point tombe sur une bande de falaise ou de muret 2.5D (pour ne pas y planter d'arbre).</summary>
+        static bool EstSurRelief(Vector2 p, float marge)
+        {
+            // Muret sud & flancs de la place centrale
+            if (p.x >= -8.5f - marge && p.x <= 8.5f + marge && p.y >= -7.5f - marge && p.y <= -4.5f + marge) return true;
+            // Falaise sud du promontoire du Sage + flancs
+            if (p.x >= -11.5f - marge && p.x <= 11.5f + marge && p.y >= 8.5f - marge && p.y <= 11.8f + marge) return true;
+            if (Mathf.Abs(Mathf.Abs(p.x) - 10.5f) < 1.6f + marge && p.y >= 10f && p.y <= 23f) return true;
+            // Falaises d'horizon nord-ouest & nord-est
+            if (p.y >= 19.5f - marge && p.y <= 23.0f + marge && (p.x <= -14f + marge || p.x >= 14f - marge)) return true;
+            return false;
         }
 
         static bool EstDansEmpriseBatiment(Vector2 p, float marge)
@@ -471,6 +527,11 @@ namespace CautionAnomaly.EditorTools
                 mapPlace.RefreshAllTiles();
 
                 // -----------------------------------------------------------------
+                // A-bis. RELIEF 2.5D SUR GRILLE CARRÉE (TERRASSES, FALAISES, ESCALIERS)
+                // -----------------------------------------------------------------
+                PoserRelief25D(terrain);
+
+                // -----------------------------------------------------------------
                 // B. BÂTIMENTS (6 archétypes uniques, Y-sorting + empreinte collider)
                 // -----------------------------------------------------------------
                 int layerMur = LayerMask.NameToLayer("Mur");
@@ -484,7 +545,8 @@ namespace CautionAnomaly.EditorTools
                     var col = go.AddComponent<BoxCollider2D>();
                     col.size = b.colTaille;
                     col.offset = new Vector2(0f, b.colOffsetY);
-                    PoserOmbre(ombres, spriteOmbre, b.pos + new Vector2(0.15f, 0.35f), b.ombreTaille.x, b.ombreTaille.y);
+                    // Ombre directionnelle légèrement décalée bas-droite (soleil haut-gauche)
+                    PoserOmbre(ombres, spriteOmbre, b.pos + new Vector2(0.32f, 0.22f), b.ombreTaille.x, b.ombreTaille.y);
                 }
 
                 // -----------------------------------------------------------------
@@ -524,17 +586,19 @@ namespace CautionAnomaly.EditorTools
                 PoserPropSolide("Banc_Est", "banc_bois", new Vector2(3.8f, -3.4f),
                     new Vector2(1.5f, 0.5f), 0.28f, new Vector2(1.8f, 0.55f));
 
-                // Lanternes de rue + halos chauds animés
+                // Lanternes de rue + halos chauds animés (encadrent place, 2 grands escaliers et arche sud)
                 Vector2[] lanternes =
                 {
-                    new Vector2(-6.2f,  4.4f),
-                    new Vector2( 6.2f,  4.4f),
-                    new Vector2(-6.0f, -4.0f),
-                    new Vector2( 6.0f, -4.0f),
-                    new Vector2(-3.6f, 12.2f),
-                    new Vector2( 3.6f, 12.2f),
-                    new Vector2(-3.2f,-15.5f),
-                    new Vector2( 3.2f,-15.5f),
+                    new Vector2(-6.0f,  4.5f),
+                    new Vector2( 6.0f,  4.5f),
+                    new Vector2(-3.2f, -4.5f),
+                    new Vector2( 3.2f, -4.5f),
+                    new Vector2(-2.2f, 11.4f),
+                    new Vector2( 2.2f, 11.4f),
+                    new Vector2(-2.2f,  8.6f),
+                    new Vector2( 2.2f,  8.6f),
+                    new Vector2(-3.2f,-15.8f),
+                    new Vector2( 3.2f,-15.8f),
                 };
                 for (int i = 0; i < lanternes.Length; i++)
                 {
@@ -552,26 +616,26 @@ namespace CautionAnomaly.EditorTools
                 }
 
                 // Charrette marchande près de l'Échoppe
-                PoserPropSolide("Charrette_Marchande", "charrette_bois", new Vector2(-15.5f, 6.2f),
+                PoserPropSolide("Charrette_Marchande", "charrette_bois", new Vector2(-18.4f, 5.1f),
                     new Vector2(1.8f, 0.9f), 0.45f, new Vector2(2.3f, 0.85f));
 
-                // Groupes de caisses/tonneaux près des boutiques (placés avec variété, pas copiés-collés)
-                PoserPropSolide("Tonneaux_Echoppe", "tonneaux_caisses", new Vector2(-6.5f, 6.4f),
+                // Groupes de caisses/tonneaux près des boutiques
+                PoserPropSolide("Tonneaux_Echoppe", "tonneaux_caisses", new Vector2(-9.5f, 5.5f),
                     new Vector2(1.1f, 0.65f), 0.32f, new Vector2(1.5f, 0.55f));
-                PoserPropSolide("Tonneaux_Forge", "tonneaux_caisses", new Vector2(18.0f, -3.4f),
+                PoserPropSolide("Tonneaux_Forge", "tonneaux_caisses", new Vector2(19.0f, -3.8f),
                     new Vector2(1.1f, 0.65f), 0.32f, new Vector2(1.5f, 0.55f), 0.95f, true);
-                PoserPropSolide("Tas_Buches_Forge", "tas_buches", new Vector2(10.8f, -3.5f),
+                PoserPropSolide("Tas_Buches_Forge", "tas_buches", new Vector2(11.8f, -4.0f),
                     new Vector2(1.2f, 0.55f), 0.28f, new Vector2(1.5f, 0.5f));
-                PoserPropSolide("Tas_Buches_Sage", "tas_buches", new Vector2(-4.4f, 14.0f),
+                PoserPropSolide("Tas_Buches_Sage", "tas_buches", new Vector2(-4.8f, 15.0f),
                     new Vector2(1.2f, 0.55f), 0.28f, new Vector2(1.5f, 0.5f), 0.92f, true);
 
                 // Petites clôtures de jardins devant les cottages
                 Vector2[] clotures =
                 {
-                    new Vector2(-18.8f, -3.8f),
-                    new Vector2(-14.6f, -13.2f),
-                    new Vector2( 14.6f, -13.2f),
-                    new Vector2(  7.6f,   7.2f),
+                    new Vector2(-19.5f, -4.8f),
+                    new Vector2(-15.2f, -14.2f),
+                    new Vector2( 15.2f, -14.2f),
+                    new Vector2( 10.4f,   5.8f),
                 };
                 for (int i = 0; i < clotures.Length; i++)
                     PoserPropSolide("Cloture_" + (i + 1), "cloture_bois", clotures[i],
@@ -613,37 +677,36 @@ namespace CautionAnomaly.EditorTools
                     arbresPos.Add(pos);
                 }
 
-                // Arbres vedettes placés à la main pour composer les perspectives façon Rynoka
+                // Arbres vedettes placés à la main (terrasse du Sage + abords de la place + entrée)
                 (Vector2 p, Sprite s, float sc)[] arbresCles =
                 {
-                    (new Vector2( -5.8f,  15.2f), spErable,   1.05f),
-                    (new Vector2(  5.8f,  15.2f), spErable,   1.02f),
-                    (new Vector2( -5.2f,   7.5f), spFruitier, 0.96f),
-                    (new Vector2(  6.8f,   8.8f), spChene,    1.04f),
-                    (new Vector2(-19.5f,   2.8f), spFruitier, 1.00f),
-                    (new Vector2(-19.2f,  -6.8f), spErable,   1.04f),
-                    (new Vector2( -6.2f, -10.8f), spChene,    0.96f),
-                    (new Vector2(  6.4f, -10.5f), spErable,   0.98f),
-                    (new Vector2( 19.5f,   2.5f), spErable,   1.06f),
-                    (new Vector2( 19.8f,  -8.8f), spChene,    1.02f),
-                    (new Vector2( -7.2f, -17.2f), spErable,   1.02f),
-                    (new Vector2(  7.2f, -17.2f), spChene,    1.04f),
+                    (new Vector2( -6.8f,  15.6f), spErable,   1.06f),
+                    (new Vector2(  6.8f,  15.6f), spErable,   1.04f),
+                    (new Vector2( -6.6f,  12.4f), spFruitier, 0.92f),
+                    (new Vector2(  6.6f,  12.4f), spChene,    0.96f),
+                    (new Vector2(-20.5f,   2.2f), spFruitier, 1.00f),
+                    (new Vector2(-20.2f,  -7.2f), spErable,   1.04f),
+                    (new Vector2( -6.8f, -11.2f), spChene,    0.96f),
+                    (new Vector2(  6.8f, -11.0f), spErable,   0.98f),
+                    (new Vector2( 20.5f,   2.2f), spErable,   1.06f),
+                    (new Vector2( 20.5f,  -9.2f), spChene,    1.02f),
+                    (new Vector2( -7.4f, -17.4f), spErable,   1.02f),
+                    (new Vector2(  7.4f, -17.4f), spChene,    1.04f),
                 };
                 for (int i = 0; i < arbresCles.Length; i++)
                     PoserArbre("Arbre_Place_" + (i + 1), arbresCles[i].s, arbresCles[i].p, arbresCles[i].sc, i % 2 == 1);
 
-                // Ceinture forestière organique en bosquets (grappes naturelles plutôt que points espacés)
+                // Ceinture forestière organique en bosquets (évite les falaises et murets 2.5D)
                 Sprite[] essences = { spChene, spErable, spChene, spFruitier, spErable };
-                for (int i = 0; i < 2400 && arbresPos.Count < 115; i++)
+                for (int i = 0; i < 2600 && arbresPos.Count < 118; i++)
                 {
                     float rx = (float)(rng.NextDouble() * 72.0 - 36.0);
                     float ry = (float)(rng.NextDouble() * 58.0 - 27.0);
                     var p = new Vector2(rx, ry);
 
-                    if (EstSurLaPlace(p) || DistanceChemin(p) < 3.1f || EstDansEmpriseBatiment(p, 2.5f)) continue;
+                    if (EstSurLaPlace(p) || EstSurRelief(p, 1.4f) || DistanceChemin(p) < 3.1f || EstDansEmpriseBatiment(p, 2.5f)) continue;
                     if (Mathf.Abs(p.x) < 10f && p.y > -8f && p.y < 11f) continue;
 
-                    // En périphérie (au-delà du cœur du village), on densifie en bosquets chaleureux
                     float distCentre = p.magnitude;
                     float distMinSq = distCentre > 21f ? 9.5f : 14.5f;
                     if (arbresPos.Any(a => (a - p).sqrMagnitude < distMinSq)) continue;
@@ -651,11 +714,10 @@ namespace CautionAnomaly.EditorTools
                     var essence = essences[rng.Next(essences.Length)];
                     float sc = 0.90f + (float)rng.NextDouble() * 0.24f;
                     PoserArbre("Arbre_" + arbresPos.Count, essence, p, sc, rng.Next(2) == 0);
-                    // Ajoute parfois un buisson fleuri au pied du bosquet pour ancrer la silhouette
                     if (rng.Next(3) == 0)
                     {
                         var bp = p + new Vector2((rng.Next(2) == 0 ? -1.1f : 1.1f), -0.35f);
-                        if (!EstSurLaPlace(bp) && DistanceChemin(bp) > 2.0f)
+                        if (!EstSurLaPlace(bp) && !EstSurRelief(bp, 0.8f) && DistanceChemin(bp) > 2.0f)
                             PoserSprite(nature, "Buisson_Pied_" + arbresPos.Count, spBuisson, bp, "Props", 0, 0.85f, rng.Next(2) == 0);
                     }
                 }
@@ -663,9 +725,9 @@ namespace CautionAnomaly.EditorTools
                 // Buissons fleuris et parterres de fleurs en petits îlots naturels
                 Vector2[] fleursCles =
                 {
-                    new Vector2(-14.2f,  6.2f), new Vector2( -6.8f, 13.0f), new Vector2(  6.8f, 13.0f),
-                    new Vector2( 14.2f,  6.4f), new Vector2(-12.2f, -2.8f), new Vector2( -8.5f,-12.5f),
-                    new Vector2(  8.5f,-12.5f), new Vector2( -4.8f, -4.6f), new Vector2(  4.8f, -4.6f),
+                    new Vector2(-16.2f,  5.6f), new Vector2( -5.2f, 13.8f), new Vector2(  5.2f, 13.8f),
+                    new Vector2( 16.0f,  5.6f), new Vector2(-12.6f, -3.8f), new Vector2( -8.8f,-13.4f),
+                    new Vector2(  8.8f,-13.4f), new Vector2( -5.4f, -7.2f), new Vector2(  5.4f, -7.2f),
                     new Vector2( -4.5f,-17.0f), new Vector2(  4.5f,-17.0f),
                 };
                 for (int i = 0; i < fleursCles.Length; i++)
@@ -676,7 +738,7 @@ namespace CautionAnomaly.EditorTools
                 for (int i = 0; i < 60; i++)
                 {
                     var p = new Vector2((float)(rng.NextDouble() * 64.0 - 32.0), (float)(rng.NextDouble() * 50.0 - 23.0));
-                    if (EstSurLaPlace(p) || DistanceChemin(p) < 2.2f || EstDansEmpriseBatiment(p, 1.3f)) continue;
+                    if (EstSurLaPlace(p) || EstSurRelief(p, 0.9f) || DistanceChemin(p) < 2.2f || EstDansEmpriseBatiment(p, 1.3f)) continue;
                     if (arbresPos.Any(a => (a - p).sqrMagnitude < 2.5f)) continue;
                     bool estBuisson = (i % 2 == 0);
                     PoserSprite(nature, (estBuisson ? "Buisson_" : "Fleurs_") + i,
@@ -689,10 +751,10 @@ namespace CautionAnomaly.EditorTools
                 // -----------------------------------------------------------------
                 (string nom, string fichier, Vector2 pos)[] pnjs =
                 {
-                    ("PNJ_Marchande",  "pnj_marchande",  new Vector2( -9.2f,  4.8f)),
-                    ("PNJ_Sage",       "pnj_sage",       new Vector2(  1.2f, 11.4f)),
-                    ("PNJ_Herboriste", "pnj_herboriste", new Vector2( 10.6f,  5.3f)),
-                    ("PNJ_Forgeron",   "pnj_forgeron",   new Vector2( 13.6f, -5.2f)),
+                    ("PNJ_Marchande",  "pnj_marchande",  new Vector2(-12.2f,  3.9f)),
+                    ("PNJ_Sage",       "pnj_sage",       new Vector2(  1.2f, 12.6f)),
+                    ("PNJ_Herboriste", "pnj_herboriste", new Vector2( 13.5f,  4.0f)),
+                    ("PNJ_Forgeron",   "pnj_forgeron",   new Vector2( 14.6f, -5.6f)),
                     ("PNJ_Enfant",     "pnj_enfant",     new Vector2(  2.6f, -1.6f)),
                     ("PNJ_Chien",      "pnj_chien",      new Vector2(  3.7f, -2.0f)),
                 };
@@ -756,6 +818,98 @@ namespace CautionAnomaly.EditorTools
                 if (racine != null) Object.DestroyImmediate(racine);
                 throw;
             }
+        }
+
+        static void PoserRelief25D(Transform terrain)
+        {
+            string dir = DOSSIER_TUILES + "/Relief25D/";
+            Tile Charger(string nom)
+            {
+                var t = AssetDatabase.LoadAssetAtPath<Tile>(dir + nom + ".asset");
+                if (t == null) throw new InvalidOperationException("Tuile relief 2.5D manquante : " + dir + nom + ".asset");
+                return t;
+            }
+
+            var fCentre = Charger("Falaise_Centre");
+            var fGauche = Charger("Falaise_Gauche");
+            var fDroite = Charger("Falaise_Droite");
+            var fFlancG = Charger("Falaise_Flanc_G");
+            var fFlancD = Charger("Falaise_Flanc_D");
+            var mCentre = Charger("Muret_Centre");
+            var mGauche = Charger("Muret_Gauche");
+            var mDroite = Charger("Muret_Droite");
+            var mFlancG = Charger("Muret_Flanc_G");
+            var mFlancD = Charger("Muret_Flanc_D");
+            var eCentre = Charger("Escalier_Centre");
+            var eGauche = Charger("Escalier_Gauche");
+            var eDroite = Charger("Escalier_Droite");
+            var ombrePied = Charger("Ombre_Pied_Mur");
+
+            var mapOmbres = CreerTilemap(terrain, "Relief_Ombres_Pied", "Ombre_Sol", 0);
+            var mapEscaliers = CreerTilemap(terrain, "Relief_Escaliers", "Sol", 5);
+            var mapMurs = CreerTilemap(terrain, "Relief_Murs_Solides", "Mur", 0);
+            mapMurs.gameObject.layer = LayerMask.NameToLayer("Mur");
+            mapMurs.gameObject.AddComponent<TilemapCollider2D>();
+
+            int cx = Mathf.RoundToInt(CENTRE.x);
+            int cy = Mathf.RoundToInt(CENTRE.y);
+
+            void PoserMur(int rx, int ry, Tile t, bool avecOmbreSud = true)
+            {
+                mapMurs.SetTile(new Vector3Int(cx + rx, cy + ry, 0), t);
+                if (avecOmbreSud)
+                    mapOmbres.SetTile(new Vector3Int(cx + rx, cy + ry - 1, 0), ombrePied);
+            }
+
+            // 1. TERRASSE PLACE CENTRALE (Niveau +1) : muret sud aligné exactement sur rx = -8..+8 + grand escalier sud (5 tuiles)
+            for (int x = -8; x <= 8; x++)
+            {
+                if (x >= -2 && x <= 2)
+                {
+                    Tile esc = (x == -2) ? eGauche : (x == 2) ? eDroite : eCentre;
+                    mapEscaliers.SetTile(new Vector3Int(cx + x, cy - 6, 0), esc);
+                }
+                else
+                {
+                    Tile m = (x == -8 || x == 3) ? mGauche : (x == -3 || x == 8) ? mDroite : mCentre;
+                    PoserMur(x, -6, m, true);
+                }
+            }
+            // Parapets latéraux alignés exactement sur les pilastres d'angle (-8 et +8), ouvertures en y = 0..2
+            for (int y = -5; y <= 5; y++)
+            {
+                if (y >= 0 && y <= 2) continue;
+                PoserMur(-8, y, mFlancG, false);
+                PoserMur( 8, y, mFlancD, false);
+            }
+
+            // 2. PROMONTOIRE NORD DU SAGE (Niveau +2) : falaise moussue + pilastres pierre + grand escalier nord (3 tuiles)
+            for (int x = -10; x <= 10; x++)
+            {
+                if (x >= -1 && x <= 1)
+                {
+                    Tile esc = (x == -1) ? eGauche : (x == 1) ? eDroite : eCentre;
+                    mapEscaliers.SetTile(new Vector3Int(cx + x, cy + 10, 0), esc);
+                }
+                else if (x == -2) PoserMur(x, 10, mDroite, true);
+                else if (x ==  2) PoserMur(x, 10, mGauche, true);
+                else
+                {
+                    Tile f = (x == -10) ? fGauche : (x == 10) ? fDroite : fCentre;
+                    PoserMur(x, 10, f, true);
+                }
+            }
+            for (int y = 11; y <= 21; y++)
+            {
+                PoserMur(-10, y, fFlancG, false);
+                PoserMur( 10, y, fFlancD, false);
+            }
+
+            // 3. COLLINES D'HORIZON NORD-OUEST & NORD-EST (rejoignent proprement les flancs du promontoire à y = 21)
+            for (int x = -38; x <= -11; x++)
+                PoserMur(x, 21, x == -38 ? fGauche : fCentre, true);
+            for (int x = 11; x <= 38; x++)
+                PoserMur(x, 21, x == 38 ? fDroite : fCentre, true);
         }
 
         static void CreerParticulesAmbiance(Transform parent)
