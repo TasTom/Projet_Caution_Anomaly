@@ -46,10 +46,20 @@ STYLE_BASE = (
     "zero text, zero letters, zero numbers, zero watermark, zero UI."
 )
 
-VIEW_FRONT = (
+VIEW_BUILDING = (
     "Orthographic three-quarter top-down 2D RPG front view, straight horizontal front wall facing directly south "
     "toward the viewer, showing both the front facade and the angled roof seen from above. "
     "Strictly orthographic, NO isometric diamond rotation, NO perspective vanishing point."
+)
+
+VIEW_PROP = (
+    "Orthographic three-quarter top-down 2D RPG view facing directly south toward the viewer, seen slightly from above. "
+    "Strictly orthographic, NO isometric diamond rotation, NO buildings or walls behind it."
+)
+
+VIEW_CHAR = (
+    "Orthographic three-quarter top-down 2D RPG character sprite facing straight forward toward the viewer, full body visible from head to boots. "
+    "ONLY the single character standing alone, NO house, NO building, NO booth, NO background structure, NO props behind the character."
 )
 
 ISOLATION_MAGENTA = (
@@ -69,39 +79,41 @@ ISOLATION_CYAN = (
 # ---------------------------------------------------------------------------
 SOLS = {
     "sol_herbe": {
-        "seed": 4101,
+        "seed": 4111,
         "lot": "pilote",
         "prompt": (
-            "Seamless top-down 2D RPG grass meadow ground texture filling the entire 1024x1024 frame edge-to-edge. "
-            "Lush warm vibrant spring-green meadow grass in the pixel art style of Moonlighter (2018) and Sea of Stars, "
-            "handcrafted crisp pixel art blades in rich emerald, warm lime-green and soft olive-green clusters, "
-            "a few tiny delicate clover patches and occasional tiny cream-white and buttercup-yellow wildflowers, "
-            "completely even uniform lighting with no vignette, no borders, no roads, no stones, no shadows, "
-            "strictly flat orthographic top-down 90-degree overhead game tile texture, repeating tileable pattern. "
+            "Seamless top-down 2D RPG calm lush meadow grass ground tileset texture filling the entire 1024x1024 frame edge-to-edge. "
+            "Inspired by Moonlighter (2018) Rynoka village lawn: soft, low-contrast, peaceful warm spring meadow green base (#72A248 and #65943F) "
+            "with gentle broad pixel-art grass patches, sparse subtle darker sage tuft accents and only a few tiny delicate cream-white daisies. "
+            "Soft calm readable game background ground (NOT busy, NOT high-contrast, NO dark shadows, NO dark holes), "
+            "completely flat even uniform illumination with zero vignette, zero borders, zero roads, zero stones, "
+            "strictly 90-degree flat overhead 2D RPG ground texture, seamlessly repeating. "
             + STYLE_BASE
         ),
     },
     "sol_terre": {
-        "seed": 4102,
+        "seed": 4122,
         "lot": "sols",
         "prompt": (
-            "Seamless top-down 2D RPG packed warm sandy dirt village road texture filling the entire 1024x1024 frame edge-to-edge. "
-            "Warm ochre, golden-tan and soft biscuit-brown compacted earthen path in the pixel art style of Moonlighter (2018), "
-            "handcrafted crisp pixel clusters showing subtle packed earth ripples, tiny warm sand pebbles and faint earthy texture, "
-            "completely even uniform lighting with no vignette, no borders, no grass, no big rocks, no shadows, "
-            "strictly flat orthographic top-down 90-degree overhead game tile texture, repeating tileable pattern. "
+            "Seamless top-down 2D RPG pure packed warm sandy-ochre dirt ground surface filling the entire 1024x1024 frame edge-to-edge. "
+            "Inspired by Moonlighter (2018) Rynoka earthen ground: soft, low-contrast warm biscuit-tan, golden sand and light ochre earth (#CFAF7E and #C09C6A) "
+            "with gentle broad pixel-art earth patches and sparse tiny smooth sand pebbles only. "
+            "Completely open clean flat dirt texture (NOT noisy, NO sticks, NO wooden planks, NO wheel ruts, NO fences, NO walls, NO dark cracks, NO grass), "
+            "completely flat even uniform illumination with zero vignette, zero borders, "
+            "strictly 90-degree flat overhead 2D RPG ground texture, seamlessly repeating. "
             + STYLE_BASE
         ),
     },
     "sol_pave": {
-        "seed": 4103,
+        "seed": 4133,
         "lot": "sols",
         "prompt": (
-            "Seamless top-down 2D RPG warm cobblestone town square pavement texture filling the entire 1024x1024 frame edge-to-edge. "
-            "Hand-laid warm cream, soft sandstone beige and pale ochre rounded stone flagstones with subtle warm taupe-grey mortar lines "
-            "and tiny hints of soft moss in occasional crevices, in the pixel art style of Moonlighter (2018) Rynoka town plaza. "
-            "Completely even uniform lighting with no vignette, no borders, no large cracks, no shadows, "
-            "strictly flat orthographic top-down 90-degree overhead game tile texture, repeating tileable pattern. "
+            "Seamless top-down 2D RPG large medieval courtyard stone flagstones ground texture filling the entire 1024x1024 frame edge-to-edge. "
+            "Inspired by Moonlighter (2018) Rynoka central town plaza: LARGE chunky irregular square and broad rectangular hand-cut warm sandstone paving slabs "
+            "(only 4 to 5 big stone blocks across the width, broad generous flagstones, NOT tiny bricks, NOT thin horizontal brick courses). "
+            "Soft low-contrast warm cream, pale sandstone beige and light golden-taupe stones with gentle rounded beveled edges and subtle warm grey-brown mortar seams, "
+            "calm harmonious background values so characters stand out clearly, completely flat even uniform lighting with zero vignette and zero dark shadows, "
+            "strictly 90-degree flat overhead 2D RPG ground texture, seamlessly repeating. "
             + STYLE_BASE
         ),
     },
@@ -122,7 +134,7 @@ SPRITES = {
             "and a small stone chimney on the left, warm cream plaster walls with dark oak timber framing, "
             "a sturdy arched oak front door centered with a stone doorstep, warm glowing honey-amber mullioned windows with flower boxes, "
             "and a striped burgundy-red and cream canvas awning on the right shading a neat wooden shop counter displaying tiny colorful potions, apples and goods. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_BUILDING + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "maison_sage": {
@@ -138,7 +150,7 @@ SPRITES = {
             "a stout warm stone chimney, cream stucco walls with carved honey-oak timber beams and stone foundation, "
             "a welcoming double wooden entrance door centered at the bottom with stone steps, "
             "a small wooden upper balcony with flower pots, warm amber glowing windows, and a small hanging golden lantern by the door. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_BUILDING + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "herboristerie": {
@@ -154,7 +166,7 @@ SPRITES = {
             "and a crooked stone chimney, warm cream plaster walls with climbing green ivy and dark timber framing, "
             "an arched wooden front door in the center, warm glowing amber windows, "
             "and a forest-green canvas awning on the right over a tidy wooden workbench holding terracotta pots and dried herb bundles. "
-            + VIEW_FRONT + " " + ISOLATION_CYAN + " " + STYLE_BASE
+            + VIEW_BUILDING + " " + ISOLATION_CYAN + " " + STYLE_BASE
         ),
     },
     "forge_atelier": {
@@ -170,7 +182,7 @@ SPRITES = {
             "with a subtle warm orange forge glow visible inside a small stone hearth alcove under a timber lean-to awning on the right, "
             "warm stone and plaster facade with heavy timber beams, iron-banded wooden door, small anvil and weapon rack tucked neatly under the right lean-to, "
             "warm amber glowing workshop window. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_BUILDING + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "cottage_terracotta": {
@@ -185,7 +197,7 @@ SPRITES = {
             "Broad pitched roof of warm terracotta red-orange curved clay tiles with chunky readable tile rows "
             "and a modest stone chimney on the right, cream ochre plaster walls with warm oak timber framing and stone base, "
             "centered dark wood arched door with stone doorstep, two glowing honey-lit shuttered windows with wooden window boxes full of bright flowers. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_BUILDING + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "cottage_ocre": {
@@ -200,7 +212,7 @@ SPRITES = {
             "Pitched roof of warm golden-ochre and cinnamon-brown shingled tiles with a small wooden attic window in the front gable, "
             "warm sandstone masonry lower walls and cream upper plaster with wooden beams, "
             "a cozy wooden front door slightly left of center, warm glowing shuttered windows, green ivy trailing down one corner and small stone steps. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_BUILDING + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
 
@@ -217,7 +229,7 @@ SPRITES = {
             "Full rounded billowing canopy of rich golden amber, warm burnt orange, sunlit honey-yellow and deep russet-red foliage "
             "organized into distinct readable chunky pixel-art leaf lobes, with cool plum-brown shading on the lower right "
             "and a stout textured reddish-brown trunk with two gentle root flares at the bottom. "
-            + VIEW_FRONT + " " + ISOLATION_CYAN + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_CYAN + " " + STYLE_BASE
         ),
     },
     "arbre_chene": {
@@ -232,7 +244,7 @@ SPRITES = {
             "Full rounded billowing canopy of vibrant warm leaf-green, sunlit yellow-green highlights on upper-left, "
             "rich forest emerald midtones and deep cool blue-green shadows on the lower right, "
             "organized into distinct readable chunky pixel-art foliage clusters, with a stout warm-brown bark trunk and gentle roots. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "arbre_fruitier": {
@@ -245,7 +257,7 @@ SPRITES = {
         "prompt": (
             "A charming medium-sized village orchard tree with rounded lush warm-green canopy dotted with small sunny golden-peach blossoms "
             "and tiny ripe red apples, organized into clean chunky pixel-art foliage lobes, slender warm wooden trunk with root flare. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "buisson_fleuri": {
@@ -258,7 +270,7 @@ SPRITES = {
         "prompt": (
             "A cute compact rounded leafy green village shrub dotted with tiny warm yellow and cream wildflowers, "
             "clean chunky pixel-art leaf clusters, warm sunlight upper left, cool shadow underneath. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "massif_fleurs": {
@@ -271,7 +283,7 @@ SPRITES = {
         "prompt": (
             "A lush low garden flowerbed cluster of bright marigolds, cream daisies, sky-blue blossoms and soft green leaves "
             "in crisp Moonlighter-style HD pixel art, rounded natural silhouette. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
 
@@ -288,7 +300,7 @@ SPRITES = {
             "Round circular masonry base built of warm beige and golden-grey cut stone blocks filled with shimmering turquoise water, "
             "two stout oak timber posts supporting a cute pitched wooden shingle roof in slate-blue and warm wood, "
             "a rope windlass with a wooden bucket hanging neatly above the rim, intact and well-kept (NOT ruined). "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "panneau_quetes": {
@@ -301,7 +313,7 @@ SPRITES = {
         "prompt": (
             "A cozy medieval wooden village notice board with two stout timber posts and a small pitched shingled canopy roof on top, "
             "several pinned cream parchment papers and colorful little notices (abstract pixel marks, NO readable text) on the wooden board. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "etal_marche": {
@@ -314,7 +326,7 @@ SPRITES = {
         "prompt": (
             "A cozy medieval village market stall with wooden posts, a striped terracotta-red and cream fabric canopy awning, "
             "and a wooden counter displaying woven baskets of fresh apples, bread loaves, colorful herbs and small pottery jars. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "charrette_bois": {
@@ -327,7 +339,7 @@ SPRITES = {
         "prompt": (
             "A sturdy rustic medieval wooden merchant handcart with spoked iron-rimmed wheels and twin front handles, "
             "neatly loaded with woven burlap grain sacks, a wooden crate and golden straw bundles. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "lanterne_rue": {
@@ -340,7 +352,7 @@ SPRITES = {
         "prompt": (
             "A charming medieval village streetlamp post made of dark timber and curved wrought iron bracket on a small stone base, "
             "holding a hanging hexagonal iron lantern glowing warmly with golden honey-amber light. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "banc_bois": {
@@ -353,7 +365,7 @@ SPRITES = {
         "prompt": (
             "A cozy medieval village park bench facing directly south, warm honey-oak wooden planks seat and backrest "
             "resting on carved warm stone end supports. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "tonneaux_caisses": {
@@ -366,7 +378,7 @@ SPRITES = {
         "prompt": (
             "A tidy small cluster of medieval merchant supplies: one sturdy iron-banded oak barrel, one wooden shipping crate "
             "and a small terracotta ceramic amphora nestled together. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "tas_buches": {
@@ -379,7 +391,7 @@ SPRITES = {
         "prompt": (
             "A neatly stacked medieval pile of split firewood oak logs with visible light cream cut wood ends and warm brown bark, "
             "and a small woodcutter hatchet resting beside it. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "cloture_bois": {
@@ -392,7 +404,7 @@ SPRITES = {
         "prompt": (
             "A horizontal section of low rustic medieval wooden garden picket fence with three sturdy rounded oak posts "
             "and two horizontal wooden rails, warm weathered honey-brown timber, tiny bit of vine on one post. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "arche_entree": {
@@ -406,7 +418,7 @@ SPRITES = {
             "A welcoming open medieval wooden village entrance archway spanning wide over a path, "
             "two low warm stone pillars supporting heavy oak timber posts and a curved shingle-roofed wooden arch beam overhead, "
             "trailing green ivy and two warm glowing hanging lanterns on the sides, completely open walkable space in the middle, NO wall, NO gate. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_PROP + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
 
@@ -415,83 +427,83 @@ SPRITES = {
         "subdir": "PNJ",
         "size": (128, 160),
         "chroma": "magenta",
-        "seed": 4501,
+        "seed": 4511,
         "lot": "pilote",
         "quant_colors": 64,
         "prompt": (
             "A charming full-body top-down 2D pixel art RPG villager character sprite inspired by Moonlighter (2018), facing front toward the camera. "
             "Friendly young woman shopkeeper with long dark chestnut hair, warm cream blouse, burgundy-red merchant apron and brown boots, "
             "standing idle in a welcoming pose, expressive chibi-heroic RPG proportions (head about 1/3 of height). "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_CHAR + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "pnj_forgeron": {
         "subdir": "PNJ",
         "size": (128, 160),
         "chroma": "magenta",
-        "seed": 4502,
+        "seed": 4512,
         "lot": "pnj",
         "quant_colors": 64,
         "prompt": (
             "A charming full-body top-down 2D pixel art RPG villager character sprite inspired by Moonlighter (2018), facing front toward the camera. "
             "Stout bearded village blacksmith and miner wearing a wide-brimmed leather hat, dark work tunic, thick brown leather forge apron and sturdy boots, "
             "standing idle with hands on hips, expressive heroic-chibi RPG proportions. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_CHAR + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "pnj_herboriste": {
         "subdir": "PNJ",
         "size": (128, 160),
         "chroma": "cyan",
-        "seed": 4503,
+        "seed": 4513,
         "lot": "pnj",
         "quant_colors": 64,
         "prompt": (
             "A charming full-body top-down 2D pixel art RPG villager character sprite inspired by Moonlighter (2018), facing front toward the camera. "
             "Kind village herbalist woman wearing a soft forest-green hooded shawl, plum-violet skirt, woven herb satchel at her hip and leather shoes, "
             "standing idle peacefully, expressive heroic-chibi RPG proportions. "
-            + VIEW_FRONT + " " + ISOLATION_CYAN + " " + STYLE_BASE
+            + VIEW_CHAR + " " + ISOLATION_CYAN + " " + STYLE_BASE
         ),
     },
     "pnj_sage": {
         "subdir": "PNJ",
         "size": (128, 160),
         "chroma": "magenta",
-        "seed": 4504,
+        "seed": 4514,
         "lot": "pnj",
         "quant_colors": 64,
         "prompt": (
             "A charming full-body top-down 2D pixel art RPG villager character sprite inspired by Moonlighter (2018), facing front toward the camera. "
             "Wise elderly village sage with a long white beard, warm ochre-and-teal scholar robe with brass clasp and a carved wooden walking staff in one hand, "
             "standing idle calmly, expressive heroic-chibi RPG proportions. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_CHAR + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "pnj_enfant": {
         "subdir": "PNJ",
         "size": (112, 144),
         "chroma": "magenta",
-        "seed": 4505,
+        "seed": 4515,
         "lot": "pnj",
         "quant_colors": 56,
         "prompt": (
             "A charming full-body top-down 2D pixel art RPG villager character sprite inspired by Moonlighter (2018), facing front toward the camera. "
             "Cheerful young village child with messy brown hair, warm mustard-yellow tunic, short brown trousers and little boots, "
             "standing idle curiously, cute heroic-chibi RPG proportions. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_CHAR + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
     "pnj_chien": {
         "subdir": "PNJ",
         "size": (112, 112),
         "chroma": "magenta",
-        "seed": 4506,
+        "seed": 4516,
         "lot": "pnj",
         "quant_colors": 48,
         "prompt": (
             "A cute full-body top-down 2D pixel art RPG village dog sprite inspired by Moonlighter (2018), facing front toward the camera. "
             "Friendly fluffy brown-and-cream sheepdog/beagle sitting happily with a small red bandana around its neck, wagging tail, crisp pixel clusters. "
-            + VIEW_FRONT + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
+            + VIEW_CHAR + " " + ISOLATION_MAGENTA + " " + STYLE_BASE
         ),
     },
 }
@@ -533,26 +545,22 @@ def generer_brut(client, nom, prompt, seed, largeur=1024, hauteur=1024, forcer=F
 # ---------------------------------------------------------------------------
 def rendre_seamless(img_rgb):
     """
-    Rend une image carrée 100% raccordable (wrap) sur X et Y sans ligne visible :
-    recadrage central 88% (évite tout vignettage), puis fusion pondérée en cosinus
-    avec la version décalée de moitié (half-shift diamond blend).
+    Rend une image carrée 100% raccordable (wrap) sur X et Y sans ligne ni gradient visible :
+    1. Recadrage central 88% (évite le vignettage).
+    2. Homogénéisation basse fréquence (supprime les bandes d'éclairage macro qui créent un damier).
+    3. Synthèse seamless en 2 passes orthogonales (recouvrement cosinus).
     """
     w, h = img_rgb.size
     m = int(w * 0.06)
     crop = img_rgb.crop((m, m, w - m, h - m)).resize((512, 512), Image.Resampling.LANCZOS)
+    # Homogénéisation de luminosité/teinte basse fréquence
+    blur = crop.filter(ImageFilter.GaussianBlur(radius=64))
     a = np.asarray(crop, dtype=np.float32)
-    b = np.roll(np.roll(a, 256, axis=0), 256, axis=1)
-
-    # Masque en losange doux : 1 au centre (garde 'a'), 0 aux bords (prend 'b' dont le centre est continu)
-    yy, xx = np.mgrid[0:512, 0:512].astype(np.float32)
-    wx = 0.5 - 0.5 * np.cos(2.0 * math.pi * xx / 512.0)
-    wy = 0.5 - 0.5 * np.cos(2.0 * math.pi * yy / 512.0)
-    # Poids combiné normalisé entre a (fort au centre) et b (fort aux bords)
-    wa = (wx * wy) ** 1.25
-    wb = ((1.0 - wx) * (1.0 - wy)) ** 1.25
-    # Sur les arêtes (ex. x=0, y=256), wa=0 et wb=0 -> ajouter un lissage sur les bandes latérales
-    # Méthode 2 passes orthogonales 100% continue : d'abord X, puis Y !
-    return _seamless_2passes(a)
+    b = np.asarray(blur, dtype=np.float32)
+    mean_rgb = np.mean(a, axis=(0, 1), keepdims=True)
+    # Retire 85% de la dérive macro tout en préservant intact le micro-détail pixel-art
+    a_flat = np.clip(a - 0.85 * (b - mean_rgb), 0.0, 255.0)
+    return _seamless_2passes(a_flat)
 
 
 def _seamless_2passes(a):
@@ -631,20 +639,35 @@ def preparer_sol(raw_path, nom):
     return sheet_256
 
 
+# Les 47 masques canoniques d'auto-tiling "blob" 8 voisins :
+# bits cardinaux N=1, E=2, S=4, O=8 ; coins diagonaux actifs uniquement si les deux
+# cardinaux adjacents le sont : NE=16 (si N&E), SE=32 (si S&E), SO=64 (si S&O), NO=128 (si N&O).
+MASQUES_BLOB_47 = sorted({
+    (c | (16 if ((c & 3) == 3 and (d & 1)) else 0)
+       | (32 if ((c & 6) == 6 and (d & 2)) else 0)
+       | (64 if ((c & 12) == 12 and (d & 4)) else 0)
+       | (128 if ((c & 9) == 9 and (d & 8)) else 0))
+    for c in range(16) for d in range(16)
+})
+
+
 def generer_bordures_autotile(sheet_dessus, nom_prefix, style_bord="terre", graine=101):
     """
-    Génère un jeu complet de 16 tuiles 128x128 d'auto-tiling cardinal (masque bits N=1, E=2, S=4, O=8)
-    pour Unity RuleTile : bords organiques en clusters pixel-art 4x4 (pas de ligne droite artificielle,
-    pas de flou alpha), avec liseré d'ombre portée/bordure cohérente façon Moonlighter.
+    Génère un jeu complet de 47 tuiles 128x128 d'auto-tiling 'blob' 8 voisins (cardinaux + coins
+    intérieurs arrondis) pour Unity TuileAutoVillage : bords organiques en clusters pixel-art 4x4,
+    zéro dent en escalier sur les chemins diagonaux, liseré de finition cohérent façon Moonlighter.
     """
     out_dir = os.path.join(OUT_ROOT, "Sol", nom_prefix)
     os.makedirs(out_dir, exist_ok=True)
+    # Nettoie les anciennes tuiles 16-masques si présentes
+    for f in os.listdir(out_dir):
+        if f.endswith(".png"):
+            os.remove(os.path.join(out_dir, f))
+
     base_tile = np.asarray(sheet_dessus.crop((0, 0, 128, 128)), dtype=np.float32)
 
-    # Bruit déterministe à l'échelle de clusters pixel-art (blocs de 4px sur 128 -> 32x32 cellules)
     rng = np.random.default_rng(graine)
     coarse = rng.uniform(-1.0, 1.0, (32, 32)).astype(np.float32)
-    # Lissage léger du bruit en 32x32 pour des ondulations organiques
     c_smooth = (
         coarse * 0.4
         + np.roll(coarse, 1, 0) * 0.15
@@ -652,84 +675,95 @@ def generer_bordures_autotile(sheet_dessus, nom_prefix, style_bord="terre", grai
         + np.roll(coarse, 1, 1) * 0.15
         + np.roll(coarse, -1, 1) * 0.15
     )
-    # Répéter en blocs de 4x4 pixels (clusters pixel art nets)
     noise_px = np.repeat(np.repeat(c_smooth, 4, axis=0), 4, axis=1)
-    # Second niveau de micro-clusters 2x2
     micro = rng.uniform(-1.0, 1.0, (64, 64)).astype(np.float32)
     micro_px = np.repeat(np.repeat(micro, 2, axis=0), 2, axis=1)
-    perturb = noise_px * 7.5 + micro_px * 2.5
+    perturb = noise_px * 6.5 + micro_px * 2.2
 
     yy, xx = np.mgrid[0:128, 0:128].astype(np.float32)
 
-    # Couleur de liseré (bordure de pierre chaude pour pavé, ombre terre/herbe douce pour terre)
     if style_bord == "pave":
-        edge_tint = np.array([118.0, 102.0, 84.0], dtype=np.float32)
-        hi_tint = np.array([222.0, 208.0, 182.0], dtype=np.float32)
+        edge_tint = np.array([122.0, 106.0, 86.0], dtype=np.float32)
+        hi_tint = np.array([228.0, 214.0, 188.0], dtype=np.float32)
         inset = 10.0
     else:
-        edge_tint = np.array([128.0, 100.0, 68.0], dtype=np.float32)
-        hi_tint = np.array([204.0, 174.0, 126.0], dtype=np.float32)
+        edge_tint = np.array([134.0, 106.0, 72.0], dtype=np.float32)
+        hi_tint = np.array([210.0, 180.0, 132.0], dtype=np.float32)
         inset = 12.0
 
-    for mask in range(16):
+    r_out = 26.0
+    r_in = inset + 4.0  # encoche douce sur un coin intérieur manquant
+
+    for mask in MASQUES_BLOB_47:
         has_n = bool(mask & 1)
         has_e = bool(mask & 2)
         has_s = bool(mask & 4)
         has_w = bool(mask & 8)
+        has_ne = bool(mask & 16)
+        has_se = bool(mask & 32)
+        has_sw = bool(mask & 64)
+        has_nw = bool(mask & 128)
 
-        # Distance signée positive = à l'intérieur de la tuile visible
-        # Si un côté est connecté au même terrain, le bord s'étend jusqu'au bord de la tuile (sans marge)
         d_n = np.full((128, 128), 999.0, dtype=np.float32) if has_n else (yy - inset)
         d_s = np.full((128, 128), 999.0, dtype=np.float32) if has_s else ((127.0 - yy) - inset)
         d_w = np.full((128, 128), 999.0, dtype=np.float32) if has_w else (xx - inset)
         d_e = np.full((128, 128), 999.0, dtype=np.float32) if has_e else ((127.0 - xx) - inset)
 
-        # Arrondi organique des coins extérieurs quand 2 côtés adjacents sont ouverts
         dist = np.minimum(np.minimum(d_n, d_s), np.minimum(d_w, d_e))
-        r = 22.0
+
+        # Arrondi des coins extérieurs (2 cardinaux adjacents absents)
         for cond, cx, cy in [
-            ((not has_n) and (not has_w), inset + r, inset + r),
-            ((not has_n) and (not has_e), 127.0 - inset - r, inset + r),
-            ((not has_s) and (not has_w), inset + r, 127.0 - inset - r),
-            ((not has_s) and (not has_e), 127.0 - inset - r, 127.0 - inset - r),
+            ((not has_n) and (not has_w), inset + r_out, inset + r_out),
+            ((not has_n) and (not has_e), 127.0 - inset - r_out, inset + r_out),
+            ((not has_s) and (not has_w), inset + r_out, 127.0 - inset - r_out),
+            ((not has_s) and (not has_e), 127.0 - inset - r_out, 127.0 - inset - r_out),
         ]:
             if cond:
-                # Dans le quadrant du coin, remplacer par un arc arrondi
                 qx = (xx < cx) if cx < 64 else (xx > cx)
                 qy = (yy < cy) if cy < 64 else (yy > cy)
-                in_q = qx & qy
-                circ = r - np.hypot(xx - cx, yy - cy)
-                dist = np.where(in_q, circ, dist)
+                circ = r_out - np.hypot(xx - cx, yy - cy)
+                dist = np.where(qx & qy, circ, dist)
 
-        # Perturbation organique sur les bords ouverts uniquement (pour ne jamais casser la continuité des côtés connectés)
-        open_dist = dist + perturb * np.clip(1.0 - np.maximum(dist, 0.0) / 28.0, 0.0, 1.0)
-        # Sur les côtés connectés, forcer plein opaque jusqu'au bord exact
+        # Encoche douce sur les coins intérieurs (2 cardinaux adjacents présents, diagonale absente)
+        for cond, cx, cy in [
+            (has_n and has_e and (not has_ne), 127.0, 0.0),
+            (has_s and has_e and (not has_se), 127.0, 127.0),
+            (has_s and has_w and (not has_sw), 0.0, 127.0),
+            (has_n and has_w and (not has_nw), 0.0, 0.0),
+        ]:
+            if cond:
+                d_corner = np.hypot(xx - cx, yy - cy) - r_in
+                dist = np.minimum(dist, d_corner)
+
+        # Amortissement de la perturbation près des côtés connectés (hors coins intérieurs ouverts)
+        damp = np.ones((128, 128), dtype=np.float32)
         if has_n:
-            open_dist = np.where(yy < 4, np.maximum(open_dist, 10.0), open_dist)
+            damp *= np.clip(yy / 10.0, 0.0, 1.0)
         if has_s:
-            open_dist = np.where(yy >= 124, np.maximum(open_dist, 10.0), open_dist)
+            damp *= np.clip((127.0 - yy) / 10.0, 0.0, 1.0)
         if has_w:
-            open_dist = np.where(xx < 4, np.maximum(open_dist, 10.0), open_dist)
+            damp *= np.clip(xx / 10.0, 0.0, 1.0)
         if has_e:
-            open_dist = np.where(xx >= 124, np.maximum(open_dist, 10.0), open_dist)
+            damp *= np.clip((127.0 - xx) / 10.0, 0.0, 1.0)
+
+        open_dist = dist + perturb * damp * np.clip(1.0 - np.maximum(dist, 0.0) / 28.0, 0.0, 1.0)
 
         alpha = np.where(open_dist >= 0.0, 255, 0).astype(np.uint8)
         rgb = base_tile.copy()
 
-        # Liseré pixel-art de finition : 2-4 px sombre sur le rebord extérieur + léger biseau clair juste dedans
         outer_rim = (open_dist >= 0.0) & (open_dist < 3.2)
         inner_hi = (open_dist >= 3.2) & (open_dist < 6.8)
         if style_bord == "pave":
-            rgb = np.where(outer_rim[..., None], rgb * 0.45 + edge_tint * 0.55, rgb)
-            rgb = np.where(inner_hi[..., None], rgb * 0.72 + hi_tint * 0.28, rgb)
+            rgb = np.where(outer_rim[..., None], rgb * 0.48 + edge_tint * 0.52, rgb)
+            rgb = np.where(inner_hi[..., None], rgb * 0.76 + hi_tint * 0.24, rgb)
         else:
-            rgb = np.where(outer_rim[..., None], rgb * 0.62 + edge_tint * 0.38, rgb)
+            rgb = np.where(outer_rim[..., None], rgb * 0.65 + edge_tint * 0.35, rgb)
             rgb = np.where(inner_hi[..., None], rgb * 0.88 + hi_tint * 0.12, rgb)
 
         rgba = np.dstack([np.clip(rgb, 0, 255).astype(np.uint8), alpha])
-        Image.fromarray(rgba, "RGBA").save(os.path.join(out_dir, f"{nom_prefix}_{mask:02d}.png"))
+        Image.fromarray(rgba, "RGBA").save(os.path.join(out_dir, f"{nom_prefix}_{mask:03d}.png"))
 
-    print(f"[autotile] {nom_prefix} -> 16 tuiles 128x128 dans {out_dir}")
+    print(f"[autotile] {nom_prefix} -> {len(MASQUES_BLOB_47)} tuiles blob 128x128 dans {out_dir}")
 
 
 # ---------------------------------------------------------------------------
@@ -790,8 +824,7 @@ def detourage_chroma(img_rgb, chroma="magenta"):
                 q.append((ny, nx))
 
     # Retirer aussi les poches de fond enfermées évidentes (ex. sous l'arche d'entrée ou entre les jambes/roues)
-    # uniquement si leur score chroma est très élevé (impossible dans l'objet lui-même)
-    strong_chroma = (chroma_score > 110.0) & (dist < 95.0)
+    strong_chroma = (chroma_score > 75.0) & (dist < 115.0)
     bg_mask |= strong_chroma
 
     # Dilatation douce d'1 px pour éliminer la frange d'antialiasing haute-res avant réduction

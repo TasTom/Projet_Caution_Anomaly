@@ -155,3 +155,6 @@ InitTestScene*.unity*
 /.vscode/
 /.idea/
 /.vs/
+
+# Sorties brutes 1024x1024 de FLUX 3 Klein (intermédiaires régénérables)
+/Tools/comfyui/bruts_village_128/

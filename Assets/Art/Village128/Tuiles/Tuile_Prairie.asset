@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13acce24614dbc843b4db3c3ac4c34fa, type: 3}
+  m_Name: Tuile_Prairie
+  m_EditorClassIdentifier: Assembly-CSharp::TuilePrairieVillage
+  quarts:
+  - {fileID: 21300000, guid: 900ef785a9d274341a7bfae37026d2c4, type: 3}
+  - {fileID: 21300000, guid: 8547729a2c774f542b719a519d4044f5, type: 3}
+  - {fileID: 21300000, guid: ab512221c5ac8984291006a0f87b832f, type: 3}
+  - {fileID: 21300000, guid: 3ac8187ecb0037c40973eddc070f6edd, type: 3}
