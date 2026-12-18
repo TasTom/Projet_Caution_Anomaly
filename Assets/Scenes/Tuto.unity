@@ -4021,7 +4021,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.988, g: 0.965, b: 0.925, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4029,7 +4029,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 44
     m_FontStyle: 0
     m_BestFit: 0
@@ -4039,9 +4039,9 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: MAIN MENU
+  m_Text: MENU PRINCIPAL
 --- !u!222 &11429363
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -14726,8 +14726,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -16863,14 +16863,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.11, g: 0.08, b: 0.07, a: 0.94}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3356863632904230308, guid: 6bf326a86d027ce4ebf83ebf26fc8234, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b1023ffdbe8aa034f925e51312f22b31, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -47782,10 +47782,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.88, g: 0.88, b: 0.88, a: 1}
-    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_PressedColor: {r: 0.62, g: 0.62, b: 0.62, a: 1}
-    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 0.22, g: 0.16, b: 0.12, a: 1}
+    m_HighlightedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
+    m_PressedColor: {r: 0.15, g: 0.1, b: 0.08, a: 1}
+    m_SelectedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
     m_DisabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.08
@@ -47837,7 +47837,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8554799091557037772, guid: 6bf326a86d027ce4ebf83ebf26fc8234, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7718da37f92156e4b9d3dc23bc00d976, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -65947,7 +65947,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.988, g: 0.965, b: 0.925, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -65955,7 +65955,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -65965,7 +65965,7 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
 --- !u!222 &182207971
@@ -70505,7 +70505,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.988, g: 0.965, b: 0.925, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -70513,7 +70513,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 80
     m_FontStyle: 0
     m_BestFit: 0
@@ -70523,9 +70523,9 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: GAME PAUSED
+  m_Text: PAUSE
 --- !u!222 &194885178
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -88998,7 +88998,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.988, g: 0.965, b: 0.925, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -89006,7 +89006,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 44
     m_FontStyle: 0
     m_BestFit: 0
@@ -89016,9 +89016,9 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: RESUME
+  m_Text: REPRENDRE
 --- !u!222 &243943555
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -109348,8 +109348,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -131740,8 +131740,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -158370,8 +158370,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0.8}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.4722, y: 0.0258}
-    oldSize: {x: 2.390625, y: 2.1171875}
+    pivot: {x: 0.4536, y: 0.0215}
+    oldSize: {x: 2.03125, y: 2.0859375}
     newSize: {x: 2.390625, y: 2.1171875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -178803,8 +178803,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.7917, y: 0.1014}
+    oldSize: {x: 0.75, y: 0.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -189782,8 +189782,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.7917, y: 0.1014}
+    oldSize: {x: 0.75, y: 0.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -205585,8 +205585,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4847, y: 0.047}
+    oldSize: {x: 0.71875, y: 1.203125}
     newSize: {x: 1.28, y: 1.28}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -210284,14 +210284,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.11, g: 0.08, b: 0.07, a: 0.94}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3356863632904230308, guid: 6bf326a86d027ce4ebf83ebf26fc8234, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b1023ffdbe8aa034f925e51312f22b31, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -223851,14 +223851,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.11, g: 0.08, b: 0.07, a: 0.94}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3356863632904230308, guid: 6bf326a86d027ce4ebf83ebf26fc8234, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b1023ffdbe8aa034f925e51312f22b31, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -239701,10 +239701,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.88, g: 0.88, b: 0.88, a: 1}
-    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_PressedColor: {r: 0.62, g: 0.62, b: 0.62, a: 1}
-    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 0.22, g: 0.16, b: 0.12, a: 1}
+    m_HighlightedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
+    m_PressedColor: {r: 0.15, g: 0.1, b: 0.08, a: 1}
+    m_SelectedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
     m_DisabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.08
@@ -239756,7 +239756,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8554799091557037772, guid: 6bf326a86d027ce4ebf83ebf26fc8234, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7718da37f92156e4b9d3dc23bc00d976, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -241572,7 +241572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.988, g: 0.965, b: 0.925, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -241580,7 +241580,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 44
     m_FontStyle: 0
     m_BestFit: 0
@@ -241590,9 +241590,9 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Retry
+  m_Text: RECOMMENCER
 --- !u!222 &649459955
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -267589,8 +267589,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -281776,8 +281776,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -293445,8 +293445,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -303028,8 +303028,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -320112,7 +320112,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.988, g: 0.965, b: 0.925, a: 1}
+  m_Color: {r: 0.95, g: 0.36, b: 0.36, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -320120,7 +320120,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 70
     m_FontStyle: 0
     m_BestFit: 0
@@ -320132,7 +320132,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: GAME OVER
+  m_Text: VOUS ETES TOMBE
 --- !u!222 &860792131
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -321708,7 +321708,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.988, g: 0.965, b: 0.925, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -321716,7 +321716,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 40
     m_FontStyle: 0
     m_BestFit: 0
@@ -321726,9 +321726,9 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: MAIN MENU
+  m_Text: MENU PRINCIPAL
 --- !u!222 &864423580
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -323984,8 +323984,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -324816,8 +324816,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.7917, y: 0.1014}
+    oldSize: {x: 0.75, y: 0.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -343490,7 +343490,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.988, g: 0.965, b: 0.925, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -343498,7 +343498,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 44
     m_FontStyle: 0
     m_BestFit: 0
@@ -343508,9 +343508,9 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: QUIT
+  m_Text: QUITTER
 --- !u!222 &928755979
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -364756,8 +364756,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.5053, y: 0.0236}
+    oldSize: {x: 2.21875, y: 2.0390625}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -369572,8 +369572,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -370089,10 +370089,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.88, g: 0.88, b: 0.88, a: 1}
-    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_PressedColor: {r: 0.62, g: 0.62, b: 0.62, a: 1}
-    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 0.22, g: 0.16, b: 0.12, a: 1}
+    m_HighlightedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
+    m_PressedColor: {r: 0.15, g: 0.1, b: 0.08, a: 1}
+    m_SelectedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
     m_DisabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.08
@@ -370144,7 +370144,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8554799091557037772, guid: 6bf326a86d027ce4ebf83ebf26fc8234, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7718da37f92156e4b9d3dc23bc00d976, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -680503,8 +680503,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -694457,7 +694457,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.988, g: 0.965, b: 0.925, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -694465,7 +694465,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -739130,7 +739130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.988, g: 0.965, b: 0.925, a: 0}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -739138,7 +739138,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 54
     m_FontStyle: 0
     m_BestFit: 0
@@ -744403,10 +744403,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.88, g: 0.88, b: 0.88, a: 1}
-    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_PressedColor: {r: 0.62, g: 0.62, b: 0.62, a: 1}
-    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 0.22, g: 0.16, b: 0.12, a: 1}
+    m_HighlightedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
+    m_PressedColor: {r: 0.15, g: 0.1, b: 0.08, a: 1}
+    m_SelectedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
     m_DisabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.08
@@ -744458,7 +744458,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8554799091557037772, guid: 6bf326a86d027ce4ebf83ebf26fc8234, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7718da37f92156e4b9d3dc23bc00d976, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -745009,8 +745009,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.7917, y: 0.1014}
+    oldSize: {x: 0.75, y: 0.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -749679,8 +749679,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.7917, y: 0.1014}
+    oldSize: {x: 0.75, y: 0.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -758864,10 +758864,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.88, g: 0.88, b: 0.88, a: 1}
-    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_PressedColor: {r: 0.62, g: 0.62, b: 0.62, a: 1}
-    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 0.22, g: 0.16, b: 0.12, a: 1}
+    m_HighlightedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
+    m_PressedColor: {r: 0.15, g: 0.1, b: 0.08, a: 1}
+    m_SelectedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
     m_DisabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.08
@@ -758919,7 +758919,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8554799091557037772, guid: 6bf326a86d027ce4ebf83ebf26fc8234, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7718da37f92156e4b9d3dc23bc00d976, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -823442,7 +823442,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -823450,7 +823450,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 20
     m_FontStyle: 0
     m_BestFit: 0
@@ -823460,7 +823460,7 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 100 / 100
 --- !u!1001 &1452837815
@@ -831263,7 +831263,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.604, g: 0.075, b: 0.459, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -831271,7 +831271,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 32
     m_FontStyle: 0
     m_BestFit: 0
@@ -831281,7 +831281,7 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
 --- !u!222 &1469460841
@@ -841414,8 +841414,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4875, y: 0.0207}
+    oldSize: {x: 1.5859375, y: 2.203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -853072,8 +853072,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -864910,8 +864910,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.7917, y: 0.1014}
+    oldSize: {x: 0.75, y: 0.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -869808,8 +869808,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.7917, y: 0.1014}
+    oldSize: {x: 0.75, y: 0.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -885333,8 +885333,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -897747,7 +897747,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.988, g: 0.965, b: 0.925, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -897755,7 +897755,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 40
     m_FontStyle: 0
     m_BestFit: 0
@@ -897765,9 +897765,9 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: RESUME
+  m_Text: REPRENDRE
 --- !u!222 &1629986682
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -962059,10 +962059,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.88, g: 0.88, b: 0.88, a: 1}
-    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_PressedColor: {r: 0.62, g: 0.62, b: 0.62, a: 1}
-    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 0.22, g: 0.16, b: 0.12, a: 1}
+    m_HighlightedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
+    m_PressedColor: {r: 0.15, g: 0.1, b: 0.08, a: 1}
+    m_SelectedColor: {r: 0.34, g: 0.24, b: 0.16, a: 1}
     m_DisabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.08
@@ -962114,7 +962114,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8554799091557037772, guid: 6bf326a86d027ce4ebf83ebf26fc8234, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7718da37f92156e4b9d3dc23bc00d976, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -985512,8 +985512,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.7917, y: 0.1014}
+    oldSize: {x: 0.75, y: 0.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -1016011,7 +1016011,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.604, g: 0.075, b: 0.459, a: 1}
+  m_Color: {r: 0.98, g: 0.94, b: 0.85, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1016019,7 +1016019,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 652f7165b7c30ab46af6c4aad90a639b, type: 2}
+    m_Font: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
     m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
@@ -1016029,7 +1016029,7 @@ MonoBehaviour:
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
 --- !u!222 &1931001750
@@ -1023311,8 +1023311,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -1195811,8 +1195811,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.4572, y: 0.0368}
+    oldSize: {x: 0.8828125, y: 0.8203125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -1210849,6 +1210849,22 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 268657744761065597, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 2694fe346c5e09b408194c2dfcbc5fdb, type: 3}
+    - target: {fileID: 268657744761065597, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: m_Color.b
+      value: 0.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 268657744761065597, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: m_Color.g
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 268657744761065597, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: m_Color.r
+      value: 0.16
+      objectReference: {fileID: 0}
     - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: pdvText
       value: 
@@ -1210861,17 +1210877,73 @@ PrefabInstance:
       propertyPath: playerHealth
       value: 
       objectReference: {fileID: 552832805}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.ctime0
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.ctime1
+      value: 29491
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.key0.b
+      value: 0.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.key0.g
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.key0.r
+      value: 0.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.key1.b
+      value: 0.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.key1.g
+      value: 0.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.key1.r
+      value: 0.92
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.key2.b
+      value: 0.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.key2.g
+      value: 0.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.key2.r
+      value: 0.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249240013403950132, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: gradient.m_Mode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4027028582686104642, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.b
-      value: 0.925
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 4027028582686104642, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.g
-      value: 0.965
+      value: 0.94
       objectReference: {fileID: 0}
     - target: {fileID: 4027028582686104642, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.r
-      value: 0.988
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 4027028582686104642, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
+    - target: {fileID: 4027028582686104642, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: m_FontData.m_VerticalOverflow
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4060937354673554258, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Pivot.x
@@ -1210955,15 +1211027,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4315848842713064183, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.b
-      value: 0.925
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 4315848842713064183, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.g
-      value: 0.965
+      value: 0.94
       objectReference: {fileID: 0}
     - target: {fileID: 4315848842713064183, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.r
-      value: 0.988
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 4315848842713064183, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: c9f6d0e7bc8541498c9a4799ba184ede, type: 3}
+    - target: {fileID: 4315848842713064183, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: m_FontData.m_VerticalOverflow
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4561363594799898837, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Name
@@ -1210971,20 +1211051,32 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6201939052320326047, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.b
-      value: 0.95
+      value: 0.24
       objectReference: {fileID: 0}
     - target: {fileID: 6201939052320326047, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.g
-      value: 0.9
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 6201939052320326047, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.r
-      value: 0.45
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 6460387601874968984, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: ebe09f4a5655764478eb1eaf871ee9ab, type: 3}
+      objectReference: {fileID: 21300000, guid: 2694fe346c5e09b408194c2dfcbc5fdb, type: 3}
+    - target: {fileID: 6460387601874968984, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: m_Color.b
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6460387601874968984, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: m_Color.g
+      value: 0.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 6460387601874968984, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
+      propertyPath: m_Color.r
+      value: 0.24
+      objectReference: {fileID: 0}
     - target: {fileID: 7092794736063146368, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Value
       value: 0
@@ -1211007,15 +1211099,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8930072820025672558, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.b
-      value: 0.20705767
+      value: 0.26
       objectReference: {fileID: 0}
     - target: {fileID: 8930072820025672558, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.g
-      value: 0.9339623
+      value: 0.22
       objectReference: {fileID: 0}
     - target: {fileID: 8930072820025672558, guid: 89b0536e2aed9214782036f2b4a9e425, type: 3}
       propertyPath: m_Color.r
-      value: 0.2615551
+      value: 0.86
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
