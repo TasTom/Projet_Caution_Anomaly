@@ -50,7 +50,13 @@ version. Les répliques du jeu sont **sans accents** (`REVEILLE`, `FORET`, `ENER
 
 ### État actuel
 
-- 35 scripts C# de gameplay (~2 800 lignes) + 4 outils d'éditeur dans `Assets/Editor/`.
+- **Quatre scènes dans le build** : `Menu` → `Tuto` → `Village` → `ForetPourpre` (portails `PortailScene`,
+  fondu `TransitionScene`). Vérifié le 2026-12-18 : 0 script manquant, 0 référence cassée, tous les
+  portails pointent une scène du build.
+- **Le build WebGL passe** (0 erreur, ~62 Mo) et a été joué dans un navigateur : Menu, Tuto et Village
+  démarrent sans erreur. WebGL n'a **aucun compute shader** : `FOVManager` (brouillard de guerre du
+  Tuto) se désactive de lui-même quand `SystemInfo.supportsComputeShaders` est faux.
+- 37 scripts C# de gameplay (~4 600 lignes) + une quarantaine d'outils d'éditeur dans `Assets/Editor/`.
 - `Assets/` pèse **1,6 Go** — beaucoup d'assets de la boutique, à ne pas dupliquer.
 - **Contrôle de version actif** : Git + Git LFS. Voir §5, « Le dépôt ».
 
