@@ -1183,11 +1183,16 @@ chargement de scène n'existe depuis `Roguelike` à ce jour.
 >   (~100 s en incrémental), un `python -m http.server` sur le dossier, puis le navigateur intégré : de vrais clics et de
 >   vraies touches, et la console du navigateur montre les erreurs propres à WebGL (c'est comme ça qu'on a trouvé le
 >   `Kernel 'ReadPixels' not found` de `FOVManager`, invisible dans l'éditeur).
-> - **Injecter des touches dans l'éditeur ne tient pas.** `InputSystem.QueueStateEvent` pose bien la touche, mais
->   `backgroundBehavior = ResetAndDisableNonBackgroundDevices` la remet à zéro dès que la fenêtre Unity n'a pas le
->   focus — ce qui est toujours le cas depuis le CLI. Aucun réglage tenté (`IgnoreFocus`, `AllDeviceInputAlwaysGoesToGameView`)
->   n'y a changé quoi que ce soit. On teste donc la **logique** par appel direct (`TakeDamage`, `DialogueUI.Open`,
->   `TransitionScene.ChargerScene`) depuis une classe d'éditeur temporaire, pas l'entrée.
+> - **Injecter des entrées dans l'éditeur dépend du focus de la fenêtre Unity.** `InputSystem.QueueStateEvent` pose la
+>   touche ou le clic, mais `backgroundBehavior = ResetAndDisableNonBackgroundDevices` remet le clavier à zéro tant que
+>   `Application.isFocused` est faux — ce qui est le cas par défaut depuis le CLI. `unity command editor_focus` ramène la
+>   fenêtre devant, **mais ne réussit pas à chaque fois** : toujours vérifier `Application.isFocused` dans le banc.
+>   Constaté le 2026-12-18 : avec `isFocused = true`, un clic gauche injecté sur un slime lui retire 25 PV (75 → 50 → 25 → 0),
+>   **un seul coup par clic** (les deux colliders du mob ne doublent pas les dégâts), sans erreur — l'attaque réelle est
+>   donc vérifiée. Avec `isFocused = false`, le clavier (`E`) s'enregistre (`isPressed`) mais n'ouvre pas le dialogue : non
+>   concluant, à ne pas lire comme un défaut. Aucun réglage d'`InputSettings` n'y a rien changé. Pour la logique pure, l'appel
+>   direct (`TakeDamage`, `DialogueUI.Open`, `TransitionScene.ChargerScene`) depuis une classe d'éditeur temporaire reste
+>   le plus fiable.
 > - **`capture_game_view --source screen`** pour voir le HUD et les dialogues (la source `camera` ne les montre pas).
 > - **Une `eval` ne peut pas contenir de littéral de chaîne** : une classe d'éditeur temporaire avec des méthodes nommées
 >   est plus simple que d'écrire les chaînes caractère par caractère. Elle se supprime après usage (§6).
