@@ -76,6 +76,8 @@ namespace CautionAnomaly.EditorTools
 
             // Panneaux : bois sombre.
             n += Habiller(t, "DialogueBox", panneau, BOIS_FOND);
+            // Cadre du portrait : l'ancien sprite (icon_frame) est magenta ; le Village utilise le meme panneau bois.
+            n += Habiller(t, "DialogueBox/PortraitCadre", panneau, Color.white);
             n += Habiller(t, "GameOverMenu/Panel", panneau, BOIS_FOND);
             n += Habiller(t, "PauseMenu/Panel", panneau, BOIS_FOND);
 
