@@ -107,6 +107,18 @@ public class FOVManager : MonoBehaviour
 
 	private void Start()
 	{
+		// Le lecteur de pixels est un compute shader : WebGL n'en supporte aucun, FindKernel levait
+		// « Kernel 'ReadPixels' not found » dans le build web et laissait le brouillard a moitie
+		// initialise. Sans compute, on desactive proprement le brouillard (plan inclus).
+		if (!SystemInfo.supportsComputeShaders)
+		{
+			Debug.Log("FOVManager : compute shaders indisponibles sur cette plateforme, brouillard de guerre desactive.");
+			var rendu = GetComponent<MeshRenderer>();
+			if (rendu != null) rendu.enabled = false;
+			enabled = false;
+			return;
+		}
+
 		FindAllFOVAgents();
 		
 		if (FOVMapArray)

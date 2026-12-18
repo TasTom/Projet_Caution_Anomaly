@@ -168,3 +168,4 @@ InitTestScene*.unity*
 /Tools/comfyui/tmp_chroma_moonlighter/
 __pycache__/
 *.pyc
+/Data/
