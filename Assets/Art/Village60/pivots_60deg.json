@@ -2,8 +2,8 @@
   "echoppe_marchand": {
     "sprite_rel": "Batiments/echoppe_marchand.png",
     "sprite_pivot": [
-      0.5,
-      0.0086
+      0.5018,
+      0.0098
     ],
     "shadow_rel": "Ombres/echoppe_marchand_shadow.png",
     "shadow_pivot": [
@@ -14,8 +14,8 @@
   "arbre_sapin": {
     "sprite_rel": "Nature/arbre_sapin.png",
     "sprite_pivot": [
-      0.4987,
-      0.0132
+      0.4975,
+      0.0139
     ],
     "shadow_rel": "Ombres/arbre_sapin_shadow.png",
     "shadow_pivot": [
@@ -26,8 +26,8 @@
   "puits_central": {
     "sprite_rel": "Props/puits_central.png",
     "sprite_pivot": [
-      0.4984,
-      0.0187
+      0.4952,
+      0.021
     ],
     "shadow_rel": "Ombres/puits_central_shadow.png",
     "shadow_pivot": [
@@ -38,8 +38,8 @@
   "tonneaux_caisses": {
     "sprite_rel": "Props/tonneaux_caisses.png",
     "sprite_pivot": [
-      0.4822,
-      0.0355
+      0.5021,
+      0.0368
     ],
     "shadow_rel": "Ombres/tonneaux_caisses_shadow.png",
     "shadow_pivot": [
@@ -50,8 +50,8 @@
   "pnj_marchande": {
     "sprite_rel": "PNJ/pnj_marchande.png",
     "sprite_pivot": [
-      0.506,
-      0.0588
+      0.5125,
+      0.0526
     ],
     "shadow_rel": "Ombres/pnj_marchande_shadow.png",
     "shadow_pivot": [
@@ -62,8 +62,8 @@
   "maison_sage": {
     "sprite_rel": "Batiments/maison_sage.png",
     "sprite_pivot": [
-      0.4989,
-      0.0085
+      0.4944,
+      0.0068
     ],
     "shadow_rel": "Ombres/maison_sage_shadow.png",
     "shadow_pivot": [
@@ -74,8 +74,8 @@
   "herboristerie": {
     "sprite_rel": "Batiments/herboristerie.png",
     "sprite_pivot": [
-      0.5026,
-      0.0092
+      0.4788,
+      0.0113
     ],
     "shadow_rel": "Ombres/herboristerie_shadow.png",
     "shadow_pivot": [
@@ -86,8 +86,8 @@
   "forge_atelier": {
     "sprite_rel": "Batiments/forge_atelier.png",
     "sprite_pivot": [
-      0.4874,
-      0.0101
+      0.4947,
+      0.0105
     ],
     "shadow_rel": "Ombres/forge_atelier_shadow.png",
     "shadow_pivot": [
@@ -98,8 +98,8 @@
   "cottage_terracotta": {
     "sprite_rel": "Batiments/cottage_terracotta.png",
     "sprite_pivot": [
-      0.5008,
-      0.0103
+      0.5044,
+      0.0114
     ],
     "shadow_rel": "Ombres/cottage_terracotta_shadow.png",
     "shadow_pivot": [
@@ -110,8 +110,8 @@
   "cottage_ocre": {
     "sprite_rel": "Batiments/cottage_ocre.png",
     "sprite_pivot": [
-      0.5171,
-      0.0101
+      0.5,
+      0.0114
     ],
     "shadow_rel": "Ombres/cottage_ocre_shadow.png",
     "shadow_pivot": [
@@ -122,8 +122,8 @@
   "arbre_erable": {
     "sprite_rel": "Nature/arbre_erable.png",
     "sprite_pivot": [
-      0.5012,
-      0.0182
+      0.5024,
+      0.0184
     ],
     "shadow_rel": "Ombres/arbre_erable_shadow.png",
     "shadow_pivot": [
@@ -134,8 +134,8 @@
   "arbre_chene": {
     "sprite_rel": "Nature/arbre_chene.png",
     "sprite_pivot": [
-      0.5043,
-      0.0161
+      0.5019,
+      0.0156
     ],
     "shadow_rel": "Ombres/arbre_chene_shadow.png",
     "shadow_pivot": [
@@ -146,8 +146,8 @@
   "arbre_fruitier": {
     "sprite_rel": "Nature/arbre_fruitier.png",
     "sprite_pivot": [
-      0.5016,
-      0.0217
+      0.5269,
+      0.0233
     ],
     "shadow_rel": "Ombres/arbre_fruitier_shadow.png",
     "shadow_pivot": [
@@ -158,8 +158,8 @@
   "rochers_moussus": {
     "sprite_rel": "Nature/rochers_moussus.png",
     "sprite_pivot": [
-      0.5038,
-      0.0338
+      0.5024,
+      0.0429
     ],
     "shadow_rel": "Ombres/rochers_moussus_shadow.png",
     "shadow_pivot": [
@@ -170,8 +170,8 @@
   "souche_buches": {
     "sprite_rel": "Nature/souche_buches.png",
     "sprite_pivot": [
-      0.4773,
-      0.0455
+      0.4327,
+      0.0317
     ],
     "shadow_rel": "Ombres/souche_buches_shadow.png",
     "shadow_pivot": [
@@ -182,8 +182,8 @@
   "etal_marche": {
     "sprite_rel": "Props/etal_marche.png",
     "sprite_pivot": [
-      0.5075,
-      0.0245
+      0.5016,
+      0.0239
     ],
     "shadow_rel": "Ombres/etal_marche_shadow.png",
     "shadow_pivot": [
@@ -194,8 +194,8 @@
   "charrette_bois": {
     "sprite_rel": "Props/charrette_bois.png",
     "sprite_pivot": [
-      0.5126,
-      0.0271
+      0.613,
+      0.0178
     ],
     "shadow_rel": "Ombres/charrette_bois_shadow.png",
     "shadow_pivot": [
@@ -206,8 +206,8 @@
   "banc_bois": {
     "sprite_rel": "Props/banc_bois.png",
     "sprite_pivot": [
-      0.5067,
-      0.0504
+      0.5022,
+      0.0476
     ],
     "shadow_rel": "Ombres/banc_bois_shadow.png",
     "shadow_pivot": [
@@ -218,8 +218,8 @@
   "panneau_quetes": {
     "sprite_rel": "Props/panneau_quetes.png",
     "sprite_pivot": [
-      0.4963,
-      0.0311
+      0.5,
+      0.049
     ],
     "shadow_rel": "Ombres/panneau_quetes_shadow.png",
     "shadow_pivot": [
@@ -230,8 +230,8 @@
   "tas_buches": {
     "sprite_rel": "Props/tas_buches.png",
     "sprite_pivot": [
-      0.5087,
-      0.0407
+      0.5,
+      0.0387
     ],
     "shadow_rel": "Ombres/tas_buches_shadow.png",
     "shadow_pivot": [
@@ -242,8 +242,8 @@
   "lanterne_rue": {
     "sprite_rel": "Props/lanterne_rue.png",
     "sprite_pivot": [
-      0.5212,
-      0.0249
+      0.3802,
+      0.0314
     ],
     "shadow_rel": "Ombres/lanterne_rue_shadow.png",
     "shadow_pivot": [
@@ -255,7 +255,7 @@
     "sprite_rel": "Props/cloture_bois.png",
     "sprite_pivot": [
       0.5,
-      0.0864
+      0.056
     ],
     "shadow_rel": "Ombres/cloture_bois_shadow.png",
     "shadow_pivot": [
@@ -266,8 +266,8 @@
   "arche_entree": {
     "sprite_rel": "Props/arche_entree.png",
     "sprite_pivot": [
-      0.5008,
-      0.0194
+      0.4899,
+      0.0217
     ],
     "shadow_rel": "Ombres/arche_entree_shadow.png",
     "shadow_pivot": [
@@ -279,7 +279,7 @@
     "sprite_rel": "PNJ/pnj_forgeron.png",
     "sprite_pivot": [
       0.5,
-      0.0547
+      0.0507
     ],
     "shadow_rel": "Ombres/pnj_forgeron_shadow.png",
     "shadow_pivot": [
@@ -290,8 +290,8 @@
   "pnj_herboriste": {
     "sprite_rel": "PNJ/pnj_herboriste.png",
     "sprite_pivot": [
-      0.5227,
-      0.0619
+      0.5281,
+      0.0473
     ],
     "shadow_rel": "Ombres/pnj_herboriste_shadow.png",
     "shadow_pivot": [
@@ -302,8 +302,8 @@
   "pnj_sage": {
     "sprite_rel": "PNJ/pnj_sage.png",
     "sprite_pivot": [
-      0.4764,
-      0.0507
+      0.6008,
+      0.056
     ],
     "shadow_rel": "Ombres/pnj_sage_shadow.png",
     "shadow_pivot": [
@@ -314,8 +314,8 @@
   "pnj_enfant": {
     "sprite_rel": "PNJ/pnj_enfant.png",
     "sprite_pivot": [
-      0.5164,
-      0.0714
+      0.4931,
+      0.0814
     ],
     "shadow_rel": "Ombres/pnj_enfant_shadow.png",
     "shadow_pivot": [
@@ -326,8 +326,8 @@
   "pnj_chien": {
     "sprite_rel": "PNJ/pnj_chien.png",
     "sprite_pivot": [
-      0.7656,
-      0.1029
+      0.7377,
+      0.0897
     ],
     "shadow_rel": "Ombres/pnj_chien_shadow.png",
     "shadow_pivot": [
@@ -338,8 +338,8 @@
   "muret_terrasse_52": {
     "sprite_rel": "Props/muret_terrasse_52.png",
     "sprite_pivot": [
-      0.5018,
-      0.0239
+      0.5178,
+      0.0275
     ],
     "shadow_rel": "Ombres/muret_terrasse_52_shadow.png",
     "shadow_pivot": [
@@ -350,8 +350,8 @@
   "escalier_terrasse_52": {
     "sprite_rel": "Props/escalier_terrasse_52.png",
     "sprite_pivot": [
-      0.5556,
-      0.0197
+      0.5566,
+      0.0211
     ],
     "shadow_rel": "Ombres/escalier_terrasse_52_shadow.png",
     "shadow_pivot": [
@@ -362,8 +362,8 @@
   "ble_dore_touffe": {
     "sprite_rel": "Nature/ble_dore_touffe.png",
     "sprite_pivot": [
-      0.5093,
-      0.0395
+      0.5207,
+      0.0279
     ],
     "shadow_rel": "Ombres/ble_dore_touffe_shadow.png",
     "shadow_pivot": [
@@ -374,8 +374,8 @@
   "fougere_herbes": {
     "sprite_rel": "Nature/fougere_herbes.png",
     "sprite_pivot": [
-      0.4837,
-      0.0593
+      0.497,
+      0.0486
     ],
     "shadow_rel": "Ombres/fougere_herbes_shadow.png",
     "shadow_pivot": [
@@ -386,7 +386,7 @@
   "panneau_direction": {
     "sprite_rel": "Props/panneau_direction.png",
     "sprite_pivot": [
-      0.5,
+      0.4879,
       0.0486
     ],
     "shadow_rel": "Ombres/panneau_direction_shadow.png",
@@ -398,8 +398,8 @@
   "corde_linge": {
     "sprite_rel": "Props/corde_linge.png",
     "sprite_pivot": [
-      0.4966,
-      0.049
+      0.5016,
+      0.053
     ],
     "shadow_rel": "Ombres/corde_linge_shadow.png",
     "shadow_pivot": [
@@ -410,8 +410,8 @@
   "jardiniere_pots": {
     "sprite_rel": "Props/jardiniere_pots.png",
     "sprite_pivot": [
-      0.6601,
-      0.0515
+      0.6886,
+      0.0654
     ],
     "shadow_rel": "Ombres/jardiniere_pots_shadow.png",
     "shadow_pivot": [
@@ -422,8 +422,8 @@
   "tapis_feuilles_automne": {
     "sprite_rel": "Nature/tapis_feuilles_automne.png",
     "sprite_pivot": [
-      0.4937,
-      0.0341
+      0.5021,
+      0.0303
     ],
     "shadow_rel": "Ombres/tapis_feuilles_automne_shadow.png",
     "shadow_pivot": [
@@ -434,8 +434,8 @@
   "tapis_cailloux_mousse": {
     "sprite_rel": "Nature/tapis_cailloux_mousse.png",
     "sprite_pivot": [
-      0.4964,
-      0.0636
+      0.5171,
+      0.0424
     ],
     "shadow_rel": "Ombres/tapis_cailloux_mousse_shadow.png",
     "shadow_pivot": [
