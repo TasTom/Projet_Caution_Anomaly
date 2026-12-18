@@ -89,67 +89,61 @@ Shader "CautionAnomaly/VillageTerrain25D"
                 // Splat décalé d'un petit pas vers le haut pour savoir où l'herbe surplombe le bord NORD du chemin (2.5D !)
                 fixed4 splatN = tex2D(_SplatTex, splatUV + float2(0.0, 0.14 / _WorldOrigin.w));
 
-                // Clusters pixel art nets : touffes de brins d'herbe denses façon Moonlighter & HoH2
-                float2 cl4 = floor(wp * 32.0);
-                float2 cl2 = floor(wp * 64.0);
-                float nBord = hash21(cl4) * 0.65 + hash21(cl2) * 0.35;
-                // Touffes verticales marquées (brins d'herbe qui mordent sur le chemin en dents irrégulières)
-                float brin = hash21(float2(floor(wp.x * 20.0), floor(wp.y * 8.0)));
-                float grosseTouffe = vnoise(floor(wp * 16.0) * 0.22);
+                // Bordures organiques douces façon Moonlighter (zéro bruit/grain haute fréquence !)
+                float grosseTouffe = vnoise(wp * 2.2);
+                float brinDoux = vnoise(float2(wp.x * 5.5, wp.y * 3.8));
+                float bordLisse = grosseTouffe * 0.65 + brinDoux * 0.35;
 
-                // Taches douces de lumière solaire dans la clairière (casse toute uniformité)
-                float lumSoleil = (vnoise(wp * 0.22) - 0.5) * 0.14 + (vnoise(wp * 0.55 + 17.3) - 0.5) * 0.07;
+                // Taches solaires très douces dans la clairière (rendu peint lisse façon Moonlighter)
+                float lumSoleil = (vnoise(wp * 0.18) - 0.5) * 0.08 + (vnoise(wp * 0.42 + 17.3) - 0.5) * 0.03;
 
-                // 1. Base prairie lumineuse chaleureuse façon Moonlighter
-                fixed3 col = cHerbe * (fixed3(1.03, 1.07, 0.90) + lumSoleil);
+                // 1. Base prairie veloutée chaleureuse façon Moonlighter
+                fixed3 col = cHerbe * (fixed3(1.00, 1.02, 0.98) + lumSoleil);
 
-                // Base sol chaude sous les massifs de blé doré 2.5D (canal A)
-                float seuilBle = 0.38 + (nBord - 0.5) * 0.22 + (grosseTouffe - 0.5) * 0.16;
+                // Base sol doré lisse sous les massifs de blé 2.5D (canal A)
+                float seuilBle = 0.40 + (bordLisse - 0.5) * 0.16;
                 if (splat.a > seuilBle)
                 {
-                    fixed3 cBle = cHerbe * fixed3(1.42, 1.24, 0.54);
-                    float bBle = smoothstep(seuilBle, seuilBle + 0.14, splat.a);
-                    col = lerp(cBle * 0.78, cBle, bBle);
+                    fixed3 cBle = cHerbe * fixed3(1.36, 1.18, 0.58);
+                    float bBle = smoothstep(seuilBle, seuilBle + 0.16, splat.a);
+                    col = lerp(cBle * 0.86, cBle, bBle);
                 }
 
-                // Sous-bois moussu riche & humide sous la forêt dense (style Heroes of Hammerwatch II)
-                float foret = smoothstep(0.12, 0.78, splat.b + (grosseTouffe - 0.5) * 0.22);
-                float humus = vnoise(floor(wp * 32.0) * 0.12);
-                fixed3 cSousBois = lerp(cHerbe * fixed3(0.50, 0.62, 0.44), cTerre * fixed3(0.46, 0.44, 0.34), humus * 0.38);
-                col = lerp(col, cSousBois, foret * 0.86);
+                // Sous-bois moussu lisse & profond sous la forêt dense (zéro grain)
+                float foret = smoothstep(0.14, 0.80, splat.b + (grosseTouffe - 0.5) * 0.14);
+                fixed3 cSousBois = cHerbe * fixed3(0.62, 0.72, 0.56);
+                col = lerp(col, cSousBois, foret * 0.84);
 
-                // 2. Chemins de terre courbes organiques (canal R) avec bordures en grosses touffes d'herbe + usure centrale
-                float seuilTerre = 0.44 + (grosseTouffe - 0.5) * 0.22 + (brin - 0.5) * 0.14 + (nBord - 0.5) * 0.10;
+                // 2. Chemins sable-crème lisses (canal R) avec bordures festonnées propres façon Moonlighter
+                float seuilTerre = 0.44 + (bordLisse - 0.5) * 0.18;
                 if (splat.r > seuilTerre)
                 {
-                    // Terre plus riche/foncée sur les bords du chemin, plus claire/tassée au centre du passage !
-                    float edgeAO = smoothstep(seuilTerre, seuilTerre + 0.15, splat.r);
+                    float edgeAO = smoothstep(seuilTerre, seuilTerre + 0.14, splat.r);
                     float centreUse = smoothstep(0.76, 0.96, splat.r);
-                    fixed3 terreBord = cTerre * fixed3(0.74, 0.65, 0.54);
-                    fixed3 terreBase = cTerre * (fixed3(1.02, 0.92, 0.78) + lumSoleil * 0.6);
-                    fixed3 terreUse  = cTerre * fixed3(1.14, 1.05, 0.88);
+                    fixed3 terreBord = cTerre * fixed3(0.86, 0.82, 0.74);
+                    fixed3 terreBase = cTerre * (fixed3(1.00, 0.99, 0.96) + lumSoleil * 0.35);
+                    fixed3 terreUse  = cTerre * fixed3(1.06, 1.04, 0.99);
                     col = lerp(terreBord, terreBase, edgeAO);
-                    col = lerp(col, terreUse, centreUse * 0.42);
-                    // Ombre portée par le surplomb d'herbe au bord NORD du chemin (relief 2.5D immédiat !)
+                    col = lerp(col, terreUse, centreUse * 0.35);
+                    // Ombre douce sous le rebord nord de la pelouse (relief 2.5D propre)
                     if (splatN.r < seuilTerre)
-                        col *= 0.82;
+                        col *= 0.88;
                 }
-                else if (splat.r > seuilTerre - 0.065)
+                else if (splat.r > seuilTerre - 0.055)
                 {
-                    // Touffe d'herbe ombrée juste au surplomb du talus
-                    col *= 0.78;
+                    // Léger liseré ombré sur le rebord de l'herbe
+                    col *= 0.86;
                 }
 
-                // 3. Grandes dalles de pierre usées de la place & parvis (canal G) — bords cassés en pierres éparses
-                float2 clDalle = floor(wp * 3.5); // grosses dalles de ~36px sur la lisière de la place
-                float nDalle = hash21(clDalle) * 0.72 + hash21(floor(wp * 8.0)) * 0.28;
-                float seuilPave = 0.46 + (nDalle - 0.5) * 0.42;
+                // 3. Grandes dalles lisses de la place & parvis (canal G) — bords en dalles nettes
+                float2 clDalle = floor(wp * 2.8);
+                float nDalle = hash21(clDalle) * 0.75 + vnoise(wp * 3.5) * 0.25;
+                float seuilPave = 0.46 + (nDalle - 0.5) * 0.34;
                 if (splat.g > seuilPave)
                 {
                     float edgeP = smoothstep(seuilPave, seuilPave + 0.08, splat.g);
-                    // Légère variation pierre chaude / pierre froide d'une zone à l'autre
-                    fixed3 tintP = lerp(fixed3(0.98, 0.95, 0.90), fixed3(1.06, 1.02, 0.92), vnoise(wp * 0.6));
-                    col = lerp(cDalles * 0.74, cDalles * tintP, edgeP);
+                    fixed3 tintP = lerp(fixed3(0.98, 0.97, 0.94), fixed3(1.03, 1.01, 0.96), vnoise(wp * 0.45));
+                    col = lerp(cDalles * 0.84, cDalles * tintP, edgeP);
                 }
 
                 return fixed4(col, 1.0);
