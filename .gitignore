@@ -160,5 +160,8 @@ InitTestScene*.unity*
 /Tools/comfyui/bruts_village_128/
 /Tools/comfyui/bruts_flux_60/
 /Tools/comfyui/gabarits_blender_60/
+/Tools/comfyui/gabarits_persos_52/
+/Tools/comfyui/bruts_persos_52/
+/Tools/comfyui/tmp_chroma_persos52/
 __pycache__/
 *.pyc

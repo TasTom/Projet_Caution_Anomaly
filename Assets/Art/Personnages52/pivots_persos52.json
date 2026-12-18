@@ -1,0 +1,242 @@
+{
+  "hero_bas_1": {
+    "sprite_rel": "Hero/hero_bas_1.png",
+    "sprite_pivot": [
+      0.4633,
+      0.0446
+    ],
+    "shadow_rel": "Ombres/hero_bas_1_shadow.png",
+    "shadow_pivot": [
+      0.2209,
+      0.428
+    ]
+  },
+  "hero_bas_2": {
+    "sprite_rel": "Hero/hero_bas_2.png",
+    "sprite_pivot": [
+      0.4837,
+      0.0435
+    ],
+    "shadow_rel": "Ombres/hero_bas_2_shadow.png",
+    "shadow_pivot": [
+      0.2209,
+      0.4025
+    ]
+  },
+  "hero_haut_1": {
+    "sprite_rel": "Hero/hero_haut_1.png",
+    "sprite_pivot": [
+      0.5056,
+      0.0449
+    ],
+    "shadow_rel": "Ombres/hero_haut_1_shadow.png",
+    "shadow_pivot": [
+      0.2349,
+      0.413
+    ]
+  },
+  "hero_haut_2": {
+    "sprite_rel": "Hero/hero_haut_2.png",
+    "sprite_pivot": [
+      0.4895,
+      0.0473
+    ],
+    "shadow_rel": "Ombres/hero_haut_2_shadow.png",
+    "shadow_pivot": [
+      0.2349,
+      0.5
+    ]
+  },
+  "hero_droite_1": {
+    "sprite_rel": "Hero/hero_droite_1.png",
+    "sprite_pivot": [
+      0.4643,
+      0.0515
+    ],
+    "shadow_rel": "Ombres/hero_droite_1_shadow.png",
+    "shadow_pivot": [
+      0.253,
+      0.5427
+    ]
+  },
+  "hero_droite_2": {
+    "sprite_rel": "Hero/hero_droite_2.png",
+    "sprite_pivot": [
+      0.5297,
+      0.0424
+    ],
+    "shadow_rel": "Ombres/hero_droite_2_shadow.png",
+    "shadow_pivot": [
+      0.253,
+      0.4145
+    ]
+  },
+  "hero_attaque": {
+    "sprite_rel": "Hero/hero_attaque.png",
+    "sprite_pivot": [
+      0.5254,
+      0.0398
+    ],
+    "shadow_rel": "Ombres/hero_attaque_shadow.png",
+    "shadow_pivot": [
+      0.2354,
+      0.3459
+    ]
+  },
+  "hero_esquive": {
+    "sprite_rel": "Hero/hero_esquive.png",
+    "sprite_pivot": [
+      0.4596,
+      0.0609
+    ],
+    "shadow_rel": "Ombres/hero_esquive_shadow.png",
+    "shadow_pivot": [
+      0.2687,
+      0.4702
+    ]
+  },
+  "hero_mort": {
+    "sprite_rel": "Hero/hero_mort.png",
+    "sprite_pivot": [
+      0.5,
+      0.0357
+    ],
+    "shadow_rel": "Ombres/hero_mort_shadow.png",
+    "shadow_pivot": [
+      0.441,
+      -0.4541
+    ]
+  },
+  "slime_1": {
+    "sprite_rel": "Ennemis/slime_1.png",
+    "sprite_pivot": [
+      0.7083,
+      0.0714
+    ],
+    "shadow_rel": "Ombres/slime_1_shadow.png",
+    "shadow_pivot": [
+      0.4917,
+      0.1163
+    ]
+  },
+  "slime_2": {
+    "sprite_rel": "Ennemis/slime_2.png",
+    "sprite_pivot": [
+      0.5159,
+      0.0625
+    ],
+    "shadow_rel": "Ombres/slime_2_shadow.png",
+    "shadow_pivot": [
+      0.4034,
+      0.2987
+    ]
+  },
+  "boss_slime": {
+    "sprite_rel": "Ennemis/boss_slime.png",
+    "sprite_pivot": [
+      0.4771,
+      0.0268
+    ],
+    "shadow_rel": "Ombres/boss_slime_shadow.png",
+    "shadow_pivot": [
+      0.388,
+      0.3051
+    ]
+  },
+  "chomp_1": {
+    "sprite_rel": "Ennemis/chomp_1.png",
+    "sprite_pivot": [
+      0.5813,
+      0.049
+    ],
+    "shadow_rel": "Ombres/chomp_1_shadow.png",
+    "shadow_pivot": [
+      0.4683,
+      0.2883
+    ]
+  },
+  "chomp_2": {
+    "sprite_rel": "Ennemis/chomp_2.png",
+    "sprite_pivot": [
+      0.4861,
+      0.0534
+    ],
+    "shadow_rel": "Ombres/chomp_2_shadow.png",
+    "shadow_pivot": [
+      0.4565,
+      0.3452
+    ]
+  },
+  "boss_chomp": {
+    "sprite_rel": "Ennemis/boss_chomp.png",
+    "sprite_pivot": [
+      0.4419,
+      0.0245
+    ],
+    "shadow_rel": "Ombres/boss_chomp_shadow.png",
+    "shadow_pivot": [
+      0.3769,
+      0.3018
+    ]
+  },
+  "anomalie_cristal_52": {
+    "sprite_rel": "ForetPourpre/anomalie_cristal_52.png",
+    "sprite_pivot": [
+      0.4986,
+      0.0197
+    ],
+    "shadow_rel": "Ombres/anomalie_cristal_52_shadow.png",
+    "shadow_pivot": [
+      0.3794,
+      0.2483
+    ]
+  },
+  "borne_rappel_52": {
+    "sprite_rel": "ForetPourpre/borne_rappel_52.png",
+    "sprite_pivot": [
+      0.4722,
+      0.0258
+    ],
+    "shadow_rel": "Ombres/borne_rappel_52_shadow.png",
+    "shadow_pivot": [
+      0.2616,
+      0.2672
+    ]
+  },
+  "ruine_pilier_52": {
+    "sprite_rel": "ForetPourpre/ruine_pilier_52.png",
+    "sprite_pivot": [
+      0.4957,
+      0.026
+    ],
+    "shadow_rel": "Ombres/ruine_pilier_52_shadow.png",
+    "shadow_pivot": [
+      0.3655,
+      0.2775
+    ]
+  },
+  "hero_gauche_1": {
+    "sprite_rel": "Hero/hero_gauche_1.png",
+    "sprite_pivot": [
+      0.5357,
+      0.0515
+    ],
+    "shadow_rel": "Ombres/hero_droite_1_shadow.png",
+    "shadow_pivot": [
+      0.253,
+      0.5427
+    ]
+  },
+  "hero_gauche_2": {
+    "sprite_rel": "Hero/hero_gauche_2.png",
+    "sprite_pivot": [
+      0.4703,
+      0.0424
+    ],
+    "shadow_rel": "Ombres/hero_droite_2_shadow.png",
+    "shadow_pivot": [
+      0.253,
+      0.4145
+    ]
+  }
+}
