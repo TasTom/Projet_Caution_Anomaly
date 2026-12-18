@@ -44,6 +44,7 @@ namespace CautionAnomaly.EditorTools
         public static void BatchPolishFinalEtQa()
         {
             Debug.Log("[QA] === Polish final (HUD + Village + ForetPourpre) + Audit QA ===");
+            Debug.Log("[QA] " + Village25DBuilder.Importer());
             Debug.Log("[QA] " + ConstruirePrefabsEtUi.ConstruireTout());
             EditorSceneManager.OpenScene("Assets/Scenes/Village.unity", OpenSceneMode.Single);
             Debug.Log("[QA] " + Village25DBuilder.Construire());

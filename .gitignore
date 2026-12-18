@@ -163,5 +163,8 @@ InitTestScene*.unity*
 /Tools/comfyui/gabarits_persos_52/
 /Tools/comfyui/bruts_persos_52/
 /Tools/comfyui/tmp_chroma_persos52/
+/Tools/comfyui/bruts_moonlighter_lisse/
+/Tools/comfyui/bruts_moonlighter_1024/
+/Tools/comfyui/tmp_chroma_moonlighter/
 __pycache__/
 *.pyc
