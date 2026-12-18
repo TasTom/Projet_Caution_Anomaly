@@ -38,16 +38,20 @@ public class MobBasic : MonoBehaviour
     //Parameter pour OnHit
     public float damageCollision = 10;
     SpriteRenderer Sprite;
+    private MobHealth mobHealth;
 
 
     // Start is called before the first frame update
     void Start()
     {
-        animator = GetComponent<Animator>();
-        //collider2d = GetComponent<BoxCollider2D>();
+        if (animator == null) animator = GetComponent<Animator>();
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
         collider2d = GetComponent<CircleCollider2D>();
-        // Corrige : variable locale materialPlayer supprimee (jamais lue, elle masquait le champ).
-        
+        mobHealth = GetComponent<MobHealth>();
+        if (Target == null)
+        {
+            Target = GameObject.FindGameObjectWithTag("Player");
+        }
         initialSpeed = speed;
         Sprite = GetComponent<SpriteRenderer>();
     }
@@ -55,13 +59,12 @@ public class MobBasic : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        // Pendant un dialogue, le joueur est entierement fige : deplacement et attaque
-        // (PlayerMovement, PlayerAttack), orientation comprise (OrientationSouris). Les mobs
-        // le sont donc aussi. Sans ce gel, le joueur pouvait mourir au milieu d'une
-        // conversation sans aucun moyen de reagir — les mobs continuaient de poursuivre et de
-        // charger une cible immobile. On retombe sur IsMoving = false pour ne pas figer le
-        // mob sur une pose de marche.
-        if (DialogueUI.IsOpen)
+        if (mobHealth != null && mobHealth.EstMort)
+        {
+            return;
+        }
+
+        if (DialogueUI.IsOpen || (PlayerHealth.instance != null && PlayerHealth.instance.EstMort))
         {
             if (animator != null)
             {
@@ -69,6 +72,12 @@ public class MobBasic : MonoBehaviour
             }
 
             return;
+        }
+
+        if (Target == null)
+        {
+            Target = GameObject.FindGameObjectWithTag("Player");
+            if (Target == null) return;
         }
 
         Vector2 dir = Vector2.zero;
@@ -136,7 +145,10 @@ public class MobBasic : MonoBehaviour
             //FIN Bounce Parameter
             //Debut Damage
             PlayerHealth playerHealth = collision.transform.GetComponent<PlayerHealth>();
-            playerHealth.TakeDamage(damageCollision);
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(damageCollision);
+            }
         }
     }
 }

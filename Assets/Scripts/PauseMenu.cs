@@ -40,40 +40,30 @@ public class PauseMenu : MonoBehaviour
 
     public void Paused()
     {
-        pauseMenuUI.SetActive(true);
+        if (pauseMenuUI != null) pauseMenuUI.SetActive(true);
         Time.timeScale = 0f;
         gameIsPaused = true;
+        SfxProceduraux.JouerClicUi();
     }
 
     public void Resume()
     {
-        pauseMenuUI.SetActive(false);
+        if (pauseMenuUI != null) pauseMenuUI.SetActive(false);
         Time.timeScale = 1f;
         gameIsPaused = false;
+        SfxProceduraux.JouerClicUi();
     }
 
     public void LoadMainMenu()
     {
-        // Corrige : c'etait la SEULE dereference de singleton du projet sans test de null —
-        // GameOverManager fait le meme appel avec une double garde. Elle n'est pas atteignable
-        // aujourd'hui, PauseMenu et DontDestroyOnLoadScene partageant le meme GameObject dans
-        // les scenes actuelles, mais une NullReferenceException ici laisserait le bouton sans
-        // effet ET Time.timeScale a 0, un etat qui se propage a la scene suivante.
         if (DontDestroyOnLoadScene.instance != null)
         {
             DontDestroyOnLoadScene.instance.RemoveFromDontDestroyOnLoad();
         }
 
-        // Corrige : c'est le SEUL chemin qui laissait reellement `DialogueUI.IsOpen` a true en
-        // quittant la scene. Echap n'est pas bloque pendant une conversation — la garde de
-        // DialogueUI.Update ne coupe que E et Espace — donc « Echap puis Menu principal »
-        // detruisait un DialogueUI ouvert sans jamais passer par Close(). Le drapeau lui
-        // survit : il n'est remis a false que par DialogueUI.Awake, or la scene Menu n'en
-        // contient aucun. Sans effet visible aujourd'hui, mais c'est un etat global qui
-        // affirme qu'une conversation est en cours dans une scene qui n'existe plus.
         DialogueUI.ForceClose();
-
+        EtatRunJoueur.Reinitialiser();
         Resume();
-        SceneManager.LoadScene("Menu");
+        TransitionScene.ChargerScene("Menu");
     }
 }

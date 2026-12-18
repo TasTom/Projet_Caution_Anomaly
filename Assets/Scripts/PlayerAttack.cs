@@ -9,7 +9,8 @@ public class PlayerAttack : MonoBehaviour
     public float initialTimeAttack = 0.5f;
     public float timeAttack;
     public float attackDamage = 20; // Degats de l'attaque
-    private GameObject attackArea = default;
+    /// <summary>Zone de coup orientee vers la souris. Laissee vide, cherche l'enfant "attackArea" puis l'enfant 0.</summary>
+    public GameObject attackArea;
     public Animator animator;
 
     /// <summary>
@@ -20,8 +21,17 @@ public class PlayerAttack : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        // Index d'enfant 0 code en dur : reordonner les enfants du Player casse l'attaque.
-        attackArea = transform.GetChild(0).gameObject;
+        if (attackArea == null)
+        {
+            Transform trouve = transform.Find("attackArea");
+            if (trouve != null) attackArea = trouve.gameObject;
+            else if (transform.childCount > 0) attackArea = transform.GetChild(0).gameObject;
+        }
+
+        if (animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
 
         if (orientationSouris == null)
         {
@@ -49,7 +59,7 @@ public class PlayerAttack : MonoBehaviour
         // ne peut pas le rendre muet. Le test est ecrit pour ne JAMAIS bloquer si le
         // singleton manque — un joueur qui ne peut plus attaquer du tout serait bien pire
         // que le defaut corrige.
-        bool peutAgir = !DialogueUI.IsOpen
+        bool peutAgir = !DialogueUI.IsOpen && !PauseMenu.gameIsPaused
             && (PlayerHealth.instance == null || !PlayerHealth.instance.EstMort);
 
         if (!peutAgir)
@@ -141,7 +151,13 @@ public class PlayerAttack : MonoBehaviour
             dir.y = animator.GetFloat("Vertical");
         }
 
+        if (attackArea == null)
+        {
+            return;
+        }
+
         attackArea.SetActive(true);
+        SfxProceduraux.JouerCoupEpee();
 
         // Ouvre le coup : sans cet appel, AttackArea garderait en memoire les mobs touches au
         // coup precedent et ne leur infligerait plus jamais aucun degat.

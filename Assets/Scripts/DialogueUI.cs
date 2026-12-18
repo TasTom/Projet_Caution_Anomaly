@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -17,6 +18,8 @@ public class DialogueUI : MonoBehaviour
     public GameObject panel;
     public Text nameText;
     public Text bodyText;
+    public TMP_Text nameTextTMP;
+    public TMP_Text bodyTextTMP;
 
     [Tooltip("Image du portrait, a gauche du texte. Le cadre entier est masque quand le " +
              "PNJ n'a pas de portrait : un cadre vide se lirait comme un portrait manquant.")]
@@ -27,9 +30,13 @@ public class DialogueUI : MonoBehaviour
 
     [Tooltip("Texte d'aide affiche en bas de la boite.")]
     public Text hintText;
+    public TMP_Text hintTextTMP;
 
     [Tooltip("Invite affichee quand le joueur peut parler a un personnage.")]
     public Text promptText;
+    public TMP_Text promptTextTMP;
+    [Tooltip("Conteneur optionnel de l'invite (pilote aussi un bandeau fond + texte).")]
+    public GameObject promptRoot;
 
     [Header("Reglages")]
     [Tooltip("Vitesse d'ecriture du texte, en caracteres par seconde. 0 = instantane.")]
@@ -123,15 +130,25 @@ public class DialogueUI : MonoBehaviour
 
     private void UpdatePrompt()
     {
-        if (promptText == null)
+        bool show = NpcDialogue.ActiveNpc != null && !PauseMenu.gameIsPaused
+            && (PlayerHealth.instance == null || !PlayerHealth.instance.EstMort);
+        if (promptRoot != null)
         {
-            return;
+            if (promptRoot.activeSelf != show) promptRoot.SetActive(show);
+        }
+        else if (promptTextTMP != null)
+        {
+            if (promptTextTMP.gameObject.activeSelf != show) promptTextTMP.gameObject.SetActive(show);
+        }
+        else if (promptText != null)
+        {
+            if (promptText.gameObject.activeSelf != show) promptText.gameObject.SetActive(show);
         }
 
-        bool show = NpcDialogue.ActiveNpc != null;
-        if (promptText.gameObject.activeSelf != show)
+        if (show && NpcDialogue.ActiveNpc != null)
         {
-            promptText.gameObject.SetActive(show);
+            string invite = "[E] PARLER — " + NpcDialogue.ActiveNpc.npcName;
+            if (promptTextTMP != null) promptTextTMP.text = invite;
         }
     }
 
@@ -218,11 +235,10 @@ public class DialogueUI : MonoBehaviour
             portraitFrame.SetActive(portrait != null);
         }
 
-        if (nameText != null)
-        {
-            nameText.text = speaker;
-        }
+        if (nameText != null) nameText.text = speaker;
+        if (nameTextTMP != null) nameTextTMP.text = speaker;
 
+        SfxProceduraux.JouerDialogueBip();
         ShowNextLine();
     }
 
@@ -261,28 +277,37 @@ public class DialogueUI : MonoBehaviour
             StopCoroutine(typingRoutine);
         }
 
-        if (bodyText != null)
+        if (bodyText != null || bodyTextTMP != null)
         {
             typingRoutine = StartCoroutine(TypeLine(line));
         }
     }
 
+    private void EcrireCorps(string texte)
+    {
+        if (bodyText != null) bodyText.text = texte;
+        if (bodyTextTMP != null) bodyTextTMP.text = texte;
+    }
+
     private IEnumerator TypeLine(string line)
     {
         typing = true;
-        bodyText.text = "";
+        EcrireCorps("");
 
         if (charactersPerSecond <= 0f)
         {
-            bodyText.text = line;
+            EcrireCorps(line);
         }
         else
         {
             float delay = 1f / charactersPerSecond;
             for (int i = 0; i < line.Length; i++)
             {
-                bodyText.text = line.Substring(0, i + 1);
-                // Temps non echelle : le texte defile meme en pause.
+                EcrireCorps(line.Substring(0, i + 1));
+                if (i % 5 == 0 && line[i] != ' ')
+                {
+                    SfxProceduraux.JouerDialogueBip(0.35f);
+                }
                 yield return new WaitForSecondsRealtime(delay);
             }
         }
@@ -301,10 +326,9 @@ public class DialogueUI : MonoBehaviour
 
         typing = false;
 
-        // On affiche la ligne complete : le texte n'est plus ecrit caractere par caractere.
-        if (bodyText != null && currentLine != null)
+        if (currentLine != null)
         {
-            bodyText.text = currentLine;
+            EcrireCorps(currentLine);
         }
 
         UpdateHint();
@@ -312,12 +336,9 @@ public class DialogueUI : MonoBehaviour
 
     private void UpdateHint()
     {
-        if (hintText == null)
-        {
-            return;
-        }
-
-        hintText.text = queue.Count > 0 ? "[E] SUIVANT" : "[E] FERMER";
+        string aide = queue.Count > 0 ? "[E] SUIVANT" : "[E] FERMER";
+        if (hintText != null) hintText.text = aide;
+        if (hintTextTMP != null) hintTextTMP.text = aide;
     }
 
     private void Close()

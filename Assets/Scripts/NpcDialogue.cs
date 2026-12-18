@@ -41,11 +41,56 @@ public class NpcDialogue : MonoBehaviour
     [Tooltip("Objet contenant l'invite '[E] PARLER'. Cree automatiquement si vide.")]
     public GameObject promptObject;
 
-    /// <summary>Vrai quand une conversation est en cours.</summary>
+    /// <summary>PNJ le plus proche a portee d'interaction, ou null.</summary>
     public static NpcDialogue ActiveNpc { get; private set; }
+
+    // Ensemble des PNJ dont le trigger touche actuellement le joueur : evite que deux PNJ
+    // proches (ex. Enfant et Chien a 0,85 u dans le Village) s'ecrasent mutuellement ou que
+    // la sortie d'un seul efface ActiveNpc alors que l'autre est encore a portee.
+    private static readonly System.Collections.Generic.HashSet<NpcDialogue> aPortee =
+        new System.Collections.Generic.HashSet<NpcDialogue>();
 
     private bool playerInRange;
     private bool hasAutoStarted;
+    private Transform joueurTransform;
+
+    private void Start()
+    {
+        CircleCollider2D cercle = GetComponent<CircleCollider2D>();
+        if (cercle != null && cercle.isTrigger && interactionRadius > 0f)
+        {
+            cercle.radius = interactionRadius;
+        }
+    }
+
+    private static void ActualiserPnjActif(Transform refJoueur)
+    {
+        aPortee.RemoveWhere(n => n == null || !n.isActiveAndEnabled);
+        if (aPortee.Count == 0)
+        {
+            ActiveNpc = null;
+            return;
+        }
+
+        if (refJoueur == null)
+        {
+            foreach (var n in aPortee) { ActiveNpc = n; return; }
+        }
+
+        NpcDialogue meilleur = null;
+        float distMin = float.MaxValue;
+        Vector2 posJ = refJoueur.position;
+        foreach (var n in aPortee)
+        {
+            float d = ((Vector2)n.transform.position - posJ).sqrMagnitude;
+            if (d < distMin)
+            {
+                distMin = d;
+                meilleur = n;
+            }
+        }
+        ActiveNpc = meilleur;
+    }
 
     private void Reset()
     {
@@ -61,7 +106,7 @@ public class NpcDialogue : MonoBehaviour
         // Pendant la pause, aucune entree n'est lue : le jeu est fige, la conversation ne doit
         // pas s'ouvrir par-dessus le menu de pause. L'invite est masquee pour la meme raison —
         // elle serait dessinee derriere le panneau plein ecran, donc visible sans etre utile.
-        if (PauseMenu.gameIsPaused)
+        if (PauseMenu.gameIsPaused || (PlayerHealth.instance != null && PlayerHealth.instance.EstMort))
         {
             SetPromptVisible(false);
             return;
@@ -69,14 +114,19 @@ public class NpcDialogue : MonoBehaviour
 
         if (DialogueUI.IsOpen)
         {
-            // Un dialogue est en cours : plus d'invite et on n'ecoute pas la touche.
             SetPromptVisible(false);
             return;
         }
 
-        SetPromptVisible(playerInRange);
+        if (playerInRange)
+        {
+            ActualiserPnjActif(joueurTransform);
+        }
 
-        if (playerInRange && TouchesClavier.Enfoncee(talkKey))
+        bool estCibleActive = playerInRange && ActiveNpc == this;
+        SetPromptVisible(estCibleActive);
+
+        if (estCibleActive && TouchesClavier.Enfoncee(talkKey))
         {
             Talk();
         }
@@ -84,9 +134,11 @@ public class NpcDialogue : MonoBehaviour
 
     private void OnDisable()
     {
+        playerInRange = false;
+        aPortee.Remove(this);
         if (ActiveNpc == this)
         {
-            ActiveNpc = null;
+            ActualiserPnjActif(joueurTransform);
         }
     }
 
@@ -111,9 +163,11 @@ public class NpcDialogue : MonoBehaviour
         }
 
         playerInRange = true;
-        ActiveNpc = this;
+        joueurTransform = collider.transform;
+        aPortee.Add(this);
+        ActualiserPnjActif(joueurTransform);
 
-        if (autoStart && !hasAutoStarted && !DialogueUI.IsOpen)
+        if (autoStart && !hasAutoStarted && !DialogueUI.IsOpen && ActiveNpc == this)
         {
             hasAutoStarted = true;
             Talk();
@@ -125,11 +179,8 @@ public class NpcDialogue : MonoBehaviour
         if (collider.CompareTag("Player"))
         {
             playerInRange = false;
-
-            if (ActiveNpc == this)
-            {
-                ActiveNpc = null;
-            }
+            aPortee.Remove(this);
+            ActualiserPnjActif(collider.transform);
         }
     }
 

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -34,8 +35,10 @@ public class PlayerLevel : MonoBehaviour
     [Tooltip("Barre d'experience (enfant XpBar de la barre de vie).")]
     public Slider xpBar;
 
-    [Tooltip("Texte du niveau (enfant level_player).")]
+    [Tooltip("Texte du niveau (legacy).")]
     public Text levelText;
+    [Tooltip("Texte du niveau (TextMeshPro, nouveau HUD).")]
+    public TMP_Text levelTextTMP;
 
     public static PlayerLevel instance;
 
@@ -61,14 +64,33 @@ public class PlayerLevel : MonoBehaviour
         instance = this;
     }
 
+    private void OnDestroy()
+    {
+        if (instance == this)
+        {
+            instance = null;
+        }
+    }
+
     private void Start()
     {
         health = GetComponent<PlayerHealth>();
         attack = GetComponent<PlayerAttack>();
 
-        Level = Mathf.Max(1, startLevel);
-        CurrentXp = 0;
-        XpToNextLevel = XpRequiredFor(Level);
+        if (EtatRunJoueur.EstActif)
+        {
+            Level = Mathf.Max(1, EtatRunJoueur.Niveau);
+            CurrentXp = Mathf.Max(0, EtatRunJoueur.XpCourante);
+            XpToNextLevel = XpRequiredFor(Level);
+            if (attack != null) attack.attackDamage = EtatRunJoueur.DegatsAttaque;
+        }
+        else
+        {
+            Level = Mathf.Max(1, startLevel);
+            CurrentXp = 0;
+            XpToNextLevel = XpRequiredFor(Level);
+        }
+
         RefreshUi();
     }
 
@@ -117,7 +139,7 @@ public class PlayerLevel : MonoBehaviour
             health.AddMaxHealth(healthPerLevel, healOnLevelUp);
         }
 
-        // Un message court previent le joueur, sans interrompre l'action.
+        SfxProceduraux.JouerMonteeNiveau();
         MessageDisplay.Show("NIVEAU " + Level, 1.5f);
     }
 
@@ -132,6 +154,11 @@ public class PlayerLevel : MonoBehaviour
         if (levelText != null)
         {
             levelText.text = Level.ToString();
+        }
+
+        if (levelTextTMP != null)
+        {
+            levelTextTMP.text = "NV. " + Level;
         }
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,8 +14,12 @@ using UnityEngine.UI;
 public class MessageDisplay : MonoBehaviour
 {
     [Header("Affichage")]
-    [Tooltip("Texte utilise pour afficher les messages.")]
+    [Tooltip("Texte legacy utilise pour afficher les messages (Tuto).")]
     public Text messageText;
+    [Tooltip("Texte TextMeshPro utilise dans le nouveau HUD.")]
+    public TMP_Text messageTextTMP;
+    [Tooltip("CanvasGroup optionnel du bandeau complet pour fondre fond + texte d'un bloc.")]
+    public CanvasGroup fondGroupe;
 
     [Tooltip("Duree du fondu d'apparition et de disparition, en secondes.")]
     public float fadeDuration = 0.5f;
@@ -54,7 +59,7 @@ public class MessageDisplay : MonoBehaviour
 
         instance = this;
 
-        if (messageText != null)
+        if (messageText != null || messageTextTMP != null || fondGroupe != null)
         {
             SetAlpha(0f);
         }
@@ -116,30 +121,16 @@ public class MessageDisplay : MonoBehaviour
         routine = null;
     }
 
-    private void Play(string message, float holdDuration)
-    {
-        if (messageText == null)
-        {
-            return;
-        }
-
-        if (routine != null)
-        {
-            StopCoroutine(routine);
-        }
-
-        routine = StartCoroutine(Sequence(message, holdDuration));
-    }
-
     private System.Collections.IEnumerator Sequence(string message, float holdDuration)
     {
-        messageText.text = message;
+        if (messageText != null) messageText.text = message;
+        if (messageTextTMP != null) messageTextTMP.text = message;
 
         yield return Fade(0f, 1f);
         yield return new WaitForSecondsRealtime(Mathf.Max(0f, holdDuration));
         yield return Fade(1f, 0f);
-
-        routine = null;
+        // Corrige : ne plus remettre routine = null ici ! C'est Pump() qui le fait une fois la file vide,
+        // sinon un message mis en file pendant un affichage lançait un second Pump() concurrent.
     }
 
     private IEnumerator Fade(float from, float to)
@@ -163,12 +154,21 @@ public class MessageDisplay : MonoBehaviour
 
     private void SetAlpha(float alpha)
     {
-        if (messageText == null)
+        if (fondGroupe != null)
         {
+            fondGroupe.alpha = alpha;
             return;
         }
 
-        Color color = messageText.color;
-        messageText.color = new Color(color.r, color.g, color.b, alpha);
+        if (messageText != null)
+        {
+            Color color = messageText.color;
+            messageText.color = new Color(color.r, color.g, color.b, alpha);
+        }
+        if (messageTextTMP != null)
+        {
+            Color color = messageTextTMP.color;
+            messageTextTMP.color = new Color(color.r, color.g, color.b, alpha);
+        }
     }
 }

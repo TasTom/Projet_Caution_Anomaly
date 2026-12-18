@@ -42,20 +42,42 @@ public class PlayerHealth : MonoBehaviour
 
     private void Awake()
     {
-        if (instance != null)
+        if (instance != null && instance != this)
         {
             return;
         }
         instance = this;
     }
 
+    private void OnDestroy()
+    {
+        if (instance == this)
+        {
+            instance = null;
+        }
+    }
 
     void Start()
     {
-        currentHealth = maxHealth;
+        if (PlayerMovementAnimator == null)
+        {
+            PlayerMovementAnimator = GetComponent<Animator>();
+        }
+
+        if (EtatRunJoueur.EstActif)
+        {
+            maxHealth = EtatRunJoueur.VieMax;
+            currentHealth = Mathf.Clamp(EtatRunJoueur.VieCourante, 1f, maxHealth);
+        }
+        else
+        {
+            currentHealth = maxHealth;
+        }
+
         if (healthBar != null)
         {
             healthBar.SetMaxHealth(maxHealth);
+            healthBar.SetHealth(currentHealth);
         }
     }
 
@@ -83,14 +105,9 @@ public class PlayerHealth : MonoBehaviour
         {
             healthBar.SetHealth(currentHealth);
         }
-        // Corrige : 0,76 etait ecrit en dur ici — la derniere duree en dur du projet, alors
-        // que le pendant mobile (MobHealth.hitImmunityDuration = 0,3 s) etait deja devenu un
-        // reglage. Le champ OnHitTime expose a l'inspecteur est une MINUTERIE, pas un
-        // reglage : toute valeur saisie y etait ecrasee des le premier coup recu, sans
-        // aucun message. La valeur est inchangee, seul le point d'ecriture change.
         OnHitTime = hitImmunityDuration;
+        SfxProceduraux.JouerDegatJoueur();
 
-        // Previent les abonnes (post-traitement, effets sonores...).
         if (Damaged != null)
         {
             Damaged();

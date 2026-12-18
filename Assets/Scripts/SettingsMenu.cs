@@ -1,32 +1,49 @@
 using System.Collections.Generic;
+using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
-using System.Linq;
 
+/// <summary>
+/// Parametres audio et affichage. Persiste le volume via PlayerPrefs sans jamais forcer le plein ecran au demarrage.
+/// </summary>
 public class SettingsMenu : MonoBehaviour
 {
-    public AudioMixer audioMixer;
+    public const string CLE_VOLUME = "CautionAnomaly_Volume";
 
+    public AudioMixer audioMixer;
     public Dropdown resolutionDropdown;
+    public TMP_Dropdown resolutionDropdownTMP;
+    public Slider volumeSlider;
+    public Toggle fullScreenToggle;
 
     Resolution[] resolutions;
 
     public void Start()
     {
-        // Corrige : le parametre du lambda portait le meme nom que le champ "resolutions".
+        // Restaure le volume sauvegarde (0.8 par defaut).
+        float vol = PlayerPrefs.GetFloat(CLE_VOLUME, 0.8f);
+        if (volumeSlider != null)
+        {
+            volumeSlider.SetValueWithoutNotify(vol);
+        }
+        SetVolume(vol);
+
+        if (fullScreenToggle != null)
+        {
+            fullScreenToggle.SetValueWithoutNotify(Screen.fullScreen);
+        }
+
         resolutions = Screen.resolutions
             .Select(r => new Resolution { width = r.width, height = r.height })
             .Distinct()
             .ToArray();
 
-        // Corrige : aucune verification avant utilisation (NullReferenceException si non assigne).
-        if (resolutionDropdown == null)
+        if (resolutionDropdown == null && resolutionDropdownTMP == null)
         {
             return;
         }
-
-        resolutionDropdown.ClearOptions();
 
         List<string> options = new List<string>();
         int currentResolutionIndex = 0;
@@ -35,30 +52,39 @@ public class SettingsMenu : MonoBehaviour
         {
             string option = resolutions[i].width + "x" + resolutions[i].height;
             options.Add(option);
-
             if (resolutions[i].width == Screen.width && resolutions[i].height == Screen.height)
-            { 
+            {
                 currentResolutionIndex = i;
             }
-
         }
 
-        resolutionDropdown.AddOptions(options);
-        resolutionDropdown.value = currentResolutionIndex;
-        resolutionDropdown.RefreshShownValue();
-        Screen.fullScreen = true;
+        if (resolutionDropdown != null)
+        {
+            resolutionDropdown.ClearOptions();
+            resolutionDropdown.AddOptions(options);
+            resolutionDropdown.value = currentResolutionIndex;
+            resolutionDropdown.RefreshShownValue();
+        }
+        if (resolutionDropdownTMP != null)
+        {
+            resolutionDropdownTMP.ClearOptions();
+            resolutionDropdownTMP.AddOptions(options);
+            resolutionDropdownTMP.value = currentResolutionIndex;
+            resolutionDropdownTMP.RefreshShownValue();
+        }
+        // Corrige : ne force PLUS Screen.fullScreen = true a chaque ouverture de scene.
     }
 
     public void SetVolume(float volume)
     {
-        // Corrige : un AudioMixer attend des decibels (-80 a 0) et non la valeur brute du
-        // slider (0 a 1). Sans conversion, le volume etait quasiment muet des le depart.
+        float v = Mathf.Clamp(volume, 0.0001f, 1f);
+        PlayerPrefs.SetFloat(CLE_VOLUME, v);
         if (audioMixer == null)
         {
             return;
         }
 
-        float dB = volume > 0.0001f ? Mathf.Log10(volume) * 20f : -80f;
+        float dB = v > 0.0002f ? Mathf.Log10(v) * 20f : -80f;
         audioMixer.SetFloat("volume", dB);
     }
 
@@ -69,7 +95,6 @@ public class SettingsMenu : MonoBehaviour
 
     public void SetResolution(int resolutionIndex)
     {
-        // Corrige : index non verifie (la liste peut etre vide si aucune resolution detectee).
         if (resolutions == null || resolutionIndex < 0 || resolutionIndex >= resolutions.Length)
         {
             return;
@@ -78,5 +103,4 @@ public class SettingsMenu : MonoBehaviour
         Resolution resolution = resolutions[resolutionIndex];
         Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreen);
     }
-
 }

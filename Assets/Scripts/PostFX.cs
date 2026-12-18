@@ -87,6 +87,12 @@ public class PostFX : MonoBehaviour
     [Tooltip("Intensifie l'aberration pres de l'anomalie.")]
     public bool intensifyNearAnomaly = true;
 
+    [Tooltip("Reference directe au shader CautionAnomaly/PostFX pour eviter le stripping en build WebGL.")]
+    public Shader postFxShader;
+
+    [Tooltip("Transform explicite de l'anomalie (sinon repli sur BossManager).")]
+    public Transform cibleAnomalie;
+
     [Tooltip("Duree du battement du coeur quand la vie est basse.")]
     public float lowHealthPulseSpeed = 3f;
 
@@ -102,7 +108,7 @@ public class PostFX : MonoBehaviour
 
     private void OnEnable()
     {
-        shader = Shader.Find("CautionAnomaly/PostFX");
+        shader = postFxShader != null ? postFxShader : Shader.Find("CautionAnomaly/PostFX");
         if (shader == null)
         {
             Debug.LogWarning("PostFX : shader 'CautionAnomaly/PostFX' introuvable.");
@@ -119,7 +125,11 @@ public class PostFX : MonoBehaviour
             playerHealth.Damaged += OnPlayerDamaged;
         }
 
-        if (intensifyNearAnomaly && BossManager.instance != null && BossManager.instance.bosses != null
+        if (cibleAnomalie != null)
+        {
+            anomaly = cibleAnomalie;
+        }
+        else if (intensifyNearAnomaly && BossManager.instance != null && BossManager.instance.bosses != null
             && BossManager.instance.bosses.Length > 0 && BossManager.instance.bosses[0] != null)
         {
             anomaly = BossManager.instance.bosses[0].transform;
@@ -142,11 +152,7 @@ public class PostFX : MonoBehaviour
 
     private static PlayerHealth FindPlayerHealth()
     {
-        foreach (var ph in FindObjectsOfType<PlayerHealth>())
-        {
-            return ph;
-        }
-        return null;
+        return FindFirstObjectByType<PlayerHealth>();
     }
 
     private void OnPlayerDamaged()
@@ -196,10 +202,10 @@ public class PostFX : MonoBehaviour
             anomaly = BossManager.instance.bosses[0].transform;
         }
 
-        // Le voile de degats monte d'un coup puis retombe doucement.
+        // Corrige : utilisait damageRise (0,08 s) au lieu de damageFade (1,6/s) -> le flash disparaissait en 80 ms.
         if (damageFlash > 0f)
         {
-            damageFlash = Mathf.Max(0f, damageFlash - Time.unscaledDeltaTime / damageRise);
+            damageFlash = Mathf.Max(0f, damageFlash - Time.unscaledDeltaTime * Mathf.Max(0.1f, damageFade));
         }
 
         // Voile permanent proportionnel au manque de vie, avec battement.

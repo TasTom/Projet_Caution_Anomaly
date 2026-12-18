@@ -21,6 +21,17 @@ public class MobHealth : MonoBehaviour
              "jete en silence et le DPS reel plafonne a degats / immunite.")]
     public float hitImmunityDuration = 0.3f;
 
+    /// <summary>Declenche a chaque coup encaisse par ce mob (degats, position monde). Point d'accroche unique pour VFX/SFX/hitstop/nombres.</summary>
+    public static event System.Action<MobHealth, float> MobTouche;
+
+    /// <summary>Declenche a la mort de ce mob.</summary>
+    public static event System.Action<MobHealth> MobVaincu;
+
+    /// <summary>Vrai une fois le mob mort (bloque tout degat supplementaire et tout mouvement residuel).</summary>
+    public bool EstMort { get { return estMort; } }
+
+    private bool estMort = false;
+
     // Corrige : le singleton statique etait faux avec plusieurs mobs par scene (seule la
     // premiere instance s'enregistrait) et n'etait lu nulle part. Il est supprime.
 
@@ -45,8 +56,7 @@ public class MobHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        // Corrige : accolades manquantes (comme dans PlayerHealth) et barre non verifiee.
-        if (OnHitTime > 0)
+        if (estMort || OnHitTime > 0)
         {
             return;
         }
@@ -56,42 +66,53 @@ public class MobHealth : MonoBehaviour
         {
             mobBar.SetHealth(currentHealth);
         }
-        // Reglable, et non plus 0,76 code en dur : AttackArea empeche desormais un meme coup de
-        // compter deux fois, donc l'immunite n'a plus besoin de couvrir toute la cadence
-        // d'attaque du joueur. Elle ne sert plus que de filet de securite entre deux coups.
         OnHitTime = hitImmunityDuration;
 
-        // Verifie si le mob est a 0 PV.
-        // (Le commentaire d'origine parlait du joueur : c'etait une copie de PlayerHealth.)
+        if (MobTouche != null)
+        {
+            MobTouche(this, damage);
+        }
+
         if (currentHealth <= 0)
         {
             MobDie();
             return;
         }
-
     }
 
     public void MobDie()
     {
-        //jouer l'animation die
+        if (estMort)
+        {
+            return;
+        }
+        estMort = true;
+
         if (mobAnimator != null)
         {
             mobAnimator.SetBool("IsDead", true);
+            mobAnimator.SetBool("IsMoving", false);
         }
 
-        //bloquer le movement
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
         if (rb != null)
         {
             rb.simulated = false;
         }
 
+        // Masque le Canvas entier de la barre de vie (avant, seul le script etait desactive,
+        // laissant une barre vide flotter au-dessus des cadavres).
         if (mobBar != null)
         {
             mobBar.enabled = false;
+            mobBar.gameObject.SetActive(false);
         }
 
-        // Recompense le joueur : c'est ce qui remplit enfin la barre d'experience du HUD.
+        if (MobVaincu != null)
+        {
+            MobVaincu(this);
+        }
+
         if (PlayerLevel.instance != null)
         {
             PlayerLevel.instance.AddXp(GetXpReward());
@@ -109,7 +130,12 @@ public class MobHealth : MonoBehaviour
 
     public void MobRespawn()
     {
-        //bloquer le movement
+        estMort = false;
+        if (mobAnimator != null)
+        {
+            mobAnimator.SetBool("IsDead", false);
+        }
+
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
         if (rb != null)
         {
@@ -120,7 +146,7 @@ public class MobHealth : MonoBehaviour
 
         if (mobBar != null)
         {
-            // Corrige : MobDie desactivait la barre sans jamais la reactiver.
+            mobBar.gameObject.SetActive(true);
             mobBar.enabled = true;
             mobBar.SetHealth(currentHealth);
         }

@@ -105,29 +105,20 @@ public class GameOverManager : MonoBehaviour
 
     public void RetryButton()
     {
-        // Corrige : l'ordre d'origine (LoadScene puis Respawn) appliquait le soin a une
-        // instance detruite par le rechargement. On soigne donc d'abord, puis on remet l'etat
-        // global a zero et on recharge.
-        //
-        // Le soin est aujourd'hui du travail mort, et le commentaire d'origine le justifiait
-        // par un cas impossible : « utile si le joueur survit via DontDestroyOnLoadScene ».
-        // `DontDestroyOnLoadScene.objects` est VIDE dans la scene (`objects: []`) : la boucle
-        // d'Awake ne deplace rien, le joueur n'est jamais sorti de la scene, et le rechargement
-        // le detruit donc toujours. L'appel est conserve : il est correct, sans effet
-        // observable, et c'est le seul ordre qui tienne le jour ou le tableau sera rempli.
         if (PlayerHealth.instance != null)
         {
             PlayerHealth.instance.Respawn();
         }
 
         ResetGlobalState();
+        EtatRunJoueur.Reinitialiser();
 
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(false);
         }
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        TransitionScene.ChargerScene(SceneManager.GetActiveScene().name);
     }
 
     /// <summary>
@@ -161,10 +152,9 @@ public class GameOverManager : MonoBehaviour
 
     public void MainMenuButton()
     {
-        // Corrige : Time.timeScale et gameIsPaused survivent au changement de scene.
-        // Sans cette remise a zero, quitter en pause figeait le menu principal.
         ResetGlobalState();
-        SceneManager.LoadScene("Menu");
+        EtatRunJoueur.Reinitialiser();
+        TransitionScene.ChargerScene("Menu");
     }
 
     /// <summary>

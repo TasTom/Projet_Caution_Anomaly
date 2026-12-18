@@ -56,10 +56,16 @@ public class OrientationSouris : MonoBehaviour
 
     private void Update()
     {
-        // Pendant un dialogue le joueur ne joue pas : on ne touche pas a son orientation.
-        if (DialogueUI.IsOpen)
+        // Pendant un dialogue, la pause ou une fois mort, on fige l'orientation du sprite.
+        if (DialogueUI.IsOpen || PauseMenu.gameIsPaused
+            || (PlayerHealth.instance != null && PlayerHealth.instance.EstMort))
         {
             return;
+        }
+
+        if (cameraJeu == null)
+        {
+            cameraJeu = Camera.main;
         }
 
         Vector2 versSouris = DirectionVersSouris();

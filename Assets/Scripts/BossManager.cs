@@ -39,6 +39,13 @@ public class BossManager : MonoBehaviour
     [Tooltip("Duree du fondu entre deux musiques, en secondes.")]
     public float fadeDuration = 1f;
 
+    [Header("Sortie apres victoire")]
+    [Tooltip("Objet (portail/borne) active automatiquement a la victoire des boss.")]
+    public GameObject portailVictoire;
+
+    [Tooltip("Message secondaire affiche apres la banniere de victoire pour guider vers le portail.")]
+    public string messageSortie = "LA VOIE VERS LE VILLAGE EST OUVERTE";
+
     public static BossManager instance;
 
     /// <summary>Vrai une fois les boss vaincus.</summary>
@@ -122,10 +129,20 @@ public class BossManager : MonoBehaviour
     {
         victoryStarted = true;
         IsVictory = true;
+        SfxProceduraux.JouerVictoire();
 
         if (!string.IsNullOrEmpty(victoryMessage))
         {
-            MessageDisplay.Show(victoryMessage, 5f);
+            MessageDisplay.Show(victoryMessage, 4f);
+        }
+
+        if (portailVictoire != null)
+        {
+            portailVictoire.SetActive(true);
+            if (!string.IsNullOrEmpty(messageSortie))
+            {
+                MessageDisplay.Show(messageSortie, 3.5f);
+            }
         }
 
         AudioSource playing = fightStarted ? bossMusic : ambientMusic;

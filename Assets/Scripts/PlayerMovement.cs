@@ -38,6 +38,8 @@ namespace Cainos.PixelArtTopDown_Basic
         public float bounceTimer; // Temps restant pour l'esquive
 
         private CapsuleCollider2D collider2d;
+        private LayerMask excludeLayersInitiaux;
+        private int coucheMob = -1;
         private bool bounce = false;
         public Vector2 bounceDirection;
 
@@ -57,22 +59,53 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void Awake()
         {
-            if (instance != null)
+            if (instance != null && instance != this)
             {
                 return;
             }
             instance = this;
         }
 
+        private void OnDestroy()
+        {
+            if (instance == this)
+            {
+                instance = null;
+            }
+        }
+
         private void Start()
         {
-            animator = GetComponent<Animator>();
-            //collider2d = GetComponent<BoxCollider2D>();
+            if (animator == null) animator = GetComponent<Animator>();
+            if (rb == null) rb = GetComponent<Rigidbody2D>();
             collider2d = GetComponent<CapsuleCollider2D>();
-            // Corrige : variable locale materialPlayer supprimee (jamais lue).
+            if (collider2d != null)
+            {
+                excludeLayersInitiaux = collider2d.excludeLayers;
+            }
+            coucheMob = LayerMask.NameToLayer("Mob");
             initialSpeed = speed;
             Sprite = GetComponent<SpriteRenderer>();
+        }
 
+        /// <summary>
+        /// Active ou retire l'invulnerabilite d'esquive sans traverser les murs : on exclut
+        /// UNIQUEMENT la couche Mob du collider au lieu de desactiver la capsule entiere.
+        /// Avant ce correctif, desactiver CapsuleCollider2D permettait de rouler a travers les
+        /// batiments, falaises et limites de carte.
+        /// </summary>
+        private void AppliquerCollisionEsquive(bool enEsquive)
+        {
+            if (collider2d == null) return;
+            if (!collider2d.enabled) collider2d.enabled = true;
+            if (enEsquive && coucheMob >= 0)
+            {
+                collider2d.excludeLayers = excludeLayersInitiaux | (1 << coucheMob);
+            }
+            else
+            {
+                collider2d.excludeLayers = excludeLayersInitiaux;
+            }
         }
 
 
@@ -114,35 +147,19 @@ namespace Cainos.PixelArtTopDown_Basic
                 }
                 dodgeTimer = 0f;
 
-                // Meme invariant que le bloc de fin de FixedUpdate : la capsule n'est
-                // desactivee que pendant une esquive en cours, et IsDodge vient de retomber.
-                if (collider2d != null)
-                {
-                    collider2d.enabled = true;
-                }
+                // Meme invariant : l'esquive est coupee et la collision avec les mobs est rendue.
+                AppliquerCollisionEsquive(false);
                 return;
             }
 
             Vector2 dir = Vector2.zero;
 
-
-
-                // L'orientation de l'animator n'est PLUS ecrite ici : elle appartient desormais
-                // a OrientationSouris, qui fait regarder le joueur vers la souris. Deux
-                // ecrivains sur les memes parametres se combattraient — le dernier de la frame
-                // gagnerait, et l'orientation clignoterait entre les deux sources.
-                //
-                // Lectures directes du peripherique (Input System). Un clavier absent ne doit PAS
-                // sortir en tete : le `return` sauterait les minuteries d'esquive et de rebond,
-                // ainsi que le bloc de fin qui rend son collider au joueur — exactement la fuite
-                // d'etat que ce projet a corrigee trois fois (le rebond, le dialogue, la mort).
-                // Sans clavier on lit donc des touches « fausses », et le reste de FixedUpdate
-                // s'execute normalement : le joueur ne bouge pas, mais rien ne reste arme.
+                // Lectures directes du peripherique (Input System) : ZQSD/WASD + fleches directionnelles.
                 Keyboard clavier = Keyboard.current;
-                bool toucheGauche = clavier != null && clavier.aKey.isPressed;
-                bool toucheDroite = clavier != null && clavier.dKey.isPressed;
-                bool toucheHaut = clavier != null && clavier.wKey.isPressed;
-                bool toucheBas = clavier != null && clavier.sKey.isPressed;
+                bool toucheGauche = clavier != null && (clavier.aKey.isPressed || clavier.leftArrowKey.isPressed);
+                bool toucheDroite = clavier != null && (clavier.dKey.isPressed || clavier.rightArrowKey.isPressed);
+                bool toucheHaut = clavier != null && (clavier.wKey.isPressed || clavier.upArrowKey.isPressed);
+                bool toucheBas = clavier != null && (clavier.sKey.isPressed || clavier.downArrowKey.isPressed);
 
                 // Equivalent exact de l'ancien `if (A || D) dir.x = GetAxisRaw("Horizontal")` :
                 // l'axe legacy etait deja gate sur A et D, si bien que les liaisons manette de
@@ -188,10 +205,11 @@ namespace Cainos.PixelArtTopDown_Basic
 
                     if (directionEsquive != Vector2.zero)
                     {
-                        animator.SetBool("IsDodge", true);
+                        if (animator != null) animator.SetBool("IsDodge", true);
                         dodgeDirection = directionEsquive;
                         dodgeTimer = dodgeDuration;          // Réinitialiser le temps d'esquive
                         dodgeCooldownTimer = dodgeCooldown;  // Réinitialiser le temps de récupération
+                        SfxProceduraux.JouerEsquive();
                     }
                 }
 
@@ -264,18 +282,9 @@ namespace Cainos.PixelArtTopDown_Basic
                     animator.SetBool("IsMoving", false);
                     //animator.SetBool("IsMoving", dir.magnitude > 0);
                 }
-            //Création de l'invicibilité pendant l'esquive en désactivant le collider
-            if (animator.GetBool("IsDodge") == true)
-            {
-                //GetComponent<BoxCollider2D>().enabled = false; // Désactive le Rigidbody
-                GetComponent<CapsuleCollider2D>().enabled = false;
-
-            }
-            else
-            {
-                //GetComponent<BoxCollider2D>().enabled = true;  // Active le Rigidbody
-                GetComponent<CapsuleCollider2D>().enabled = true;
-            }
+            // Invulnerabilite aux mobs pendant l'esquive tout en restant bloque par les murs/batiments.
+            bool enEsquive = animator != null ? animator.GetBool("IsDodge") : (dodgeTimer > 0f);
+            AppliquerCollisionEsquive(enEsquive);
 
 
         }

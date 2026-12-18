@@ -86,49 +86,81 @@ public class SuiviCamera : MonoBehaviour
     public Vector2 coinMin = new Vector2(0f, 0f);
     public Vector2 coinMax = new Vector2(150f, 150f);
 
-    /// <summary>Vitesse de lissage courante, exige par SmoothDamp qui l'utilise en memoire.</summary>
     Vector3 vitesse;
-
     Camera cameraDuJeu;
+    float shakeTemps;
+    float shakeIntensite;
+    Vector3 basePosLisse;
+
+    public static SuiviCamera instance;
 
     void Awake()
     {
+        instance = this;
         cameraDuJeu = GetComponent<Camera>();
 
-        // Le tag plutot qu'un Find par nom : le joueur s'appelle « Player » aujourd'hui,
-        // mais c'est le tag qui fait foi partout ailleurs dans le projet (les mobs le
-        // testent, PlayerAttack s'y accroche).
         if (cible == null)
         {
             var trouve = GameObject.FindGameObjectWithTag("Player");
             if (trouve != null) cible = trouve.transform;
         }
+        basePosLisse = transform.position;
     }
 
-    /// <summary>
-    /// En LateUpdate et non en Update : la camera se place APRES que le joueur a bouge.
-    /// En Update, l'ordre entre les deux scripts depend de leur ordre d'execution, et la
-    /// camera afficherait regulierement une position vieille d'une frame — un tremblement
-    /// d'un pixel, exactement ce qu'on cherche a eviter en pixel art.
-    /// </summary>
+    void Start()
+    {
+        SnapSurCible();
+    }
+
+    /// <summary>Positionne immediatement la camera sur le joueur (evite un glissement au chargement de scene).</summary>
+    public void SnapSurCible()
+    {
+        if (cible == null)
+        {
+            var trouve = GameObject.FindGameObjectWithTag("Player");
+            if (trouve != null) cible = trouve.transform;
+        }
+        if (cible == null || cameraDuJeu == null) return;
+        Vector2 vise = (Vector2)cible.position + decalage;
+        if (garderDansLaCarte) vise = RamenerDansLaCarte(vise);
+        basePosLisse = new Vector3(vise.x, vise.y, transform.position.z);
+        transform.position = basePosLisse;
+        vitesse = Vector3.zero;
+    }
+
+    /// <summary>Micro-secousse de camera pour le juice d'impact en combat.</summary>
+    public void Secouer(float intensite, float duree)
+    {
+        shakeIntensite = Mathf.Max(shakeIntensite, intensite);
+        shakeTemps = Mathf.Max(shakeTemps, duree);
+    }
+
     void LateUpdate()
     {
+        if (cible == null)
+        {
+            var trouve = GameObject.FindGameObjectWithTag("Player");
+            if (trouve != null) cible = trouve.transform;
+        }
         if (cible == null || cameraDuJeu == null) return;
 
         Vector2 vise = (Vector2)cible.position + decalage;
-
         if (garderDansLaCarte) vise = RamenerDansLaCarte(vise);
 
-        // On conserve le z de la camera : c'est lui qui la place devant le plan du jeu
-        // (-10). Le fixer a 0 la mettrait dans le decor.
         Vector3 arrivee = new Vector3(vise.x, vise.y, transform.position.z);
+        basePosLisse = Vector3.SmoothDamp(basePosLisse, arrivee, ref vitesse,
+                                          Mathf.Max(0.0001f, tempsRattrapage));
 
-        // SmoothDamp prend un TEMPS, pas un facteur par frame — c'est tout l'objet de ce
-        // remplacement. `Time.deltaTime` (et non unscaled) fige la camera pendant une
-        // pause, ce qui est le comportement voulu : le joueur ne bouge plus, la camera non
-        // plus.
-        transform.position = Vector3.SmoothDamp(transform.position, arrivee, ref vitesse,
-                                                Mathf.Max(0.0001f, tempsRattrapage));
+        Vector3 decShake = Vector3.zero;
+        if (shakeTemps > 0f && !PauseMenu.gameIsPaused)
+        {
+            shakeTemps -= Time.unscaledDeltaTime;
+            float amp = shakeIntensite * Mathf.Clamp01(shakeTemps / 0.14f);
+            decShake = new Vector3(Random.Range(-amp, amp), Random.Range(-amp, amp), 0f);
+            if (shakeTemps <= 0f) shakeIntensite = 0f;
+        }
+
+        transform.position = basePosLisse + decShake;
     }
 
     /// <summary>
