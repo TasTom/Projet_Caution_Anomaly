@@ -982,7 +982,7 @@ namespace CautionAnomaly.EditorTools
                 if (pfHero != null)
                 {
                     hero = (GameObject)PrefabUtility.InstantiatePrefab(pfHero, gameplay);
-                    hero.transform.position = new Vector3(CENTRE.x, CENTRE.y - 14.2f, 0f);
+                    hero.transform.position = new Vector3(CENTRE.x, CENTRE.y - 12.6f, 0f);
                 }
                 if (pfHud != null)
                 {
@@ -1070,8 +1070,8 @@ namespace CautionAnomaly.EditorTools
                     postFx.scanlineIntensity = 0f;
                     postFx.tintAmount = 0f;
                     postFx.hueShift = 0f;
-                    postFx.vignetteIntensity = 0.26f;
-                    postFx.vignetteSoftness = 0.80f;
+                    postFx.vignetteIntensity = 1.15f;
+                    postFx.vignetteSoftness = 0.55f;
                     postFx.saturation = 1.08f;
                     postFx.contrast = 1.06f;
                     postFx.intensifyNearAnomaly = false;

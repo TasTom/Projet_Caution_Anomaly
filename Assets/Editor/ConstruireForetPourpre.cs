@@ -78,14 +78,14 @@ namespace CautionAnomaly.EditorTools
 
             var postFx = camGo.AddComponent<PostFX>();
             postFx.postFxShader = Shader.Find("CautionAnomaly/PostFX");
-            postFx.aberration = 0.25f;
-            postFx.scanlineIntensity = 0.04f;
-            postFx.vignetteIntensity = 0.36f;
-            postFx.vignetteSoftness = 0.78f;
-            postFx.saturation = 1.04f;
-            postFx.contrast = 1.08f;
-            postFx.tintAmount = 0.10f;
-            postFx.tintColor = new Color(0.42f, 0.26f, 0.62f, 1f);
+            postFx.aberration = 0.22f;
+            postFx.scanlineIntensity = 0.02f;
+            postFx.vignetteIntensity = 0.98f;
+            postFx.vignetteSoftness = 0.62f;
+            postFx.saturation = 1.06f;
+            postFx.contrast = 1.06f;
+            postFx.tintAmount = 0.16f;
+            postFx.tintColor = new Color(0.84f, 0.74f, 1.00f, 1f);
             postFx.intensifyNearAnomaly = true;
 
             // 2. Racine monde & sous-groupes
@@ -482,26 +482,25 @@ namespace CautionAnomaly.EditorTools
                     float wx = ((x + 0.5f) / w - 0.5f) * MONDE_LARG;
                     var p = new Vector2(wx, wy);
 
+                    // Canaux exacts de VillageTerrain25D.shader : R=Terre, G=Dalles, B=SousBois, A=PrairieDoree(0)
                     float n = (Mathf.PerlinNoise((wx + 50f) * 0.18f, (wy + 50f) * 0.18f) - 0.5f) * 0.9f;
                     float dSentier = DistanceSentierForet(p) + n * 0.65f;
-                    float pTerre = 1f - SmoothEdge(2.0f, 3.8f, dSentier);
+                    float rTerre = 1f - SmoothEdge(2.0f, 3.8f, dSentier);
 
                     // Dallage ancien dans le Sanctuaire Sud et sous la Borne Nord
                     float dArene = Vector2.Distance(p, new Vector2(0f, -14.2f)) + n * 0.7f;
                     float dBorne = Vector2.Distance(p, new Vector2(0f, 19.2f)) + n * 0.4f;
-                    float pPave = Mathf.Max(1f - SmoothEdge(6.4f, 8.2f, dArene), 1f - SmoothEdge(2.0f, 3.2f, dBorne));
+                    float gDalles = Mathf.Max(1f - SmoothEdge(6.4f, 8.2f, dArene), 1f - SmoothEdge(2.2f, 3.4f, dBorne));
 
-                    float pHerbe = Mathf.Clamp01(1f - Mathf.Max(pTerre, pPave));
-                    float somme = Mathf.Max(0.001f, pHerbe + pTerre + pPave);
-                    pHerbe /= somme; pTerre /= somme; pPave /= somme;
+                    // Sous-bois moussu sombre en dehors des clairieres & sentiers
+                    float horsClairiere = EstSurZoneJouableForet(p, 0.8f) ? 0.28f : 0.92f;
+                    float bSousBois = Mathf.Clamp01(horsClairiere + n * 0.15f);
 
-                    // Alpha < 0.5 assombrit le sol vers une ambiance forestiere crepusculaire
-                    float lumiere = Mathf.Lerp(0.32f, 0.62f, Mathf.Max(pTerre, pPave));
                     px[y * w + x] = new Color32(
-                        (byte)Mathf.RoundToInt(pHerbe * 255f),
-                        (byte)Mathf.RoundToInt(pTerre * 255f),
-                        (byte)Mathf.RoundToInt(pPave * 255f),
-                        (byte)Mathf.RoundToInt(lumiere * 255f));
+                        (byte)Mathf.RoundToInt(Mathf.Clamp01(rTerre) * 255f),
+                        (byte)Mathf.RoundToInt(Mathf.Clamp01(gDalles) * 255f),
+                        (byte)Mathf.RoundToInt(Mathf.Clamp01(bSousBois) * 255f),
+                        0);
                 }
             }
             tex.SetPixels32(px);

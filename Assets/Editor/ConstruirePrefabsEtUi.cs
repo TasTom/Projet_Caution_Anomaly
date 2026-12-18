@@ -886,9 +886,9 @@ namespace CautionAnomaly.EditorTools
             // -----------------------------------------------------------------
             // B. RAPPEL DISCRET DES TOUCHES EN BAS A GAUCHE (non bloquant)
             // -----------------------------------------------------------------
-            var rappelTouches = CreerPanneau("Rappel_Touches", root.transform, spPanneau, new Color(1f, 1f, 1f, 0.72f),
+            var rappelTouches = CreerPanneau("Rappel_Touches", root.transform, spPanneau, new Color(1f, 1f, 1f, 0.78f),
                 new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f),
-                new Vector2(52f, 34f), new Vector2(560f, 38f));
+                new Vector2(52f, 32f), new Vector2(720f, 38f));
             var txtTouches = CreerTmp("Texte_Touches", rappelTouches.transform,
                 "ZQSD : Bouger   |   Clic : Epee   |   Espace : Esquive   |   E : Interagir   |   Echap : Pause",
                 fontCorps, 15f, COL_MIEL, TextAlignmentOptions.Center);
