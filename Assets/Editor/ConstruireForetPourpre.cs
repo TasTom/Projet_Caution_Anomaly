@@ -338,9 +338,12 @@ namespace CautionAnomaly.EditorTools
             var pfBossSlime = AssetDatabase.LoadAssetAtPath<GameObject>(ConstruirePrefabsEtUi.DOSSIER_PREFAB + "/Boss_Slime_52.prefab");
             var pfBossChomp = AssetDatabase.LoadAssetAtPath<GameObject>(ConstruirePrefabsEtUi.DOSSIER_PREFAB + "/Boss_Chomp_52.prefab");
 
+            // Les deux premiers slimes sont a plus de 9,9 unites de l'arrivee (0, 16) : le rayon de poursuite de
+            // MobBasic est de 8. A (-2.4, 9.2) et (2.8, 7.6) le premier tombait a 7,2 — le joueur etait attaque et
+            // repousse contre le mur nord des son arrivee, dans la clairiere censee etre sure (20 PV perdus en 3 s).
             Vector2[] slimesPos =
             {
-                new Vector2(-2.4f,  9.2f), new Vector2( 2.8f,  7.6f),
+                new Vector2(-3.4f,  6.2f), new Vector2( 3.2f,  6.6f),
                 new Vector2(-3.2f,  2.4f), new Vector2( 2.6f, -1.2f),
                 new Vector2(-1.4f, -4.6f),
             };
