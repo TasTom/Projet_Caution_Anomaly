@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
@@ -609,9 +610,21 @@ namespace CautionAnomaly.EditorTools
                 PoserAsset60(mobilier, "Etal_Marche", "etal_marche", new Vector2(-3.55f, 1.25f),
                     1.0f, false, new Vector2(2.0f, 1.0f), 0.5f, 0f, layerPropsSolide, null,
                     new Vector2(2.7f, 1.3f), 0.25f, rayonGarde: 2.2f);
-                PoserAsset60(mobilier, "Panneau_Quetes", "panneau_quetes", new Vector2(3.55f, 1.95f),
+                var panneauQuetes = PoserAsset60(mobilier, "Panneau_Quetes", "panneau_quetes", new Vector2(3.55f, 1.95f),
                     1.0f, false, new Vector2(1.2f, 0.6f), 0.35f, 0f, layerPropsSolide, null,
                     new Vector2(1.9f, 0.9f), 0.18f, rayonGarde: 1.8f);
+                var colPanneau = panneauQuetes.AddComponent<CircleCollider2D>();
+                colPanneau.isTrigger = true;
+                colPanneau.radius = 2.0f;
+                colPanneau.offset = new Vector2(0f, 0.4f);
+                var dialPanneau = panneauQuetes.AddComponent<NpcDialogue>();
+                dialPanneau.npcName = "PANNEAU DU BOURG";
+                dialPanneau.interactionRadius = 2.0f;
+                dialPanneau.lines = new[]
+                {
+                    "AVIS AUX HABITANTS : MARCHE D'AUTOMNE SUR LA PLACE TOUS LES MATINS.",
+                    "SENTIER SUD : ROUTE DE LA FORET POURPRE — SOYEZ PRUDENTS AU-DELA DE L'ARCHE."
+                };
                 PoserAsset60(mobilier, "Banc_Ouest", "banc_bois", new Vector2(-2.75f, -2.35f),
                     1.0f, false, new Vector2(1.5f, 0.6f), 0.35f, 0f, layerPropsSolide, null,
                     new Vector2(2.0f, 0.85f), 0.15f, rayonGarde: 1.6f);
@@ -895,32 +908,138 @@ namespace CautionAnomaly.EditorTools
                 }
 
                 // -----------------------------------------------------------------
-                // G. 6 HABITANTS / PNJ ANCRÉS DANS LEUR QUARTIER
+                // G. 6 HABITANTS / PNJ INTERACTIFS (QUOTIDIEN PUR, ZERO ANOMALIE !)
                 // -----------------------------------------------------------------
-                (string nom, string cle, Vector2 pos)[] pnjs =
+                (string nom, string cle, string nomAffiche, string portrait, Vector2 pos, string[] lignes)[] pnjs =
                 {
-                    ("PNJ_Marchande",  "pnj_marchande",  new Vector2( -9.2f,  1.8f)),
-                    ("PNJ_Sage",       "pnj_sage",       new Vector2(  1.1f, 13.8f)),
-                    ("PNJ_Herboriste", "pnj_herboriste", new Vector2( 10.2f,  2.2f)),
-                    ("PNJ_Forgeron",   "pnj_forgeron",   new Vector2( 13.4f, -4.6f)),
-                    ("PNJ_Enfant",     "pnj_enfant",     new Vector2(  1.7f, -0.7f)),
-                    ("PNJ_Chien",      "pnj_chien",      new Vector2(  2.5f, -1.0f)),
+                    ("PNJ_Marchande",  "pnj_marchande",  "MARGOT LA MARCHANDE", "portrait_marchande", new Vector2( -9.2f,  1.8f), new[]
+                    {
+                        "BONJOUR ! LES POMMES DU VERGER VIENNENT JUSTE D'ARRIVER CE MATIN.",
+                        "SI TU CHERCHES DES PROVISIONS POUR LA ROUTE, MES PANIERS SONT PLEINS.",
+                        "LE PAIN DU FOURNIL SENT ENCORE JUSQU'A LA PLACE, UN VRAI BONHEUR."
+                    }),
+                    ("PNJ_Sage",       "pnj_sage",       "MAITRE ALDER",        "portrait_sage",      new Vector2(  1.1f, 13.8f), new[]
+                    {
+                        "L'AIR EST DOUX SUR LE PLATEAU AUJOURD'HUI. ON VOIT LOIN PAR-DESSUS LES TOITS.",
+                        "J'AI NOTE LA DATE DES PROCHAINES VENDANGES DANS LE GRAND REGISTRE.",
+                        "PRENDS LE TEMPS DE RESPIRER ICI, LES JOURNEES PASSENT VITE AU BOURG."
+                    }),
+                    ("PNJ_Herboriste", "pnj_herboriste", "LINA L'HERBORISTE",   "portrait_herboriste", new Vector2( 10.2f,  2.2f), new[]
+                    {
+                        "J'AI CUEILLI DU THYM SAUVAGE ET DE LA CAMOMILLE SUR LES HAUTEURS.",
+                        "UNE TISANE CHAUDE AU SOIR APAISE LES JAMBES FATIGUEES.",
+                        "LES JARDINIERES DE LA PLACE SONT MAGNIFIQUES CETTE SAISON, N'EST-CE PAS ?"
+                    }),
+                    ("PNJ_Forgeron",   "pnj_forgeron",   "BRAM LE FORGERON",    "portrait_forgeron",  new Vector2( 13.4f, -4.6f), new[]
+                    {
+                        "HA ! LE FER CHAUFFE BIEN AUJOURD'HUI, L'ENCLUME CHANTE DEPUIS L'AUBE.",
+                        "UN BON TRANCHANT ET UNE BOUCLE SOLIDE, VOILA CE QUI DURE TOUTE UNE VIE.",
+                        "PASSE QUAND TU VEUX SI TA LAME A BESOIN D'UN COUP DE MEULE."
+                    }),
+                    ("PNJ_Enfant",     "pnj_enfant",     "TOMAS",               "portrait_enfant",    new Vector2(  1.4f, -0.7f), new[]
+                    {
+                        "REGARDE ! FILOU SAIT SAUTER AU-DESSUS DU BANC QUAND JE SIFFLE !",
+                        "ON FAIT LA COURSE AUTOUR DU PUITS ? JE PARIE QUE JE VAIS PLUS VITE QUE TOI !"
+                    }),
+                    ("PNJ_Chien",      "pnj_chien",      "FILOU",               "portrait_chien",     new Vector2(  2.9f, -1.1f), new[]
+                    {
+                        "WOUF ! WOUF !",
+                        "(IL REMUE LA QUEUE AVEC ENTHOUSIASME ET POUSSE TON GENOU DE LA TRUFFE.)"
+                    }),
                 };
                 for (int i = 0; i < pnjs.Length; i++)
                 {
-                    var go = PoserAsset60(habitants, pnjs[i].nom, pnjs[i].cle, pnjs[i].pos, 1.0f, false,
+                    var p = pnjs[i];
+                    var go = PoserAsset60(habitants, p.nom, p.cle, p.pos, 1.0f, false,
                         default, 0f, 0f, -1, null, new Vector2(0.88f, 0.48f), 0.08f);
                     var anim = go.AddComponent<AmbianceVillage>();
                     anim.mode = AmbianceVillage.Mode.RespirationPnj;
                     anim.amplitude = 0.025f;
                     anim.frequence = 2.1f + i * 0.22f;
                     anim.dephasage = i * 0.9f;
+
+                    var trig = go.AddComponent<CircleCollider2D>();
+                    trig.isTrigger = true;
+                    trig.radius = 1.95f;
+                    trig.offset = new Vector2(0f, 0.4f);
+
+                    var dial = go.AddComponent<NpcDialogue>();
+                    dial.npcName = p.nomAffiche;
+                    dial.portrait = AssetDatabase.LoadAssetAtPath<Sprite>(ConstruirePrefabsEtUi.DOSSIER_UI + "/Portraits/" + p.portrait + ".png");
+                    dial.lines = p.lignes;
+                    dial.interactionRadius = 1.95f;
                 }
 
                 // -----------------------------------------------------------------
-                // H. PARTICULES DE FEUILLES D'AUTOMNE & CAMÉRA
+                // H. GAMEPLAY JOUABLE : HERO_52, HUD_JEU, PORTAIL SUD, MUSIQUE, LIMITES
                 // -----------------------------------------------------------------
                 CreerParticulesAmbiance(ambiance);
+
+                var gameplay = Creer("Gameplay_Village", racine.transform).transform;
+                var pfHero = AssetDatabase.LoadAssetAtPath<GameObject>(ConstruirePrefabsEtUi.DOSSIER_PREFAB + "/Hero_52.prefab");
+                var pfHud = AssetDatabase.LoadAssetAtPath<GameObject>(ConstruirePrefabsEtUi.DOSSIER_PREFAB + "/HUD_Jeu.prefab");
+                GameObject hero = null;
+                if (pfHero != null)
+                {
+                    hero = (GameObject)PrefabUtility.InstantiatePrefab(pfHero, gameplay);
+                    hero.transform.position = new Vector3(CENTRE.x, CENTRE.y - 14.2f, 0f);
+                }
+                if (pfHud != null)
+                {
+                    var hud = (GameObject)PrefabUtility.InstantiatePrefab(pfHud, gameplay);
+                    ConstruirePrefabsEtUi.RelierHeroEtHud(hero, hud);
+                    var md = hud.GetComponent<MessageDisplay>();
+                    if (md != null)
+                    {
+                        md.introMessage = "LE BOURG — REFUGE DES VEILLEURS";
+                        md.introDuration = 3.2f;
+                    }
+                    var gmGo = hud.GetComponent<GameOverManager>();
+                    if (gmGo != null) gmGo.repriseAutorisee = false;
+                }
+                ConstruirePrefabsEtUi.AssurerEventSystem(gameplay);
+                gameplay.gameObject.AddComponent<JuiceCombat>();
+
+                // Musique douce du village (routee sur MainMixer)
+                var musGo = Creer("Musique_Village", gameplay);
+                var musSrc = musGo.AddComponent<AudioSource>();
+                musSrc.clip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Musique/Sun Tribe interior.ogg");
+                musSrc.loop = true;
+                musSrc.playOnAwake = true;
+                musSrc.volume = 0.42f;
+                var mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>("Assets/Musique/MainMixer.mixer");
+                if (mixer != null)
+                {
+                    var grps = mixer.FindMatchingGroups("Master");
+                    if (grps != null && grps.Length > 0) musSrc.outputAudioMixerGroup = grps[0];
+                }
+
+                // Portail d'expedition au sud de l'arche vers la Foret Pourpre
+                var portailSud = Creer("Portail_Foret_Pourpre", gameplay);
+                portailSud.transform.position = new Vector3(CENTRE.x, CENTRE.y - 19.2f, 0f);
+                var colPortail = portailSud.AddComponent<BoxCollider2D>();
+                colPortail.isTrigger = true;
+                colPortail.size = new Vector2(4.6f, 2.2f);
+                var psScript = portailSud.AddComponent<PortailScene>();
+                psScript.sceneDestination = "ForetPourpre";
+                psScript.pointApparition = "Nord";
+                psScript.conserverProgression = true;
+                psScript.demanderToucheE = true;
+                psScript.libelleDestination = "ENTRER DANS LA FORET POURPRE";
+                PoserHaloAdditif("Halo_Portail_Sud", new Vector2(0f, -19.2f), 2.8f, new Color(0.76f, 0.44f, 0.98f, 0.55f), 77, 0.08f);
+
+                // Limites invisibles peripheriques du Village (empeche de sortir de la foret)
+                void PoserBord(string n, Vector2 relPos, Vector2 sz)
+                {
+                    var m = Creer(n, gameplay);
+                    m.transform.position = new Vector3(CENTRE.x + relPos.x, CENTRE.y + relPos.y, 0f);
+                    if (layerMur >= 0) m.layer = layerMur;
+                    m.AddComponent<BoxCollider2D>().size = sz;
+                }
+                PoserBord("Limite_Nord",  new Vector2(  0f,  23.5f), new Vector2(72f, 2f));
+                PoserBord("Limite_Sud",   new Vector2(  0f, -22.5f), new Vector2(72f, 2f));
+                PoserBord("Limite_Ouest", new Vector2(-31f,   0.0f), new Vector2(2f, 52f));
+                PoserBord("Limite_Est",   new Vector2( 31f,   0.0f), new Vector2(2f, 52f));
 
                 var cam = cameras[0];
                 Undo.RecordObjects(new Object[] { cam, cam.transform }, "Cadrer Village 2.5D");
@@ -933,10 +1052,20 @@ namespace CautionAnomaly.EditorTools
                 cam.transparencySortMode = TransparencySortMode.CustomAxis;
                 cam.transparencySortAxis = Vector3.up;
 
+                var suiviCam = cam.GetComponent<SuiviCamera>();
+                if (suiviCam == null) suiviCam = cam.gameObject.AddComponent<SuiviCamera>();
+                suiviCam.cible = hero != null ? hero.transform : null;
+                suiviCam.tempsRattrapage = 0.16f;
+                suiviCam.decalage = new Vector2(0f, 0.5f);
+                suiviCam.garderDansLaCarte = true;
+                suiviCam.coinMin = CENTRE + new Vector2(-41f, -36f);
+                suiviCam.coinMax = CENTRE + new Vector2( 41f,  36f);
+
                 var postFx = cam.GetComponent<PostFX>();
                 if (postFx != null)
                 {
                     Undo.RecordObject(postFx, "Calibrer PostFX Village");
+                    postFx.postFxShader = Shader.Find("CautionAnomaly/PostFX");
                     postFx.aberration = 0f;
                     postFx.scanlineIntensity = 0f;
                     postFx.tintAmount = 0f;
