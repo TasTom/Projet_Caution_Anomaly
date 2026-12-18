@@ -1190,7 +1190,9 @@ chargement de scène n'existe depuis `Roguelike` à ce jour.
 >   Constaté le 2026-12-18 : avec `isFocused = true`, un clic gauche injecté sur un slime lui retire 25 PV (75 → 50 → 25 → 0),
 >   **un seul coup par clic** (les deux colliders du mob ne doublent pas les dégâts), sans erreur — l'attaque réelle est
 >   donc vérifiée. Avec `isFocused = false`, le clavier (`E`) s'enregistre (`isPressed`) mais n'ouvre pas le dialogue : non
->   concluant, à ne pas lire comme un défaut. Aucun réglage d'`InputSettings` n'y a rien changé. Pour la logique pure, l'appel
+>   concluant, à ne pas lire comme un défaut.
+>   **`E` a été vérifié de bout en bout dans le build WebGL** (vraies touches dans le navigateur) : il ouvre le dialogue du
+>   Sage au spawn du Tuto et le fait avancer, sans erreur console. Aucun réglage d'`InputSettings` n'y a rien changé. Pour la logique pure, l'appel
 >   direct (`TakeDamage`, `DialogueUI.Open`, `TransitionScene.ChargerScene`) depuis une classe d'éditeur temporaire reste
 >   le plus fiable.
 > - **`capture_game_view --source screen`** pour voir le HUD et les dialogues (la source `camera` ne les montre pas).
