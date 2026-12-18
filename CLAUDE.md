@@ -1192,7 +1192,10 @@ chargement de scène n'existe depuis `Roguelike` à ce jour.
 >   donc vérifiée. Avec `isFocused = false`, le clavier (`E`) s'enregistre (`isPressed`) mais n'ouvre pas le dialogue : non
 >   concluant, à ne pas lire comme un défaut.
 >   **`E` a été vérifié de bout en bout dans le build WebGL** (vraies touches dans le navigateur) : il ouvre le dialogue du
->   Sage au spawn du Tuto et le fait avancer, sans erreur console. Aucun réglage d'`InputSettings` n'y a rien changé. Pour la logique pure, l'appel
+>   Sage au spawn du Tuto et le fait avancer, sans erreur console.
+>   **Le déplacement se teste aussi dans le navigateur** : `key w repeat 100` ne bouge rien (chaque appui est trop bref pour
+>   `FixedUpdate`, qui lit `isPressed`), mais un `KeyboardEvent` `keydown` synthétique envoyé au `window` et au `canvas`, suivi
+>   d'un `keyup` 1,5 s plus tard (`javascript_tool`), fait avancer le joueur du Village jusqu'à la place du puits (2026-12-18). Aucun réglage d'`InputSettings` n'y a rien changé. Pour la logique pure, l'appel
 >   direct (`TakeDamage`, `DialogueUI.Open`, `TransitionScene.ChargerScene`) depuis une classe d'éditeur temporaire reste
 >   le plus fiable.
 > - **`capture_game_view --source screen`** pour voir le HUD et les dialogues (la source `camera` ne les montre pas).
