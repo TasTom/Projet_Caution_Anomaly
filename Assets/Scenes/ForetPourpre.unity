@@ -61818,6 +61818,10 @@ PrefabInstance:
       propertyPath: introDuration
       value: 3.5
       objectReference: {fileID: 0}
+    - target: {fileID: 6025016334076022281, guid: b23a21c1d050fda44827063f4a926895, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 6993519018158343014, guid: b23a21c1d050fda44827063f4a926895, type: 3}
       propertyPath: m_Name
       value: HUD_Jeu
@@ -92601,7 +92605,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4536, y: 0.0215}
-    oldSize: {x: 2.609375, y: 2.5390625}
+    oldSize: {x: 2.03125, y: 2.0859375}
     newSize: {x: 2.609375, y: 2.5390625}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -105931,7 +105935,7 @@ ParticleSystem:
         m_RotationOrder: 4
     z:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
