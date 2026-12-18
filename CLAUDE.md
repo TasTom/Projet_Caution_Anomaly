@@ -1177,6 +1177,26 @@ chargement de scène n'existe depuis `Roguelike` à ce jour.
 
 ## 7. Aide-mémoire CLI
 
+> **Jouer le jeu depuis le CLI — ce qui marche et ce qui ne marche pas (2026-12-18).**
+>
+> - **Le build WebGL est le banc le plus fiable.** `unity command build --target WebGL --outputPath <dossier hors projet> --confirm true`
+>   (~100 s en incrémental), un `python -m http.server` sur le dossier, puis le navigateur intégré : de vrais clics et de
+>   vraies touches, et la console du navigateur montre les erreurs propres à WebGL (c'est comme ça qu'on a trouvé le
+>   `Kernel 'ReadPixels' not found` de `FOVManager`, invisible dans l'éditeur).
+> - **Injecter des touches dans l'éditeur ne tient pas.** `InputSystem.QueueStateEvent` pose bien la touche, mais
+>   `backgroundBehavior = ResetAndDisableNonBackgroundDevices` la remet à zéro dès que la fenêtre Unity n'a pas le
+>   focus — ce qui est toujours le cas depuis le CLI. Aucun réglage tenté (`IgnoreFocus`, `AllDeviceInputAlwaysGoesToGameView`)
+>   n'y a changé quoi que ce soit. On teste donc la **logique** par appel direct (`TakeDamage`, `DialogueUI.Open`,
+>   `TransitionScene.ChargerScene`) depuis une classe d'éditeur temporaire, pas l'entrée.
+> - **`capture_game_view --source screen`** pour voir le HUD et les dialogues (la source `camera` ne les montre pas).
+> - **Une `eval` ne peut pas contenir de littéral de chaîne** : une classe d'éditeur temporaire avec des méthodes nommées
+>   est plus simple que d'écrire les chaînes caractère par caractère. Elle se supprime après usage (§6).
+> - **Les ennemis ne doivent pas être à portée de poursuite de l'arrivée.** `MobBasic` poursuit dans un rayon de 8 : tout
+>   ennemi plus proche que ça d'un point d'apparition attaque le joueur avant qu'il ait bougé. La ForetPourpre l'a
+>   démontré (20 PV perdus en 3 s à l'arrivée) ; les deux premiers slimes sont désormais à plus de 9,9 unités de (0, 16).
+> - **Unity re-sérialise `Oswald Bold SDF.asset` (pack TextMesh Pro) à chaque ouverture** : `git checkout --` sur ce
+>   fichier avant de commiter.
+
 ```bash
 # État
 unity status                                      # éditeur connecté ?
