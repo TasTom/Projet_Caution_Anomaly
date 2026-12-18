@@ -1173,6 +1173,7 @@ namespace CautionAnomaly.EditorTools
             vel.enabled = true;
             vel.x = new ParticleSystem.MinMaxCurve(0.24f, 0.44f);
             vel.y = new ParticleSystem.MinMaxCurve(0.45f, 0.74f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f, 0f); // meme mode que x et y : Unity exige les trois courbes dans le meme mode
 
             var sz = ps.sizeOverLifetime;
             sz.enabled = true;
@@ -1214,6 +1215,7 @@ namespace CautionAnomaly.EditorTools
             var vel = ps.velocityOverLifetime; vel.enabled = true;
             vel.x = new ParticleSystem.MinMaxCurve(0.32f, 0.78f);
             vel.y = new ParticleSystem.MinMaxCurve(-0.42f, -0.12f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f, 0f); // meme mode que x et y : Unity exige les trois courbes dans le meme mode
             var rend = go.GetComponent<ParticleSystemRenderer>();
             rend.sortingLayerName = "Props";
             rend.sortingOrder = 40;

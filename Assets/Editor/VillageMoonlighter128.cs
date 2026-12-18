@@ -939,6 +939,7 @@ namespace CautionAnomaly.EditorTools
             vel.enabled = true;
             vel.x = new ParticleSystem.MinMaxCurve(0.35f, 0.85f);
             vel.y = new ParticleSystem.MinMaxCurve(-0.45f, -0.15f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f, 0f); // meme mode que x et y : Unity exige les trois courbes dans le meme mode
 
             var rend = go.GetComponent<ParticleSystemRenderer>();
             rend.sortingLayerName = "Props";

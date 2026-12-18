@@ -1834,7 +1834,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6517, y: 0.068}
-    oldSize: {x: 1.390625, y: 0.8046875}
+    oldSize: {x: 1.3046875, y: 0.8359375}
     newSize: {x: 1.390625, y: 0.8046875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -2174,7 +2174,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0673}
-    oldSize: {x: 1.984375, y: 0.8125}
+    oldSize: {x: 2.25, y: 0.9765625}
     newSize: {x: 1.984375, y: 0.8125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -3252,7 +3252,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -4827,7 +4827,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4848, y: 0.0109}
-    oldSize: {x: 5.1328125, y: 5}
+    oldSize: {x: 5.3359375, y: 4.8125}
     newSize: {x: 5.1328125, y: 5}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -5443,7 +5443,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4848, y: 0.0109}
-    oldSize: {x: 5.1328125, y: 5}
+    oldSize: {x: 5.3359375, y: 4.8125}
     newSize: {x: 5.1328125, y: 5}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -7282,7 +7282,7 @@ ParticleSystem:
         m_RotationOrder: 4
     z:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -8928,7 +8928,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6385, y: 0.0231}
-    oldSize: {x: 1.15625, y: 2.3671875}
+    oldSize: {x: 1.3046875, y: 1.7421875}
     newSize: {x: 1.15625, y: 2.3671875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -9711,7 +9711,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0673}
-    oldSize: {x: 1.984375, y: 0.8125}
+    oldSize: {x: 2.25, y: 0.9765625}
     newSize: {x: 1.984375, y: 0.8125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -11323,7 +11323,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6385, y: 0.0231}
-    oldSize: {x: 1.15625, y: 2.3671875}
+    oldSize: {x: 1.3046875, y: 1.7421875}
     newSize: {x: 1.15625, y: 2.3671875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -13563,7 +13563,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4976, y: 0.0338}
-    oldSize: {x: 1.6328125, y: 1.6171875}
+    oldSize: {x: 1.671875, y: 1.1171875}
     newSize: {x: 1.6328125, y: 1.6171875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -18118,7 +18118,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4933, y: 0.0099}
-    oldSize: {x: 5.796875, y: 5.5234375}
+    oldSize: {x: 5.890625, y: 5.1953125}
     newSize: {x: 5.796875, y: 5.5234375}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -23213,7 +23213,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4931, y: 0.0449}
-    oldSize: {x: 1.703125, y: 1.21875}
+    oldSize: {x: 1.8125, y: 1.1484375}
     newSize: {x: 1.703125, y: 1.21875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -27717,7 +27717,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -28154,7 +28154,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0673}
-    oldSize: {x: 1.984375, y: 0.8125}
+    oldSize: {x: 2.25, y: 0.9765625}
     newSize: {x: 1.984375, y: 0.8125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -35025,7 +35025,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0199}
-    oldSize: {x: 2.34375, y: 2.75}
+    oldSize: {x: 2.4296875, y: 2.609375}
     newSize: {x: 2.34375, y: 2.75}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -37856,7 +37856,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6385, y: 0.0231}
-    oldSize: {x: 1.15625, y: 2.3671875}
+    oldSize: {x: 1.3046875, y: 1.7421875}
     newSize: {x: 1.15625, y: 2.3671875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -43358,7 +43358,7 @@ ParticleSystem:
         m_RotationOrder: 4
     z:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -50287,7 +50287,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4931, y: 0.0449}
-    oldSize: {x: 1.703125, y: 1.21875}
+    oldSize: {x: 1.8125, y: 1.1484375}
     newSize: {x: 1.703125, y: 1.21875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -52193,7 +52193,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -57285,7 +57285,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6517, y: 0.068}
-    oldSize: {x: 1.390625, y: 0.8046875}
+    oldSize: {x: 1.3046875, y: 0.8359375}
     newSize: {x: 1.390625, y: 0.8046875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -62979,7 +62979,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -63899,7 +63899,7 @@ ParticleSystem:
         m_RotationOrder: 4
     z:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -68991,7 +68991,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -69774,7 +69774,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -71511,7 +71511,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0458}
-    oldSize: {x: 1.6328125, y: 1.1953125}
+    oldSize: {x: 1.2890625, y: 1.125}
     newSize: {x: 1.6328125, y: 1.1953125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -72957,7 +72957,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6517, y: 0.068}
-    oldSize: {x: 1.390625, y: 0.8046875}
+    oldSize: {x: 1.3046875, y: 0.8359375}
     newSize: {x: 1.390625, y: 0.8046875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -77052,7 +77052,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6517, y: 0.068}
-    oldSize: {x: 1.390625, y: 0.8046875}
+    oldSize: {x: 1.3046875, y: 0.8359375}
     newSize: {x: 1.390625, y: 0.8046875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -77320,7 +77320,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -80368,7 +80368,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0393}
-    oldSize: {x: 2.3984375, y: 1.390625}
+    oldSize: {x: 2.40625, y: 1.03125}
     newSize: {x: 2.3984375, y: 1.390625}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -80857,7 +80857,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -81088,7 +81088,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6385, y: 0.0231}
-    oldSize: {x: 1.15625, y: 2.3671875}
+    oldSize: {x: 1.3046875, y: 1.7421875}
     newSize: {x: 1.15625, y: 2.3671875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -82919,7 +82919,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6385, y: 0.0231}
-    oldSize: {x: 1.15625, y: 2.3671875}
+    oldSize: {x: 1.3046875, y: 1.7421875}
     newSize: {x: 1.15625, y: 2.3671875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -83107,6 +83107,14 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 2386387342201655511, guid: b23a21c1d050fda44827063f4a926895, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2386387342201655511, guid: b23a21c1d050fda44827063f4a926895, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2526571209162618274, guid: b23a21c1d050fda44827063f4a926895, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -83185,6 +83193,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2526571209162618274, guid: b23a21c1d050fda44827063f4a926895, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3423628760642338230, guid: b23a21c1d050fda44827063f4a926895, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4935667419768771776, guid: b23a21c1d050fda44827063f4a926895, type: 3}
@@ -83843,7 +83855,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6385, y: 0.0231}
-    oldSize: {x: 1.15625, y: 2.3671875}
+    oldSize: {x: 1.3046875, y: 1.7421875}
     newSize: {x: 1.15625, y: 2.3671875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -84074,7 +84086,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0673}
-    oldSize: {x: 1.984375, y: 0.8125}
+    oldSize: {x: 2.25, y: 0.9765625}
     newSize: {x: 1.984375, y: 0.8125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -85207,7 +85219,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -86891,7 +86903,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4864, y: 0.0366}
-    oldSize: {x: 1.7265625, y: 1.4921875}
+    oldSize: {x: 1.875, y: 1.484375}
     newSize: {x: 1.7265625, y: 1.4921875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -89239,7 +89251,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4864, y: 0.0366}
-    oldSize: {x: 1.7265625, y: 1.4921875}
+    oldSize: {x: 1.875, y: 1.484375}
     newSize: {x: 1.7265625, y: 1.4921875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -89654,7 +89666,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -96992,7 +97004,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5254, y: 0.0293}
-    oldSize: {x: 2.765625, y: 1.8671875}
+    oldSize: {x: 2.28125, y: 3.0703125}
     newSize: {x: 2.765625, y: 1.8671875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -98915,7 +98927,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -101948,7 +101960,7 @@ ParticleSystem:
         m_RotationOrder: 4
     z:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -103557,7 +103569,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5455, y: 0.0246}
-    oldSize: {x: 2.578125, y: 2.21875}
+    oldSize: {x: 2.5078125, y: 2.2890625}
     newSize: {x: 2.578125, y: 2.21875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -105083,7 +105095,7 @@ ParticleSystem:
         m_RotationOrder: 4
     z:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -108233,7 +108245,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6385, y: 0.0231}
-    oldSize: {x: 1.15625, y: 2.3671875}
+    oldSize: {x: 1.3046875, y: 1.7421875}
     newSize: {x: 1.15625, y: 2.3671875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -117964,7 +117976,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4991, y: 0.0219}
-    oldSize: {x: 4.59375, y: 2.4921875}
+    oldSize: {x: 4.6640625, y: 2.515625}
     newSize: {x: 4.59375, y: 2.4921875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -118010,7 +118022,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4991, y: 0.0219}
-    oldSize: {x: 4.59375, y: 2.4921875}
+    oldSize: {x: 4.6640625, y: 2.515625}
     newSize: {x: 4.59375, y: 2.4921875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -131486,7 +131498,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -134177,7 +134189,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -135355,7 +135367,7 @@ ParticleSystem:
         m_RotationOrder: 4
     z:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -139758,7 +139770,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -140026,7 +140038,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -141012,7 +141024,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6517, y: 0.068}
-    oldSize: {x: 1.390625, y: 0.8046875}
+    oldSize: {x: 1.3046875, y: 0.8359375}
     newSize: {x: 1.390625, y: 0.8046875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -142128,7 +142140,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -142543,7 +142555,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0673}
-    oldSize: {x: 1.984375, y: 0.8125}
+    oldSize: {x: 2.25, y: 0.9765625}
     newSize: {x: 1.984375, y: 0.8125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -143897,7 +143909,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -144036,7 +144048,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5014, y: 0.0116}
-    oldSize: {x: 5.6171875, y: 4.71875}
+    oldSize: {x: 5.2421875, y: 4.7890625}
     newSize: {x: 5.6171875, y: 4.71875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -145044,7 +145056,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0673}
-    oldSize: {x: 1.984375, y: 0.8125}
+    oldSize: {x: 2.25, y: 0.9765625}
     newSize: {x: 1.984375, y: 0.8125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -146711,7 +146723,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0673}
-    oldSize: {x: 1.984375, y: 0.8125}
+    oldSize: {x: 2.25, y: 0.9765625}
     newSize: {x: 1.984375, y: 0.8125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -149874,7 +149886,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -152500,7 +152512,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4993, y: 0.0203}
-    oldSize: {x: 5.3359375, y: 2.6953125}
+    oldSize: {x: 4.8984375, y: 2.59375}
     newSize: {x: 5.3359375, y: 2.6953125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -152546,7 +152558,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4993, y: 0.0203}
-    oldSize: {x: 5.3359375, y: 2.6953125}
+    oldSize: {x: 4.8984375, y: 2.59375}
     newSize: {x: 5.3359375, y: 2.6953125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -154250,7 +154262,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5014, y: 0.0116}
-    oldSize: {x: 5.6171875, y: 4.71875}
+    oldSize: {x: 5.2421875, y: 4.7890625}
     newSize: {x: 5.6171875, y: 4.71875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -155262,7 +155274,7 @@ ParticleSystem:
         m_RotationOrder: 4
     z:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -159603,7 +159615,7 @@ ParticleSystem:
         m_RotationOrder: 4
     z:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -161792,7 +161804,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6517, y: 0.068}
-    oldSize: {x: 1.390625, y: 0.8046875}
+    oldSize: {x: 1.3046875, y: 0.8359375}
     newSize: {x: 1.390625, y: 0.8046875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -166165,7 +166177,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -167961,7 +167973,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5126, y: 0.0096}
-    oldSize: {x: 5.8984375, y: 5.7109375}
+    oldSize: {x: 5.7109375, y: 4.8203125}
     newSize: {x: 5.8984375, y: 5.7109375}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -170031,7 +170043,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4962, y: 0.0078}
-    oldSize: {x: 7.2265625, y: 6.96875}
+    oldSize: {x: 7.6953125, y: 7.9921875}
     newSize: {x: 7.2265625, y: 6.96875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -171164,7 +171176,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4819, y: 0.0082}
-    oldSize: {x: 6.8984375, y: 6.6640625}
+    oldSize: {x: 6.53125, y: 5.5703125}
     newSize: {x: 6.8984375, y: 6.6640625}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -173566,7 +173578,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5009, y: 0.0257}
-    oldSize: {x: 4.4921875, y: 2.125}
+    oldSize: {x: 4.1796875, y: 1.9921875}
     newSize: {x: 4.4921875, y: 2.125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -174165,7 +174177,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6385, y: 0.0231}
-    oldSize: {x: 1.15625, y: 2.3671875}
+    oldSize: {x: 1.3046875, y: 1.7421875}
     newSize: {x: 1.15625, y: 2.3671875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -174304,7 +174316,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4768, y: 0.0357}
-    oldSize: {x: 1.515625, y: 1.53125}
+    oldSize: {x: 1.3046875, y: 1.4140625}
     newSize: {x: 1.515625, y: 1.53125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -176430,7 +176442,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0673}
-    oldSize: {x: 1.984375, y: 0.8125}
+    oldSize: {x: 2.25, y: 0.9765625}
     newSize: {x: 1.984375, y: 0.8125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -176569,7 +176581,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.4768, y: 0.0357}
-    oldSize: {x: 1.515625, y: 1.53125}
+    oldSize: {x: 1.3046875, y: 1.4140625}
     newSize: {x: 1.515625, y: 1.53125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -178612,7 +178624,7 @@ ParticleSystem:
         m_RotationOrder: 4
     z:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 0
       minScalar: 0
       maxCurve:
@@ -180810,7 +180822,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.6517, y: 0.068}
-    oldSize: {x: 1.390625, y: 0.8046875}
+    oldSize: {x: 1.3046875, y: 0.8359375}
     newSize: {x: 1.390625, y: 0.8046875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -181961,7 +181973,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0673}
-    oldSize: {x: 1.984375, y: 0.8125}
+    oldSize: {x: 2.25, y: 0.9765625}
     newSize: {x: 1.984375, y: 0.8125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -183461,7 +183473,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0673}
-    oldSize: {x: 1.984375, y: 0.8125}
+    oldSize: {x: 2.25, y: 0.9765625}
     newSize: {x: 1.984375, y: 0.8125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -188184,7 +188196,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0458}
-    oldSize: {x: 1.6328125, y: 1.1953125}
+    oldSize: {x: 1.2890625, y: 1.125}
     newSize: {x: 1.6328125, y: 1.1953125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -190035,7 +190047,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.0393}
-    oldSize: {x: 2.3984375, y: 1.390625}
+    oldSize: {x: 2.40625, y: 1.03125}
     newSize: {x: 2.3984375, y: 1.390625}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
