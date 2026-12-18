@@ -32,7 +32,7 @@ public class SettingsMenu : MonoBehaviour
 
         if (fullScreenToggle != null)
         {
-            fullScreenToggle.SetValueWithoutNotify(Screen.fullScreen);
+            fullScreenToggle.SetIsOnWithoutNotify(Screen.fullScreen);
         }
 
         resolutions = Screen.resolutions
