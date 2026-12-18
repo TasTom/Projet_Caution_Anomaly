@@ -132,6 +132,23 @@ public class DialogueUI : MonoBehaviour
     {
         bool show = NpcDialogue.ActiveNpc != null && !PauseMenu.gameIsPaused
             && (PlayerHealth.instance == null || !PlayerHealth.instance.EstMort);
+        AppliquerInvite(show);
+
+        if (show && NpcDialogue.ActiveNpc != null)
+        {
+            string invite = "[E] PARLER — " + NpcDialogue.ActiveNpc.npcName;
+            if (promptTextTMP != null) promptTextTMP.text = invite;
+        }
+    }
+
+    /// <summary>
+    /// Montre ou masque l'invite « [E] PARLER ». Extrait de <see cref="UpdatePrompt"/> parce que
+    /// <see cref="Begin"/> doit aussi pouvoir la masquer : <c>Update</c> n'appelle plus
+    /// UpdatePrompt tant qu'un dialogue est ouvert, donc l'invite restait affichee, telle quelle,
+    /// par-dessus la boite de dialogue pendant toute la conversation.
+    /// </summary>
+    private void AppliquerInvite(bool show)
+    {
         if (promptRoot != null)
         {
             if (promptRoot.activeSelf != show) promptRoot.SetActive(show);
@@ -143,12 +160,6 @@ public class DialogueUI : MonoBehaviour
         else if (promptText != null)
         {
             if (promptText.gameObject.activeSelf != show) promptText.gameObject.SetActive(show);
-        }
-
-        if (show && NpcDialogue.ActiveNpc != null)
-        {
-            string invite = "[E] PARLER — " + NpcDialogue.ActiveNpc.npcName;
-            if (promptTextTMP != null) promptTextTMP.text = invite;
         }
     }
 
@@ -216,6 +227,9 @@ public class DialogueUI : MonoBehaviour
 
         IsOpen = true;
         openedFrame = Time.frameCount;
+
+        // L'invite n'a plus de raison d'etre : la conversation est ouverte.
+        AppliquerInvite(false);
 
         if (panel != null)
         {
