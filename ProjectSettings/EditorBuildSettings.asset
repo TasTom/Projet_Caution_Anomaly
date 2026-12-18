@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Village.unity
     guid: b4a7ba2662a24d846928bcc93cfed1ec
+  - enabled: 1
+    path: Assets/Scenes/ForetPourpre.unity
+    guid: 7cbc89233b47d4a48892d5b1d7c42470
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
