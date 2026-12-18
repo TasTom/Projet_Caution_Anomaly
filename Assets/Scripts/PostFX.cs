@@ -152,7 +152,7 @@ public class PostFX : MonoBehaviour
 
     private static PlayerHealth FindPlayerHealth()
     {
-        return FindFirstObjectByType<PlayerHealth>();
+        return FindAnyObjectByType<PlayerHealth>();
     }
 
     private void OnPlayerDamaged()
