@@ -13,6 +13,9 @@ Shader "CautionAnomaly/VillageTerrain25D"
         _FleurA ("Fleurs 1", Color) = (0.98, 0.96, 0.88, 1)
         _FleurB ("Fleurs 2", Color) = (0.98, 0.78, 0.24, 1)
         _FleurC ("Fleurs 3", Color) = (0.92, 0.45, 0.52, 1)
+        _TeinteHerbe ("Teinte Herbe", Color) = (1, 1, 1, 1)
+        _TeinteTerre ("Teinte Terre", Color) = (1, 1, 1, 1)
+        _TeinteDalles ("Teinte Dalles", Color) = (1, 1, 1, 1)
     }
 
     SubShader
@@ -38,6 +41,7 @@ Shader "CautionAnomaly/VillageTerrain25D"
             float _Deforme;
             float _Fleurs;
             fixed4 _FleurA, _FleurB, _FleurC;
+            fixed4 _TeinteHerbe, _TeinteTerre, _TeinteDalles;
 
             struct appdata
             {
@@ -126,9 +130,9 @@ Shader "CautionAnomaly/VillageTerrain25D"
 
                 // Planches 512x512 = 4x4 unités monde à 128 PPU (4x moins de répétition !)
                 float2 tileUV = wp * 0.25;
-                fixed3 cHerbe = tex2D(_HerbeTex, tileUV).rgb;
-                fixed3 cTerre = tex2D(_TerreTex, tileUV).rgb;
-                fixed3 cDalles = tex2D(_PaveTex, tileUV).rgb;
+                fixed3 cHerbe = tex2D(_HerbeTex, tileUV).rgb * _TeinteHerbe.rgb;
+                fixed3 cTerre = tex2D(_TerreTex, tileUV).rgb * _TeinteTerre.rgb;
+                fixed3 cDalles = tex2D(_PaveTex, tileUV).rgb * _TeinteDalles.rgb;
 
                 // Splat map : lue a des endroits legerement deplaces pour des limites organiques.
                 float2 gp = floor(i.worldXY * 16.0);

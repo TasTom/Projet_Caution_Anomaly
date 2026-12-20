@@ -101,6 +101,9 @@ namespace CautionAnomaly.EditorTools
 
                 // Echelle canonique 128 PPU (identique au Village)
                 t.localScale = new Vector3(echelle, echelle, 1f);
+                // Degage le Chien de la caisse en bois du camp (Camp_Props) qu'il chevauchait.
+                if (nomObjet == "NPC_chien")
+                    t.position = new Vector3(79.1f, 8.7f, t.position.z);
                 EditorUtility.SetDirty(t);
 
                 // Verifie que le rayon d'interaction du CircleCollider2D reste coherent en unites monde.

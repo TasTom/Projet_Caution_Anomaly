@@ -48,6 +48,9 @@ Material:
     - _FleurA: {r: 0.8235294, g: 0.8, b: 0.95686275, a: 1}
     - _FleurB: {r: 0.6509804, g: 0.5882353, b: 0.8784314, a: 1}
     - _FleurC: {r: 0.9254902, g: 0.9254902, b: 0.9882353, a: 1}
+    - _TeinteDalles: {r: 0.75, g: 0.73, b: 0.94, a: 1}
+    - _TeinteHerbe: {r: 0.5, g: 0.57, b: 0.68, a: 1}
+    - _TeinteTerre: {r: 0.7, g: 0.73, b: 0.84, a: 1}
     - _WorldOrigin: {r: -42, g: -38, b: 84, a: 76}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

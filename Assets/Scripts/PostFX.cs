@@ -232,24 +232,28 @@ public class PostFX : MonoBehaviour
             return;
         }
 
-        // L'aberration augmente a l'approche de l'anomalie : le monde se deforme.
-        float ab = aberration;
-        if (anomaly != null && Camera.main != null)
+        // A l'approche de l'anomalie, la vignette et la teinte se resserrent legerement sans
+        // ajouter d'aberration chromatique (qui cassait la grille pixel art a 16 px/case).
+        float vig = vignetteIntensity;
+        float teinte = tintAmount;
+        if (intensifyNearAnomaly && anomaly != null && Camera.main != null)
         {
             float d = Vector2.Distance(anomaly.position, Camera.main.transform.position);
-            ab += Mathf.InverseLerp(anomalyRange, 0f, d) * 0.9f;
+            float prox = Mathf.InverseLerp(anomalyRange, 0f, d);
+            vig += prox * 0.14f;
+            teinte = Mathf.Clamp01(teinte + prox * 0.08f);
         }
 
-        material.SetFloat("_VignetteIntensity", vignetteIntensity);
+        material.SetFloat("_VignetteIntensity", vig);
         material.SetFloat("_VignetteSoftness", vignetteSoftness);
         material.SetColor("_TintColor", tintColor);
-        material.SetFloat("_TintAmount", tintAmount);
+        material.SetFloat("_TintAmount", teinte);
         material.SetFloat("_Saturation", saturation);
         material.SetFloat("_HueShift", hueShift);
         material.SetFloat("_HueSaturation", hueShiftStrength);
         material.SetFloat("_Desaturate", hueTargetSaturation);
         material.SetFloat("_Contrast", contrast);
-        material.SetFloat("_Aberration", ab);
+        material.SetFloat("_Aberration", aberration);
         material.SetFloat("_ScanlineIntensity", scanlineIntensity);
         material.SetFloat("_ScanlineCount", scanlineCount);
         material.SetFloat("_DamageFlash", currentDamage);

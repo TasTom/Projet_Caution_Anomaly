@@ -25,6 +25,7 @@ namespace CautionAnomaly.EditorTools
         {
             if (EditorApplication.isPlaying) { Debug.LogError("Quitter le mode Play d'abord."); return; }
             CentrerLeSlime();
+            EquilibrerChomp2();
             var scene = EditorSceneManager.OpenScene("Assets/Scenes/Tuto.unity");
             int n = 0;
             foreach (var mob in Object.FindObjectsByType<MobHealth>(FindObjectsInactive.Include))
@@ -102,6 +103,20 @@ namespace CautionAnomaly.EditorTools
             string apres = Regex.Replace(avant,
                 "(\"slime_[12]\"\\s*:\\s*\\{[^}]*?\"sprite_pivot\"\\s*:\\s*\\[\\s*)[-0-9.]+", "${1}0.5");
             if (apres != avant) File.WriteAllText(chemin, apres);
+        }
+
+        /// <summary>
+        /// chomp_2.png fait 96x189 px alors que chomp_1.png fait 113x105 px : a 128 PPU, chaque
+        /// image de marche etirait brutalement les Chomps du simple au double en hauteur. Passer
+        /// chomp_2 a 192 PPU aligne sa taille monde sur chomp_1 dans toutes les scenes.
+        /// </summary>
+        private static void EquilibrerChomp2()
+        {
+            var imp = AssetImporter.GetAtPath(Persos + "Ennemis/chomp_2.png") as TextureImporter;
+            if (imp == null) return;
+            if (Mathf.Abs(imp.spritePixelsPerUnit - 192f) < 0.5f) return;
+            imp.spritePixelsPerUnit = 192f;
+            imp.SaveAndReimport();
         }
 
         private static void Corriger(MobHealth mob)

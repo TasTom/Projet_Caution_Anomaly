@@ -144,8 +144,8 @@ namespace CautionAnomaly.EditorTools
             if (messages == null || messages.messageText == null) return;
             var texte = messages.messageText;
 
-            // 760 de large comme au Village : plus large, il recouvrait les points de vie en 16:10.
-            var bandeau = Panneau(canvas, "Bandeau_Message", new Vector2(0.5f, 1f), new Vector2(0f, -44f), new Vector2(760f, 118f));
+            // 760 x 72 comme au Village : plus haut (118), il recouvrait la tente et la Vieille au camp.
+            var bandeau = Panneau(canvas, "Bandeau_Message", new Vector2(0.5f, 1f), new Vector2(0f, -44f), new Vector2(760f, 72f));
             var groupe = bandeau.GetComponent<CanvasGroup>();
             if (groupe == null) groupe = bandeau.gameObject.AddComponent<CanvasGroup>();
             groupe.alpha = 0f;
@@ -156,13 +156,13 @@ namespace CautionAnomaly.EditorTools
             var rect = texte.rectTransform;
             rect.SetParent(bandeau, false);
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
-            rect.offsetMin = new Vector2(28f, 12f); rect.offsetMax = new Vector2(-28f, -12f);
+            rect.offsetMin = new Vector2(24f, 8f); rect.offsetMax = new Vector2(-24f, -8f);
             rect.localScale = Vector3.one;
             texte.alignment = TextAnchor.MiddleCenter;
             texte.resizeTextForBestFit = true;
-            texte.resizeTextMinSize = 20;
-            texte.resizeTextMaxSize = 34;
-            texte.fontSize = 34;
+            texte.resizeTextMinSize = 18;
+            texte.resizeTextMaxSize = 28;
+            texte.fontSize = 28;
             texte.horizontalOverflow = HorizontalWrapMode.Wrap; // « Overflow » laissait deborder le bandeau
             texte.verticalOverflow = VerticalWrapMode.Truncate;
             texte.color = Ivoire;
@@ -170,6 +170,7 @@ namespace CautionAnomaly.EditorTools
 
             // MessageDisplay fond alors le bandeau entier, texte compris.
             messages.fondGroupe = groupe;
+            messages.introMessage = "HAMEAU DE LA VERNE";
             EditorUtility.SetDirty(messages);
         }
 

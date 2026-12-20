@@ -342,6 +342,7 @@ Validé par l'auteur le **2026-12-20** :
 | 84 `PoserLoreEtPnj52Tuto.cs` | passe les 7 PNJ du Tuto en 52° (avec `pnj_sage`, `pnj_enfant`, `pnj_chien` déjà prêts) et pose la **Plaque du Consignat** (`LORE.md` §6) près de la Rose |
 | `Scripts/CarnetVeilleur.cs` | **Carnet du Veilleur** (`[J]`, rappelé dans `Rappel_Touches`, persistant `PlayerPrefs`) : première page déjà écrite, plaque du Consignat, bestiaire (`MobVaincu`) et lexique de Vaudreuse par zone (`LORE.md` §12A) |
 | 85 `ConstruireLeBornage.cs` | **2e zone d'expédition : `Assets/Scenes/LeBornage.unity`** (5e scène du build, reliée depuis la victoire de `ForetPourpre`, borne de rappel vers `Village`, stèle `SUPERPOSITION`, 14 tombes, 14 ennemis spectraux et boss **Le Convoi** — `Le_Convoi_Suite` + `Le_Convoi_Tete`), habillée par le menu **81** (crépuscule argent-lilas, 36 lucioles) |
+| **Passe visuelle 1** | `CarnetVeilleur` muni d'un `ScrollRect` + `RectMask2D` (zéro débordement) ; `PostFX.intensifyNearAnomaly` coupe toute aberration chromatique (resserre vignette/teinte à la place) ; `chomp_2.png` passé à 192 PPU (fin de l'étirement vertical en marche) ; `VillageTerrain25D.shader` + menu 81 teintent le sol par biome (`_TeinteHerbe` / `_TeinteTerre` / `_TeinteDalles` : mousse sombre + dalles lavande en Forêt Pourpre, herbe cendrée + dalles améthyste-ardoise au Bornage) ; bandeau du Tuto ramené à 72 px (`HAMEAU DE LA VERNE`) et `NPC_chien` dégagé de sa caisse |
 
 ### La carte du Tuto — plan écrit dans le code, décor dans le style du Village
 

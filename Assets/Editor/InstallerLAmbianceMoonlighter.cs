@@ -18,6 +18,7 @@ namespace CautionAnomaly.EditorTools
             public string scene, sol;
             public float herbeDoree, vignette, feuillesParSeconde, teintePostFX, fleurs;
             public Color32 fleurA, fleurB, fleurC;
+            public Color teinteHerbe, teinteTerre, teinteDalles;
             public Vector3 clairs, ombres;
             public Color32 feuilleSombre, feuilleClaire;
             public int papillons, lucioles;
@@ -34,6 +35,7 @@ namespace CautionAnomaly.EditorTools
                 herbeDoree = 1f, vignette = 0.55f, feuillesParSeconde = 2.5f, papillons = 7,
                 fleurs = 0.55f, fleurA = new Color32(250, 244, 224, 255), fleurB = new Color32(250, 198, 62, 255),
                 fleurC = new Color32(232, 112, 130, 255),
+                teinteHerbe = Color.white, teinteTerre = Color.white, teinteDalles = Color.white,
                 clairs = ClairsDores, ombres = OmbresPrune,
                 feuilleSombre = new Color32(232, 128, 44, 255), feuilleClaire = new Color32(240, 190, 62, 255)
             },
@@ -44,6 +46,7 @@ namespace CautionAnomaly.EditorTools
                 herbeDoree = 1f, vignette = 0f, feuillesParSeconde = 2.5f, teintePostFX = 0f, papillons = 7,
                 fleurs = 0.5f, fleurA = new Color32(250, 244, 224, 255), fleurB = new Color32(250, 198, 62, 255),
                 fleurC = new Color32(232, 112, 130, 255),
+                teinteHerbe = Color.white, teinteTerre = Color.white, teinteDalles = Color.white,
                 clairs = ClairsDores, ombres = OmbresPrune,
                 feuilleSombre = new Color32(232, 128, 44, 255), feuilleClaire = new Color32(240, 190, 62, 255)
             },
@@ -53,6 +56,10 @@ namespace CautionAnomaly.EditorTools
                 herbeDoree = 0f, vignette = 0f, feuillesParSeconde = 2f, teintePostFX = 0.16f, lucioles = 30,
                 fleurs = 0.35f, fleurA = new Color32(196, 150, 240, 255), fleurB = new Color32(236, 232, 250, 255),
                 fleurC = new Color32(230, 130, 196, 255),
+                // Bois corrompu au crepuscule : mousse emeraude-prune sombre, terre froide, dalles lavande.
+                teinteHerbe = new Color(0.58f, 0.66f, 0.78f, 1f),
+                teinteTerre = new Color(0.72f, 0.65f, 0.80f, 1f),
+                teinteDalles = new Color(0.84f, 0.78f, 0.95f, 1f),
                 // Crepuscule violet : une lumiere doree se battrait avec la teinte de la foret.
                 clairs = new Vector3(1.03f, 0.97f, 1.07f), ombres = new Vector3(0.91f, 0.87f, 1.12f),
                 feuilleSombre = new Color32(146, 84, 196, 255), feuilleClaire = new Color32(214, 124, 200, 255)
@@ -63,6 +70,10 @@ namespace CautionAnomaly.EditorTools
                 herbeDoree = 0f, vignette = 0f, feuillesParSeconde = 1.6f, teintePostFX = 0.14f, lucioles = 36,
                 fleurs = 0.22f, fleurA = new Color32(210, 204, 244, 255), fleurB = new Color32(166, 150, 224, 255),
                 fleurC = new Color32(236, 236, 252, 255),
+                // Veilee morte (LORE.md §12D) : herbe cendree froide, terre ardoise, dalles amethyste-pierre.
+                teinteHerbe = new Color(0.50f, 0.57f, 0.68f, 1f),
+                teinteTerre = new Color(0.70f, 0.73f, 0.84f, 1f),
+                teinteDalles = new Color(0.75f, 0.73f, 0.94f, 1f),
                 // Veilee morte : crepuscule argent-lilas, deux plans superposes.
                 clairs = new Vector3(0.98f, 0.97f, 1.09f), ombres = new Vector3(0.86f, 0.86f, 1.14f),
                 feuilleSombre = new Color32(136, 120, 188, 255), feuilleClaire = new Color32(216, 206, 242, 255)
@@ -176,6 +187,9 @@ namespace CautionAnomaly.EditorTools
                     sol.SetColor("_FleurA", lieu.fleurA);
                     sol.SetColor("_FleurB", lieu.fleurB);
                     sol.SetColor("_FleurC", lieu.fleurC);
+                    sol.SetColor("_TeinteHerbe", lieu.teinteHerbe);
+                    sol.SetColor("_TeinteTerre", lieu.teinteTerre);
+                    sol.SetColor("_TeinteDalles", lieu.teinteDalles);
                     EditorUtility.SetDirty(sol);
                     // Tout de suite : ouvrir la scene suivante decharge le materiau, et la
                     // modification non ecrite serait perdue sans un mot.

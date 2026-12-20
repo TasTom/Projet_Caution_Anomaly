@@ -121,6 +121,7 @@ public class CarnetVeilleur : MonoBehaviour
     private GameObject panneau;
     private TMP_Text texteListe;
     private TMP_Text texteCompteur;
+    private ScrollRect scrollZone;
     private string filtreActif = "TOUT";
     private bool misEnPauseParCarnet;
     private float echelleTempsAvant = 1f;
@@ -318,7 +319,7 @@ public class CarnetVeilleur : MonoBehaviour
         DontDestroyOnLoad(racineCanvas);
         var canvas = racineCanvas.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 600;
+        canvas.sortingOrder = 5000;
         var scaler = racineCanvas.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
@@ -356,17 +357,44 @@ public class CarnetVeilleur : MonoBehaviour
         CreerBouton("Onglet_Note", cadre.transform, "NOTES", new Vector2(596f, -102f), new Vector2(160f, 44f), () => { filtreActif = "NOTE"; RafraichirContenu(); });
         CreerBouton("Bouton_Fermer", cadre.transform, "FERMER [J]", new Vector2(1016f, -102f), new Vector2(200f, 44f), Fermer);
 
-        // Zone de contenu
+        // Zone de contenu defilable (ScrollRect + RectMask2D : aucun debordement possible)
         var zone = CreerBoite("Zone_Texte", cadre.transform, new Vector2(1172f, 616f),
-            new Color(0.10f, 0.07f, 0.08f, 0.95f));
+            new Color(0.10f, 0.07f, 0.08f, 0.96f));
         Placer((RectTransform)zone.transform, new Vector2(0.5f, 0f), new Vector2(0f, 32f), new Vector2(1172f, 616f));
 
-        texteListe = CreerTexte("Liste_Entrees", zone.transform, "", 21f,
-            new Color(0.96f, 0.92f, 0.84f, 1f), TextAlignmentOptions.TopLeft);
-        var rtListe = texteListe.rectTransform;
-        rtListe.anchorMin = Vector2.zero; rtListe.anchorMax = Vector2.one;
-        rtListe.offsetMin = new Vector2(28f, 20f); rtListe.offsetMax = new Vector2(-28f, -20f);
+        var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D));
+        viewport.transform.SetParent(zone.transform, false);
+        var rtView = (RectTransform)viewport.transform;
+        rtView.anchorMin = Vector2.zero; rtView.anchorMax = Vector2.one;
+        rtView.offsetMin = new Vector2(24f, 18f); rtView.offsetMax = new Vector2(-24f, -18f);
+
+        var contenu = new GameObject("Contenu", typeof(RectTransform));
+        contenu.transform.SetParent(viewport.transform, false);
+        var rtContenu = (RectTransform)contenu.transform;
+        rtContenu.anchorMin = new Vector2(0f, 1f);
+        rtContenu.anchorMax = new Vector2(1f, 1f);
+        rtContenu.pivot = new Vector2(0.5f, 1f);
+        rtContenu.anchoredPosition = Vector2.zero;
+        rtContenu.sizeDelta = new Vector2(0f, 600f);
+
+        texteListe = contenu.AddComponent<TextMeshProUGUI>();
+        texteListe.fontSize = 21f;
+        texteListe.color = new Color(0.96f, 0.92f, 0.84f, 1f);
+        texteListe.alignment = TextAlignmentOptions.TopLeft;
         texteListe.textWrappingMode = TextWrappingModes.Normal;
+        texteListe.raycastTarget = false;
+
+        var fitter = contenu.AddComponent<ContentSizeFitter>();
+        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        scrollZone = zone.AddComponent<ScrollRect>();
+        scrollZone.viewport = rtView;
+        scrollZone.content = rtContenu;
+        scrollZone.horizontal = false;
+        scrollZone.vertical = true;
+        scrollZone.movementType = ScrollRect.MovementType.Clamped;
+        scrollZone.scrollSensitivity = 42f;
 
         panneau.SetActive(false);
     }
@@ -393,6 +421,8 @@ public class CarnetVeilleur : MonoBehaviour
             }
         }
         texteListe.text = sb.ToString().TrimEnd();
+        Canvas.ForceUpdateCanvases();
+        if (scrollZone != null) scrollZone.verticalNormalizedPosition = 1f;
     }
 
     private static GameObject CreerBoite(string nom, Transform parent, Vector2 taille, Color couleur)
