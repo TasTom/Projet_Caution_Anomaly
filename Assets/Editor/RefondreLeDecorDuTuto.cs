@@ -233,12 +233,14 @@ namespace CautionAnomaly.EditorTools
                     r = Mathf.Max(r, 1f - Lisse(0.55f, 1.55f, ds));
                 }
 
-                // G : grandes dalles, au coeur du camp et dans l'arene.
+            // G : grandes dalles, au coeur du camp, dans la halte, les ruines et l'arene.
                 float n = (Mathf.PerlinNoise(p.x * 0.24f + 50f, p.y * 0.24f + 50f) - 0.5f) * 0.45f;
                 float g = Mathf.Max(
                     1f - Lisse(0.76f, 1.06f, Superellipse(p, COEUR_CAMP, 5.6f, 4.2f) + n),
-                    1f - Lisse(0.76f, 1.06f, Superellipse(p, ConstruireLaCarteDuTuto.ARENE.centre, 10f, 8f) + n));
-                g = Mathf.Max(g, 1f - Lisse(0.6f, 1.1f, Superellipse(p, ConstruireLaCarteDuTuto.RUINES.centre, 4.5f, 3.5f) + n * 2f));
+                    1f - Lisse(0.76f, 1.06f, Superellipse(p, ConstruireLaCarteDuTuto.ARENE.centre, 11f, 8.5f) + n));
+                g = Mathf.Max(g, 1f - Lisse(0.6f, 1.1f, Superellipse(p, ConstruireLaCarteDuTuto.RUINES.centre, 5.5f, 4.2f) + n * 2f));
+                g = Mathf.Max(g, 1f - Lisse(0.6f, 1.05f, Superellipse(p, ConstruireLaCarteDuTuto.HALTE.centre, 3.8f, 3.0f) + n * 1.5f));
+                g = Mathf.Max(g, 1f - Lisse(0.6f, 1.1f, Superellipse(p, ConstruireLaCarteDuTuto.POCHE_NORD_OUEST.centre, 3.6f, 3.0f) + n * 1.8f));
                 r = Mathf.Max(r, Mathf.Clamp01(g * 1.45f));
 
                 // B : sous-bois, la ou la collision est dense. La densite est lue ENTRE les
@@ -370,6 +372,7 @@ namespace CautionAnomaly.EditorTools
         {
             var groupe = Groupe("Foret", parent);
             var rng = new System.Random(20261219);
+            var pnjs = PositionsPnj();
             var distance = DistanceAuPraticable(bloque, murs);
             var cellules = new List<Vector2Int>();
             for (int x = 0; x < TAILLE; x++)
@@ -390,9 +393,11 @@ namespace CautionAnomaly.EditorTools
                 float alea = (float)rng.NextDouble();
                 bool flip = rng.Next(2) == 0;
                 float teinte = 0.9f + (float)rng.NextDouble() * 0.1f;
-                if (bord)
+                if (bord || TropPresDUnPnj(pos, pnjs, 3.2f))
                 {
-                    string cle = alea < 0.5f ? "rochers_moussus" : alea < 0.62f ? "souche_buches" : "arbre_fruitier";
+                    string cle = TropPresDUnPnj(pos, pnjs, 3.2f)
+                        ? "rochers_moussus"
+                        : (alea < 0.5f ? "rochers_moussus" : alea < 0.62f ? "souche_buches" : "arbre_fruitier");
                     float ech = cle == "arbre_fruitier" ? 0.5f : 0.62f;
                     Poser(groupe, cle, pos, ech + (float)rng.NextDouble() * 0.12f, flip, teinte);
                     lisiere++;
@@ -455,13 +460,14 @@ namespace CautionAnomaly.EditorTools
             var ruines = ConstruireLaCarteDuTuto.RUINES;
             var arene = ConstruireLaCarteDuTuto.ARENE;
 
-            // Lanternes : en bordure, en alternant les cotes.
+            // Lanternes : en bordure, en alternant les cotes (hors camp et hors arene).
             int lanternes = 0, cote = 1;
             float parcouru = 0f;
             for (int i = 1; i < chemin.Count; i++)
             {
                 parcouru += Vector2.Distance(chemin[i - 1], chemin[i]);
-                if (parcouru < 13f || chemin[i].y < 31f || chemin[i].y > 128f) continue;
+                if (parcouru < 16f) continue;
+                if (DansLeCamp(chemin[i].x, chemin[i].y) || Vector2.Distance(chemin[i], arene.centre) < 16f) continue;
                 Vector2 direction = (chemin[i] - chemin[i - 1]).normalized;
                 Vector2 normale = new Vector2(-direction.y, direction.x) * cote;
                 for (float k = 2.5f; k < 13f; k += 0.5f)
@@ -479,13 +485,30 @@ namespace CautionAnomaly.EditorTools
                 }
             }
 
+            // Halte intermediaire : banc, lanterne chaude et tas de buches pour marquer la respiration.
+            var halte = ConstruireLaCarteDuTuto.HALTE;
+            Poser(groupe, "banc_bois", origine + halte.centre + new Vector2(-3.2f, 2.2f), 0.9f);
+            Poser(groupe, "tas_buches", origine + halte.centre + new Vector2(3.6f, 2.4f), 0.85f);
+            Vector2 lantHalte = origine + halte.centre + new Vector2(0.2f, 3.6f);
+            Poser(groupe, "lanterne_rue", lantHalte, 1f, ordre: 1);
+            Halo(groupe, lantHalte + new Vector2(0.3f, 1.2f), 2.8f, new Color(1f, 0.78f, 0.36f, 0.7f));
+
+            // Poche optionnelle Ouest : vieux campement forestier (tonneaux, souche, lanterne).
+            var pocheO = ConstruireLaCarteDuTuto.POCHE_OUEST;
+            Poser(groupe, "tonneaux_caisses", origine + pocheO.centre + new Vector2(-4.2f, 3.5f), 0.7f);
+            Vector2 lantPoche = origine + pocheO.centre + new Vector2(4.0f, 3.2f);
+            Poser(groupe, "lanterne_rue", lantPoche, 1f, ordre: 1);
+            Halo(groupe, lantPoche + new Vector2(0.3f, 1.2f), 2.3f, new Color(1f, 0.78f, 0.36f, 0.6f));
+
             var violet = new Color(0.68f, 0.24f, 0.95f, 0.55f);
+            var pocheNO = ConstruireLaCarteDuTuto.POCHE_NORD_OUEST;
             var piliers = new List<Vector2>
             {
-                ruines.centre + new Vector2(-6f, 2f), ruines.centre + new Vector2(6.5f, 1f),
-                ruines.centre + new Vector2(-7f, -2f), ruines.centre + new Vector2(5f, -3f),
-                arene.centre + new Vector2(-11f, 4f), arene.centre + new Vector2(11f, 4f),
-                arene.centre + new Vector2(-9f, -4f), arene.centre + new Vector2(9f, -4f),
+                pocheNO.centre + new Vector2(-4.8f, 3.2f), pocheNO.centre + new Vector2(4.6f, 2.8f),
+                ruines.centre + new Vector2(-6.5f, 4.2f), ruines.centre + new Vector2(2.5f, 6.5f),
+                ruines.centre + new Vector2(-3.5f, -5.2f), ruines.centre + new Vector2(6.5f, -4.0f),
+                arene.centre + new Vector2(-11.5f, 4.5f), arene.centre + new Vector2(11.5f, 4.5f),
+                arene.centre + new Vector2(-9.5f, -4.5f), arene.centre + new Vector2(9.5f, -4.5f),
             };
             foreach (var p in piliers)
             {
@@ -513,13 +536,27 @@ namespace CautionAnomaly.EditorTools
                 }
             }
 
-            Vector2 source = origine + arene.centre + new Vector2(0f, 8f);
+            Vector2 source = origine + arene.centre + new Vector2(0f, 9.5f);
             var cristal = PoserImage(groupe, "Source_Anomalie", ART_52 + "/ForetPourpre/anomalie_cristal_52.png",
                 ART_52 + "/Ombres/anomalie_cristal_52_shadow.png", source, 1f);
             Obstacle(cristal, new Vector2(1.8f, 0.9f), coucheMur);
             Halo(groupe, source + new Vector2(0f, 1.2f), 6f, new Color(0.76f, 0.26f, 0.98f, 0.85f));
 
             return $"{lanternes} lanternes, {piliers.Count} piliers, {tombes.Length} tombes.";
+        }
+
+        static List<Vector2> PositionsPnj()
+        {
+            return Object.FindObjectsByType<NpcDialogue>(FindObjectsInactive.Exclude)
+                .Select(n => (Vector2)n.transform.position).ToList();
+        }
+
+        static bool TropPresDUnPnj(Vector2 pos, List<Vector2> pnjs, float rayon = 2.6f)
+        {
+            float r2 = rayon * rayon;
+            foreach (var p in pnjs)
+                if ((p - pos).sqrMagnitude < r2) return true;
+            return false;
         }
 
         static void Obstacle(GameObject go, Vector2 taille, int couche)
@@ -535,6 +572,7 @@ namespace CautionAnomaly.EditorTools
         {
             var groupe = Groupe("Cloture_Camp", parent);
             var rng = new System.Random(77);
+            var pnjs = PositionsPnj();
             var fait = new bool[TAILLE, TAILLE];
             int clotures = 0, haies = 0;
             for (int y = 0; y < TAILLE; y++)
@@ -555,13 +593,17 @@ namespace CautionAnomaly.EditorTools
                 else
                 {
                     // Essences, tailles et alignement melanges : une rangee reguliere se lisait
-                    // comme une cloture d'arbres.
+                    // comme une cloture d'arbres. Pres d'un PNJ (ex. le Sage), on pose un rocher bas
+                    // pour que sa silhouette reste entierement degagee.
+                    Vector2 pos = bas + new Vector2((float)rng.NextDouble() - 0.5f, (float)rng.NextDouble() - 0.5f) * 0.8f;
                     int sorte = rng.Next(10);
-                    string cle = sorte < 3 ? "arbre_sapin" : sorte < 5 ? "arbre_chene" : sorte < 6 ? "arbre_erable"
-                        : sorte < 8 ? "rochers_moussus" : "arbre_fruitier";
-                    float ech = cle == "rochers_moussus" ? 0.6f : cle == "arbre_chene" ? 0.48f : 0.55f;
-                    Poser(groupe, cle, bas + new Vector2((float)rng.NextDouble() - 0.5f, (float)rng.NextDouble() - 0.5f) * 0.8f,
-                        ech + (float)rng.NextDouble() * 0.25f, rng.Next(2) == 0, 0.9f + (float)rng.NextDouble() * 0.1f);
+                    string cle = TropPresDUnPnj(pos, pnjs, 3.2f)
+                        ? "rochers_moussus"
+                        : (sorte < 3 ? "arbre_sapin" : sorte < 5 ? "arbre_chene" : sorte < 6 ? "arbre_erable"
+                            : sorte < 8 ? "rochers_moussus" : "arbre_fruitier");
+                    float ech = cle == "rochers_moussus" ? 0.55f : cle == "arbre_chene" ? 0.48f : 0.55f;
+                    Poser(groupe, cle, pos,
+                        ech + (float)rng.NextDouble() * 0.2f, rng.Next(2) == 0, 0.9f + (float)rng.NextDouble() * 0.1f);
                     fait[x, y] = true;
                     haies++;
                 }

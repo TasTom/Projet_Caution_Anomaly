@@ -301,11 +301,36 @@ Toute correction sur les mobs, la musique ou le pipeline de niveau doit aujourd'
 | Orientation du joueur | Le sprite suit la souris (cardinale la plus proche) ; la hitbox vise l'angle exact | **acté** |
 | Épaisseur du mur | **Une cellule** (face 2 + couronnement 1, soit 3 unités). Le « rang intérieur » a été supprimé : il ne pouvait pas donner d'épaisseur | **acté** |
 
-### À reprendre plus tard — la durée du tuto
+### La durée du tuto — allongé à 5–10 minutes (2026-12-20)
 
-Demande de l'auteur, **2026-12-19** : le tuto doit être **assez grand, 5 à 10 minutes** de jeu et
-d'apprentissage des mécaniques du jeu. **À faire plus tard**, avec les prochains changements du jeu
-(la refonte du décor ne change pas sa durée).
+Demande de l'auteur, **2026-12-19**, validée et implémentée le **2026-12-20** : le tuto passe
+d'environ 2 minutes (125 u, 24 ennemis) à **5 à 10 minutes** d'apprentissage progressif, sur les
+mécaniques existantes, dans la carte **170 × 170** grâce à un **grand chemin en lacets** (344 u +
+2 poches optionnelles, 51 ennemis dont les 2 examinateurs) :
+
+- **Camp** (`x 62..89, y 0..28`) → **Clairière 1 « Frapper »** (Ouest, 5 Slimes) + **Poche optionnelle 1**
+  (extrême Ouest, 3 Slimes) → **Clairière 2 « Esquiver »** (Est, 6 Chomps) → **Clairière 3 « Mêlée Est »**
+  (Nord-Est, 4 Slimes + 5 Chomps) → **Halte intermédiaire** (centre-nord, banc + lanterne + bûches) →
+  **Clairière 4 « Mêlée Ouest »** (Nord-Ouest, 5 Slimes + 6 Chomps) + **Poche optionnelle 2** (extrême
+  Nord-Ouest, 2 Slimes + 3 Chomps, piliers violets) → **Ruines** (3 Slimes + 3 Chomps, tombes et piliers) →
+  **Arène finale** (`(118, 146)`, 4 escorte + les 2 examinateurs `Slime (8)` et `Chomp (12)` symétriques
+  devant le cristal, `Portail_Vers_Village` derrière).
+- Les 24 ennemis historiques (dont les 2 boss référencés par `BossManager`) sont conservés et replacés ;
+  les 27 renforts sont régénérés de façon idempotente sous `Ennemis_Tuto_Extra` par le menu **79**.
+- **Correctifs de validation (`a0142b1`) embarqués le même jour** :
+  - `DialogueUI` masque automatiquement `Rappel_Touches` pendant les dialogues (évite le chevauchement en
+    bas à gauche) ;
+  - consigne `08_vie` mise à jour (`TA VIE EST EN HAUT A GAUCHE`) et `16_arene` alignée sur le lore
+    (`DEUX EPREUVES T'ATTENDENT DEVANT LA PIERRE`, plus de « Gardiens de la Source ») ;
+  - `CorrigerLesEnnemis` (menu 82) remplace aussi l'ancienne ombre flottante du joueur par `hero_bas_1_shadow.png` ;
+  - `RefondreLeDecorDuTuto` (menu 78) dégage un rayon autour des PNJ du camp (le Sage n'est plus dans un arbre) ;
+  - `AmbianceMoonlighter` anime aussi `touffe_*` au vent et passe `FeuillesQuiTombent` hors masque (`_HorsMasque = 1`).
+- **Vérification du 2026-12-20** : sonde capsule `VerifierTuto` (344 u + 2 poches, pas 0,1 u : 0 blocage,
+  16/16 consignes, `ArenaTrigger`, 51/51 ennemis atteignables à l'épée, 2 boss échelle 1, ombre joueur) +
+  **Play Mode réel** dans `Tuto.unity` (masquage `Rappel_Touches`, coups d'épée réels sur Slime, Chomp,
+  Boss Slime et Boss Chomp = 20 dégâts exacts sans double-touche ni raté avec les collisions du menu 82,
+  mort des 2 examinateurs → `IsVictory`, montée niveau 1→3 et activation de `Portail_Vers_Village`, 0 erreur console) +
+  **build WebGL** réussi (0 erreur, 61,7 Mo en 106 s).
 
 ### La carte du Tuto — plan écrit dans le code, décor dans le style du Village
 

@@ -11,22 +11,22 @@ using Object = UnityEngine.Object;
 namespace CautionAnomaly.EditorTools
 {
     /// <summary>
-    /// Construit le PLAN de la carte du Tuto — plan valide par l'auteur le 2026-12-19 : un seul
-    /// chemin du sud au nord, camp, trois clairieres de lecon, ruines, arene.
+    /// Construit le PLAN de la carte du Tuto — etendu le 2026-12-20 pour tenir 5 a 10 minutes
+    /// d'apprentissage progressif dans la carte 170 x 170 : un grand sentier en lacets (camp ->
+    /// clairiere « frapper » -> « esquiver » -> premier melange -> halte de respiration -> grande
+    /// melee -> ruines -> arene finale) + deux poches optionnelles d'exploration.
     ///
-    /// Pourquoi il a fallu reconstruire : le chemin avait ete regenere sans que rien d'autre ne
-    /// suive. Les 16 consignes etaient hors de la carte, la zone de boss etait a cote du chemin et
-    /// les ennemis dans les arbres. Ici tout est declare au meme endroit et pose d'un seul geste,
-    /// pour que le chemin et ce qui s'y passe ne puissent plus diverger.
-    ///
-    /// Le camp (x 62..89, y 0..28) est conserve, ses clotures recoivent leur collision. L'outil ecrit dans les tilemaps (sol pave
-    /// = chemin, Foret_Collision = foret), puis <see cref="RefondreLeDecorDuTuto"/> habille.
-    /// Relancable : tout ce qu'il pose est recalcule depuis ce fichier.
+    /// Tout est declare au meme endroit et pose d'un seul geste, pour que le chemin, les ennemis,
+    /// les 16 consignes et le decor ne puissent plus diverger. Relancable (100 % idempotent) :
+    /// les 24 ennemis historiques de la scene (dont les deux examinateurs references par
+    /// BossManager) sont conserves et replaces ; les renforts sont regeneres sous
+    /// <c>Ennemis_Tuto_Extra</c>.
     /// </summary>
     public static class ConstruireLaCarteDuTuto
     {
         const int TAILLE = 170;
         const int CAMP_X0 = 62, CAMP_X1 = 89, CAMP_Y1 = 28;
+        const string GROUPE_EXTRA = "Ennemis_Tuto_Extra";
 
         public readonly struct Clairiere
         {
@@ -40,25 +40,45 @@ namespace CautionAnomaly.EditorTools
             }
         }
 
-        public static readonly Clairiere FRAPPER = new Clairiere(70f, 47f, 11f, 9f);
-        public static readonly Clairiere ESQUIVER = new Clairiere(84f, 73f, 11f, 9.5f);
-        public static readonly Clairiere MELEE = new Clairiere(68f, 101f, 12f, 10f);
-        public static readonly Clairiere RUINES = new Clairiere(80f, 119f, 9f, 7f);
-        public static readonly Clairiere ARENE = new Clairiere(76f, 142f, 15f, 12f);
+        // 7 etapes progressives + 2 poches optionnelles, reparties en S large dans le 170 x 170.
+        public static readonly Clairiere FRAPPER = new Clairiere(42f, 46f, 12f, 9.5f);
+        public static readonly Clairiere POCHE_OUEST = new Clairiere(18f, 60f, 8.5f, 7.5f);
+        public static readonly Clairiere ESQUIVER = new Clairiere(118f, 56f, 13f, 10f);
+        public static readonly Clairiere MELEE_EST = new Clairiere(134f, 88f, 13f, 10.5f);
+        public static readonly Clairiere HALTE = new Clairiere(96f, 94f, 8.5f, 6.5f);
+        public static readonly Clairiere MELEE_OUEST = new Clairiere(48f, 96f, 14f, 11f);
+        public static readonly Clairiere POCHE_NORD_OUEST = new Clairiere(20f, 114f, 9f, 8f);
+        public static readonly Clairiere RUINES = new Clairiere(74f, 124f, 11.5f, 9f);
+        public static readonly Clairiere ARENE = new Clairiere(118f, 146f, 16f, 12.5f);
 
-        static readonly Clairiere[] CLAIRIERES = { FRAPPER, ESQUIVER, MELEE, RUINES, ARENE };
+        static readonly Clairiere[] CLAIRIERES =
+        {
+            FRAPPER, POCHE_OUEST, ESQUIVER, MELEE_EST, HALTE,
+            MELEE_OUEST, POCHE_NORD_OUEST, RUINES, ARENE
+        };
 
         static readonly Vector2[] JALONS =
         {
-            new Vector2(75.5f, 25f), new Vector2(74f, 34f), FRAPPER.centre,
-            new Vector2(75f, 61f), ESQUIVER.centre,
-            new Vector2(78f, 87f), MELEE.centre,
-            new Vector2(72f, 113f), RUINES.centre,
-            new Vector2(79f, 129f), ARENE.centre,
+            new Vector2(75.5f, 25f), new Vector2(75.5f, 32f), new Vector2(60f, 39f), FRAPPER.centre,
+            new Vector2(58f, 56f), new Vector2(84f, 54f), ESQUIVER.centre,
+            new Vector2(132f, 70f), MELEE_EST.centre,
+            new Vector2(116f, 95f), HALTE.centre, new Vector2(74f, 93f), MELEE_OUEST.centre,
+            new Vector2(54f, 114f), RUINES.centre,
+            new Vector2(95f, 132f), new Vector2(106f, 137f), ARENE.centre,
         };
 
-        /// <summary>Le chemin, lisse entre les jalons (Catmull-Rom).</summary>
-        public static readonly List<Vector2> CHEMIN = Lisser(JALONS, 24);
+        static readonly Vector2[][] BRANCHES_JALONS =
+        {
+            new[] { new Vector2(36f, 50f), new Vector2(27f, 55f), POCHE_OUEST.centre },
+            new[] { new Vector2(40f, 102f), new Vector2(30f, 108f), POCHE_NORD_OUEST.centre },
+        };
+
+        /// <summary>Le chemin principal, lisse entre les jalons (Catmull-Rom).</summary>
+        public static readonly List<Vector2> CHEMIN = Lisser(JALONS, 20);
+
+        /// <summary>Embranchements vers les poches optionnelles.</summary>
+        public static readonly List<Vector2>[] BRANCHES =
+            BRANCHES_JALONS.Select(j => Lisser(j, 14)).ToArray();
 
         static List<Vector2> Lisser(Vector2[] p, int pas)
         {
@@ -77,25 +97,24 @@ namespace CautionAnomaly.EditorTools
             return points;
         }
 
-        public static float XDuChemin(float y)
+        public static float DistanceAuChemin(Vector2 p)
         {
-            Vector2 proche = CHEMIN[0];
-            foreach (var q in CHEMIN)
-                if (Mathf.Abs(q.y - y) < Mathf.Abs(proche.y - y)) proche = q;
-            return proche.x;
+            float d = DistanceAListe(p, CHEMIN);
+            foreach (var b in BRANCHES) d = Mathf.Min(d, DistanceAListe(p, b));
+            return d;
         }
 
-        static float DistanceAuChemin(Vector2 p)
+        static float DistanceAListe(Vector2 p, List<Vector2> pts)
         {
             float d = float.MaxValue;
-            foreach (var q in CHEMIN) d = Mathf.Min(d, (q - p).sqrMagnitude);
+            foreach (var q in pts) d = Mathf.Min(d, (q - p).sqrMagnitude);
             return Mathf.Sqrt(d);
         }
 
         static bool DansLeCamp(int x, int y) => x >= CAMP_X0 && x <= CAMP_X1 && y <= CAMP_Y1;
 
         /// <summary>Bords irreguliers : l'auteur ne veut aucune forme geometrique.</summary>
-        static bool Libre(int x, int y)
+        public static bool Libre(int x, int y)
         {
             if (x < 2 || y < 2 || x >= TAILLE - 2 || y >= TAILLE - 2) return false;
             Vector2 p = new Vector2(x + 0.5f, y + 0.5f);
@@ -112,35 +131,85 @@ namespace CautionAnomaly.EditorTools
         // ---------------------------------------------------------------- ce qui se passe sur le chemin
 
         /// <summary>
-        /// Les ennemis de chaque clairiere. Des slimes seuls d'abord (frapper), puis des chargeurs
-        /// (esquiver), puis les deux. Poses dans la moitie nord pour que le joueur entre, lise la
-        /// consigne, puis soit repere (les mobs poursuivent dans un rayon de 8).
+        /// Les 24 ennemis deja presents dans la scene (dont les deux examinateurs references par
+        /// BossManager). Poses loin des entrees de clairiere pour laisser le joueur lire la
+        /// consigne avant d'entrer dans le rayon de poursuite (8 unites).
         /// </summary>
-        static readonly (string nom, float x, float y)[] ENNEMIS =
+        static readonly (string nom, float x, float y)[] ENNEMIS_SCENE =
         {
-            ("Slime", 66f, 49f), ("Slime (1)", 74f, 50f), ("Slime (2)", 69f, 53f), ("Slime (3)", 75f, 46f),
+            // Etape 1 — FRAPPER (Slimes seuls)
+            ("Slime", 42f, 43f), ("Slime (1)", 38f, 48f), ("Slime (2)", 34f, 44f), ("Slime (3)", 43f, 51f),
 
-            ("Chomp", 80f, 72f), ("Chomp (1)", 88f, 72f), ("Chomp (2)", 83f, 77f),
-            ("Chomp (3)", 90f, 76f), ("Chomp (4)", 86f, 80f), ("Chomp (5)", 80f, 78f),
+            // Etape 2 — ESQUIVER (Chomps / chargeurs seuls)
+            ("Chomp", 117f, 52f), ("Chomp (1)", 122f, 54f), ("Chomp (2)", 118f, 59f),
+            ("Chomp (3)", 125f, 58f), ("Chomp (4)", 121f, 62f), ("Chomp (5)", 127f, 53f),
 
-            ("Slime (4)", 62f, 102f), ("Slime (5)", 74f, 100f), ("Slime (6)", 68f, 108f),
-            ("Chomp (6)", 65f, 98f), ("Chomp (7)", 65f, 106f), ("Chomp (8)", 72f, 105f),
-            ("Chomp (9)", 61f, 106f), ("Chomp (10)", 74f, 107f),
+            // Etape 3 — MELEE_EST (premier melange)
+            ("Slime (4)", 129f, 88f), ("Slime (5)", 139f, 87f),
+            ("Chomp (6)", 133f, 84f), ("Chomp (7)", 128f, 93f), ("Chomp (8)", 136f, 93f),
+            ("Chomp (9)", 142f, 91f), ("Chomp (10)", 134f, 96f),
 
-            ("Slime (8)", 70f, 144f), ("Chomp (12)", 82f, 144f),
-            ("ChompSpe1 (12)", 72f, 148f), ("ChompSpe1 (13)", 80f, 148f),
-            ("Chomp (11)", 66f, 140f), ("Slime (7)", 86f, 140f),
+            // Etape 4 — MELEE_OUEST (un historique + renforts ci-dessous)
+            ("Slime (6)", 46f, 94f),
+
+            // Etape 6 — ARENE (escorte sur les flancs + 2 examinateurs Slime (8) et Chomp (12) devant le cristal)
+            ("Slime (7)", 112f, 143f), ("Chomp (11)", 124f, 143f),
+            ("ChompSpe1 (12)", 110f, 147.5f), ("ChompSpe1 (13)", 126f, 147.5f),
+            ("Slime (8)", 114f, 150.5f), ("Chomp (12)", 122f, 150.5f),
         };
 
-        /// <summary>Chaque consigne est placee juste avant le moment ou elle sert.</summary>
-        static readonly (string nom, float y, float largeur)[] CONSIGNES =
+        /// <summary>
+        /// Renforts clones depuis Slime / Chomp pour calibrer le Tuto sur 5 a 10 minutes
+        /// (courbe XP : 1 niveau par grande etape, +2 poches optionnelles).
+        /// </summary>
+        static readonly (bool estChomp, float x, float y)[] ENNEMIS_EXTRA =
         {
-            ("01_deplacement", 14.5f, 4f), ("10_parler", 20f, 12f), ("09_pause", 27f, 12f),
-            ("02_attaquer", 33f, 12f), ("03_degats", 41f, 24f), ("06_experience", 52f, 24f),
-            ("08_vie", 58f, 12f), ("04_esquive", 64f, 16f), ("12_danger", 69f, 24f),
-            ("05_cooldown", 82f, 12f), ("07_niveau", 86f, 12f), ("11_soin", 90f, 14f),
-            ("13_approche", 113f, 14f), ("14_ruines", 118f, 20f), ("15_anomalie", 127f, 12f),
-            ("16_arene", 134f, 24f),
+            // Etape 1 — FRAPPER (+1 Slime = 5)
+            (false, 36f, 50f),
+
+            // Poche optionnelle 1 — POCHE_OUEST (3 Slimes)
+            (false, 19f, 58f), (false, 15f, 61f), (false, 21f, 63f),
+
+            // Etape 3 — MELEE_EST (+2 Slimes = 4 Slimes + 5 Chomps)
+            (false, 141f, 84f), (false, 130f, 95f),
+
+            // Etape 4 — MELEE_OUEST (+4 Slimes + 6 Chomps = 5 Slimes + 6 Chomps)
+            (false, 51f, 91f), (false, 42f, 92f), (false, 48f, 100f), (false, 39f, 98f),
+            (true, 53f, 97f), (true, 45f, 98f), (true, 41f, 102f),
+            (true, 50f, 103f), (true, 38f, 94f), (true, 44f, 89f),
+
+            // Poche optionnelle 2 — POCHE_NORD_OUEST (2 Slimes + 3 Chomps)
+            (false, 22f, 112f), (false, 17f, 116f),
+            (true, 23f, 116f), (true, 16f, 112f), (true, 20f, 118f),
+
+            // Etape 5 — RUINES (3 Slimes + 3 Chomps, moitie nord-est)
+            (false, 74f, 124f), (false, 79f, 122f), (false, 73f, 128f),
+            (true, 78f, 127f), (true, 81f, 125f), (true, 76f, 130f),
+        };
+
+        /// <summary>
+        /// Chaque consigne barre toute la largeur du couloir a l'endroit ou elle sert.
+        /// Le texte (optionnel) corrige les mentions devenues fausses (barre de vie en haut a gauche,
+        /// examinateurs non appeles « Gardiens de la Source »).
+        /// </summary>
+        static readonly (string nom, float x, float y, float w, float h, string texte)[] CONSIGNES =
+        {
+            ("01_deplacement", 75.5f, 14.5f, 4f,  4f,  null),
+            ("10_parler",      75.5f, 20f,   12f, 2.5f, null),
+            ("09_pause",       75.5f, 27f,   12f, 2.5f, null),
+            ("02_attaquer",    64f,   37.5f, 6f,  10f, null),
+            ("03_degats",      52f,   42.5f, 6f,  12f, null),
+            ("06_experience",  53f,   53f,   6f,  12f, null),
+            ("08_vie",         76f,   55f,   6f,  12f, "TA VIE EST EN HAUT A GAUCHE"),
+            ("04_esquive",     96f,   55f,   6f,  12f, null),
+            ("12_danger",      106f,  55.5f, 6f,  14f, null),
+            ("05_cooldown",    131f,  70f,   12f, 5f,  null),
+            ("07_niveau",      120f,  94.5f, 6f,  12f, null),
+            ("11_soin",        96f,   94f,   14f, 10f, null),
+            ("13_approche",    54f,   114f,  12f, 5f,  null),
+            ("14_ruines",      65f,   120.5f, 8f, 14f, null),
+            ("15_anomalie",    92f,   130.5f, 8f, 12f, null),
+            ("16_arene",       103f,  135.5f, 10f, 12f, "DEUX EPREUVES T'ATTENDENT DEVANT LA PIERRE"),
         };
 
         // ---------------------------------------------------------------- construction
@@ -163,7 +232,7 @@ namespace CautionAnomaly.EditorTools
             {
                 EcrireLeTerrain(sol, collision, tilemaps.First(t => t.name == "Camp_Mur")),
                 ElaguerLesAnciensColliders(racines, collision),
-                PlacerLesElements(racines, collision),
+                PlacerLesElements(scene, racines, collision),
             };
             bilan.Add(RefondreLeDecorDuTuto.Appliquer());   // habille et sauvegarde
             return string.Join(" ", bilan);
@@ -203,8 +272,7 @@ namespace CautionAnomaly.EditorTools
                 if (chemin) sol.SetTile(cellule, paves[rng.Next(paves.Length)]);
                 else if (ancienne != null && ancienne.name.StartsWith("pave")) sol.SetTile(cellule, herbes[rng.Next(herbes.Length)]);
             }
-            // Les clotures et la haie du camp n'avaient AUCUNE collision (deja vrai avec les
-            // anciennes murailles) : on les traversait. La porte nord est la seule sortie.
+            // Les clotures et la haie du camp n'avaient AUCUNE collision : la porte nord est la seule sortie.
             foreach (var cellule in cloture.cellBounds.allPositionsWithin)
                 if (cloture.HasTile(cellule)) collision.SetTile(cellule, mur);
 
@@ -231,8 +299,13 @@ namespace CautionAnomaly.EditorTools
             return n + " anciens colliders retires.";
         }
 
-        static string PlacerLesElements(GameObject[] racines, Tilemap collision)
+        static string PlacerLesElements(Scene scene, GameObject[] racines, Tilemap collision)
         {
+            // Nettoie les anciens renforts avant de relister la hierarchie (idempotent).
+            var ancienGroupe = racines.FirstOrDefault(g => g.name == GROUPE_EXTRA);
+            if (ancienGroupe != null) Object.DestroyImmediate(ancienGroupe);
+
+            racines = scene.GetRootGameObjects();
             var tous = racines.SelectMany(g => g.GetComponentsInChildren<Transform>(true)).ToArray();
             Transform Trouver(string nom) => tous.FirstOrDefault(t => t.name == nom)
                                              ?? throw new InvalidOperationException("Objet introuvable : " + nom);
@@ -243,32 +316,252 @@ namespace CautionAnomaly.EditorTools
                 EditorUtility.SetDirty(t);
             }
 
-            foreach (var e in ENNEMIS)
+            foreach (var e in ENNEMIS_SCENE)
             {
                 if (!Libre((int)e.x, (int)e.y)) throw new InvalidOperationException(e.nom + " tomberait dans la foret.");
                 Placer(Trouver(e.nom), e.x, e.y);
             }
 
+            var modeleSlime = Trouver("Slime").gameObject;
+            var modeleChomp = Trouver("Chomp").gameObject;
+            var groupeExtra = new GameObject(GROUPE_EXTRA);
+            SceneManager.MoveGameObjectToScene(groupeExtra, scene);
+            int nbSlimesExtra = 0, nbChompsExtra = 0;
+            foreach (var e in ENNEMIS_EXTRA)
+            {
+                if (!Libre((int)e.x, (int)e.y))
+                    throw new InvalidOperationException($"Renfort ({e.x},{e.y}) tomberait dans la foret.");
+                var clone = Object.Instantiate(e.estChomp ? modeleChomp : modeleSlime, groupeExtra.transform);
+                clone.name = e.estChomp
+                    ? $"Chomp_Tuto_{++nbChompsExtra:00}"
+                    : $"Slime_Tuto_{++nbSlimesExtra:00}";
+                clone.SetActive(true);
+                Placer(clone.transform, e.x, e.y);
+            }
+
             foreach (var c in CONSIGNES)
             {
                 var t = Trouver(c.nom);
-                Placer(t, c.y < CAMP_Y1 ? 75.5f : XDuChemin(c.y), c.y);
+                Placer(t, c.x, c.y);
                 var boite = t.GetComponent<BoxCollider2D>();
                 boite.offset = Vector2.zero;
-                boite.size = new Vector2(c.largeur, c.nom == "01_deplacement" ? 4f : 2.5f);
+                boite.size = new Vector2(c.w, c.h);
                 EditorUtility.SetDirty(boite);
+                if (!string.IsNullOrEmpty(c.texte))
+                {
+                    var mt = t.GetComponent<MessageTrigger>();
+                    if (mt != null) { mt.message = c.texte; EditorUtility.SetDirty(mt); }
+                }
             }
 
             // La barre d'arene barre toute l'entree : on ne peut pas la contourner.
-            Placer(Trouver("ArenaTrigger"), XDuChemin(132f), 132f);
-            Placer(Trouver("Portail_Vers_Village"), ARENE.centre.x, ARENE.centre.y + 3f);
+            var arenaTrigger = Trouver("ArenaTrigger");
+            Placer(arenaTrigger, 106f, 137f);
+            var arenaBox = arenaTrigger.GetComponent<BoxCollider2D>();
+            if (arenaBox != null)
+            {
+                arenaBox.offset = Vector2.zero;
+                arenaBox.size = new Vector2(12f, 12f);
+                EditorUtility.SetDirty(arenaBox);
+            }
 
-            // La camera s'arretait a 150 sur une carte de 170 : le nord de l'arene restait hors champ.
+            Placer(Trouver("Portail_Vers_Village"), ARENE.centre.x, ARENE.centre.y + 5.5f);
+
+            // La camera couvre toute la carte 170 x 170.
             var suivi = tous.Select(t => t.GetComponent<SuiviCamera>()).First(s => s != null);
             suivi.coinMax = new Vector2(TAILLE, TAILLE);
             EditorUtility.SetDirty(suivi);
 
-            return $"{ENNEMIS.Length} ennemis et {CONSIGNES.Length} consignes places.";
+            int total = ENNEMIS_SCENE.Length + ENNEMIS_EXTRA.Length;
+            return $"{total} ennemis ({ENNEMIS_EXTRA.Length} renforts) et {CONSIGNES.Length} consignes places.";
+        }
+
+        // ---------------------------------------------------------------- pipeline batch + verification
+
+        public static void BatchReconstruireEtVerifier()
+        {
+            Debug.Log("[TutoPipeline] === Reconstruction complete (79 -> 78 -> 81 -> 82 -> 83) ===");
+            EditorSceneManager.OpenScene("Assets/Scenes/Tuto.unity", OpenSceneMode.Single);
+            Debug.Log("[TutoPipeline] 79+78 : " + Construire());
+
+            InstallerLAmbianceMoonlighter.Installer();
+            Debug.Log("[TutoPipeline] 81 : OK");
+
+            CorrigerLesEnnemis.Menu();
+            Debug.Log("[TutoPipeline] 82 : OK");
+
+            RefaireLInterface.Menu();
+            Debug.Log("[TutoPipeline] 83 : OK");
+
+            string verif = VerifierTuto();
+            Debug.Log("[TutoPipeline] VERIF : " + verif);
+            if (verif.Contains("ECHEC"))
+            {
+                Debug.LogError("[TutoPipeline] Echec verification Tuto !");
+                EditorApplication.Exit(1);
+                return;
+            }
+
+            string qa = CapturerToutJeu.ExecuterAuditEtCaptures();
+            Debug.Log("[TutoPipeline] QA : " + qa);
+            if (qa.Contains("ECHEC"))
+            {
+                Debug.LogError("[TutoPipeline] Echec QA globale !");
+                EditorApplication.Exit(1);
+                return;
+            }
+            Debug.Log("[TutoPipeline] === Pipeline Tuto + QA 100% OK ===");
+        }
+
+        public static string VerifierTuto()
+        {
+            EditorSceneManager.OpenScene("Assets/Scenes/Tuto.unity", OpenSceneMode.Single);
+            Physics2D.SyncTransforms();
+
+            var erreurs = new List<string>();
+            var scene = SceneManager.GetActiveScene();
+            var racines = scene.GetRootGameObjects();
+            var tilemap = racines.SelectMany(g => g.GetComponentsInChildren<Tilemap>(true))
+                .First(t => t.name == "Foret_Collision");
+            Vector2 origine = tilemap.CellToWorld(Vector3Int.zero);
+
+            var joueur = GameObject.FindGameObjectWithTag("Player");
+            if (joueur == null) return "ECHEC : Player introuvable.";
+            var cap = joueur.GetComponent<CapsuleCollider2D>();
+            Vector2 capSize = cap != null ? cap.size : new Vector2(0.59f, 0.88f);
+            CapsuleDirection2D capDir = cap != null ? cap.direction : CapsuleDirection2D.Vertical;
+            Vector2 capOff = cap != null ? cap.offset : Vector2.zero;
+
+            // Masque des obstacles solides (hors Player et Mob).
+            int maskSolide = Physics2D.GetLayerCollisionMask(joueur.layer);
+            int layerMob = LayerMask.NameToLayer("Mob");
+            if (layerMob >= 0) maskSolide &= ~(1 << layerMob);
+            int layerPlayer = joueur.layer;
+            maskSolide &= ~(1 << layerPlayer);
+
+            // 1. Sondage pas fin (0.1 u) sur le chemin principal + 2 embranchements.
+            var consignesTouchees = new HashSet<string>();
+            bool arenaTouchee = false;
+            int blocages = 0;
+            Vector2 premierBlocage = Vector2.zero;
+            string nomBlocage = "";
+            float longueurChemin = 0f;
+
+            void SonderListe(List<Vector2> pts, bool principal)
+            {
+                for (int i = 0; i < pts.Count - 1; i++)
+                {
+                    Vector2 a = origine + pts[i];
+                    Vector2 b = origine + pts[i + 1];
+                    float seg = Vector2.Distance(a, b);
+                    if (principal) longueurChemin += seg;
+                    int steps = Mathf.Max(1, Mathf.CeilToInt(seg / 0.1f));
+                    for (int s = 0; s <= steps; s++)
+                    {
+                        Vector2 pos = Vector2.Lerp(a, b, s / (float)steps);
+                        var hits = Physics2D.OverlapCapsuleAll(pos + capOff, capSize, capDir, 0f);
+                        foreach (var h in hits)
+                        {
+                            if (h == null || h.transform == joueur.transform || h.transform.IsChildOf(joueur.transform)) continue;
+                            if (h.isTrigger)
+                            {
+                                if (h.GetComponent<MessageTrigger>() != null) consignesTouchees.Add(h.gameObject.name);
+                                if (h.gameObject.name == "ArenaTrigger") arenaTouchee = true;
+                                continue;
+                            }
+                            if (((1 << h.gameObject.layer) & maskSolide) != 0)
+                            {
+                                if (blocages == 0) { premierBlocage = pos - origine; nomBlocage = h.gameObject.name; }
+                                blocages++;
+                            }
+                        }
+                    }
+                }
+            }
+
+            SonderListe(CHEMIN, true);
+            foreach (var b in BRANCHES) SonderListe(b, false);
+
+            // Consigne 01_deplacement au spawn du joueur (camp)
+            foreach (var h in Physics2D.OverlapCapsuleAll((Vector2)joueur.transform.position + capOff, capSize, capDir, 0f))
+                if (h != null && h.isTrigger && h.GetComponent<MessageTrigger>() != null)
+                    consignesTouchees.Add(h.gameObject.name);
+            // Parcours du camp entre le spawn et le debut du chemin (75.5, 14.5 -> 75.5, 25)
+            SonderListe(new List<Vector2> { new Vector2(75.5f, 14.5f), new Vector2(75.5f, 25f) }, false);
+
+            if (blocages > 0)
+                erreurs.Add($"Chemin bloque ({blocages} sondes, 1er a ({premierBlocage.x:F1},{premierBlocage.y:F1}) sur {nomBlocage})");
+            if (consignesTouchees.Count < CONSIGNES.Length)
+            {
+                var manquantes = CONSIGNES.Select(c => c.nom).Where(n => !consignesTouchees.Contains(n));
+                erreurs.Add($"Consignes non traversees ({consignesTouchees.Count}/{CONSIGNES.Length}) : " + string.Join(", ", manquantes));
+            }
+            if (!arenaTouchee) erreurs.Add("ArenaTrigger non traverse par le chemin !");
+
+            // 2. Verification des ennemis et de leurs colliders (menu 82).
+            var mobs = Object.FindObjectsByType<MobHealth>(FindObjectsInactive.Include);
+            int mobColliderOk = 0;
+            foreach (var m in mobs)
+            {
+                var cercle = m.GetComponent<CircleCollider2D>();
+                if (cercle == null || !cercle.enabled || cercle.radius <= 0.1f)
+                    erreurs.Add("Collider invalide sur " + m.name);
+                else mobColliderOk++;
+
+                if (Vector2.Distance(m.transform.position, joueur.transform.position) < 12f)
+                    erreurs.Add("Ennemi trop pres du spawn : " + m.name);
+            }
+
+            // 3. Verification BossManager + hitbox joueur vs colliders ennemis (Slime, Chomp, Boss).
+            var bossMgr = Object.FindAnyObjectByType<BossManager>();
+            if (bossMgr == null || bossMgr.bosses == null || bossMgr.bosses.Length != 2
+                || bossMgr.bosses.Any(b => b == null))
+                erreurs.Add("BossManager.bosses invalide !");
+            else
+            {
+                foreach (var b in bossMgr.bosses)
+                    if (Mathf.Abs(b.transform.localScale.x - 1f) > 0.05f)
+                        erreurs.Add($"Boss {b.name} pas a l'echelle 1 ({b.transform.localScale.x})");
+            }
+
+            // Verifier portee d'attaque du joueur sur tous les ennemis (Slime, Chomp, Examinateurs).
+            var atk = joueur.GetComponent<PlayerAttack>();
+            Transform zoneAtk = atk != null && atk.attackArea != null ? atk.attackArea.transform : joueur.transform.Find("attackArea");
+            if (zoneAtk == null && joueur.transform.childCount > 0) zoneAtk = joueur.transform.GetChild(0);
+            var atkCol = zoneAtk != null ? zoneAtk.GetComponent<Collider2D>() : null;
+            if (atkCol == null)
+            {
+                erreurs.Add("AttackArea Collider2D introuvable sur Player !");
+            }
+            else
+            {
+                bool etaitActif = zoneAtk.gameObject.activeSelf;
+                zoneAtk.gameObject.SetActive(true);
+                Physics2D.SyncTransforms();
+                var b = atkCol.bounds;
+                float atkMinY = b.min.y - joueur.transform.position.y;
+                float atkMaxY = b.max.y - joueur.transform.position.y;
+                zoneAtk.gameObject.SetActive(etaitActif);
+                foreach (var m in mobs)
+                {
+                    var c = m.GetComponent<CircleCollider2D>();
+                    if (c == null) continue;
+                    float mobMinY = c.offset.y - c.radius;
+                    float mobMaxY = c.offset.y + c.radius;
+                    if (mobMaxY < atkMinY || mobMinY > atkMaxY)
+                        erreurs.Add($"Bande Y de coup ratee sur {m.name} (mobY [{mobMinY:F2},{mobMaxY:F2}] vs atkY [{atkMinY:F2},{atkMaxY:F2}])");
+                }
+            }
+
+            // 4. Ombre du joueur.
+            var ombreJ = joueur.transform.Find("Ombre");
+            if (ombreJ == null || !ombreJ.gameObject.activeSelf)
+                erreurs.Add("Ombre 52° absente sur Player dans Tuto.unity");
+
+            if (erreurs.Count > 0)
+                return "ECHEC :\n- " + string.Join("\n- ", erreurs);
+
+            return $"OK : chemin {longueurChemin:F0} u (+2 poches), 0 blocage, {consignesTouchees.Count}/{CONSIGNES.Length} consignes, ArenaTrigger OK, {mobColliderOk}/{mobs.Length} ennemis + 2 examinateurs (echelle 1) atteignables a l'epee, ombre joueur OK.";
         }
     }
 }
