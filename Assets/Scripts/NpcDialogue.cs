@@ -41,6 +41,9 @@ public class NpcDialogue : MonoBehaviour
     [Tooltip("Objet contenant l'invite '[E] PARLER'. Cree automatiquement si vide.")]
     public GameObject promptObject;
 
+    [Tooltip("Identifiant d'entree du Carnet du Veilleur debloquee en lisant ce PNJ ou cette plaque.")]
+    public string entreeCarnet = "";
+
     /// <summary>PNJ le plus proche a portee d'interaction, ou null.</summary>
     public static NpcDialogue ActiveNpc { get; private set; }
 
@@ -153,6 +156,10 @@ public class NpcDialogue : MonoBehaviour
         }
 
         DialogueUI.Open(npcName, lines, portrait);
+        if (!string.IsNullOrEmpty(entreeCarnet))
+        {
+            CarnetVeilleur.Debloquer(entreeCarnet);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collider)

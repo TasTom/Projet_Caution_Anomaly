@@ -27,6 +27,12 @@ public class PauseMenu : MonoBehaviour
                 return;
             }
 
+            if (CarnetVeilleur.EstOuvert)
+            {
+                CarnetVeilleur.Instance.Fermer();
+                return;
+            }
+
             if (gameIsPaused)
             {
                 Resume();

@@ -51,8 +51,8 @@ namespace CautionAnomaly.EditorTools
             var capuchon = Sprite("ui_barre_cadre");
 
             float x = 12f;
-            var touches = new[] { "ZQSD", "CLIC", "ESPACE", "E", "ECHAP" };
-            var roles = new[] { "Bouger", "Epee", "Esquive", "Interagir", "Pause" };
+            var touches = new[] { "ZQSD", "CLIC", "ESPACE", "E", "J", "ECHAP" };
+            var roles = new[] { "Bouger", "Epee", "Esquive", "Interagir", "Carnet", "Pause" };
             for (int i = 0; i < touches.Length; i++)
             {
                 var touche = Image("Touche_" + touches[i], rappel, capuchon, new Color(1f, 0.93f, 0.74f, 1f));
