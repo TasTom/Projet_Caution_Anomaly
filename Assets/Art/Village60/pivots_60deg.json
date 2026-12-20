@@ -442,5 +442,65 @@
       0.5,
       0.5
     ]
+  },
+  "pnj_vieille": {
+    "sprite_rel": "PNJ/pnj_vieille.png",
+    "sprite_pivot": [
+      0.5,
+      0.05
+    ],
+    "shadow_rel": "Ombres/pnj_vieille_shadow.png",
+    "shadow_pivot": [
+      0.293,
+      0.3222
+    ]
+  },
+  "pnj_mineur": {
+    "sprite_rel": "PNJ/pnj_mineur.png",
+    "sprite_pivot": [
+      0.5,
+      0.05
+    ],
+    "shadow_rel": "Ombres/pnj_mineur_shadow.png",
+    "shadow_pivot": [
+      0.3296,
+      0.3229
+    ]
+  },
+  "pnj_femme": {
+    "sprite_rel": "PNJ/pnj_femme.png",
+    "sprite_pivot": [
+      0.5,
+      0.05
+    ],
+    "shadow_rel": "Ombres/pnj_femme_shadow.png",
+    "shadow_pivot": [
+      0.3194,
+      0.3263
+    ]
+  },
+  "pnj_capuche": {
+    "sprite_rel": "PNJ/pnj_capuche.png",
+    "sprite_pivot": [
+      0.5,
+      0.05
+    ],
+    "shadow_rel": "Ombres/pnj_capuche_shadow.png",
+    "shadow_pivot": [
+      0.293,
+      0.3222
+    ]
+  },
+  "plaque_consignat": {
+    "sprite_rel": "Props/plaque_consignat.png",
+    "sprite_pivot": [
+      0.5,
+      0.04
+    ],
+    "shadow_rel": "Ombres/plaque_consignat_shadow.png",
+    "shadow_pivot": [
+      0.3293,
+      0.3344
+    ]
   }
 }
