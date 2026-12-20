@@ -32,9 +32,52 @@ namespace CautionAnomaly.EditorTools
                 Corriger(mob);
                 n++;
             }
+            CorrigerOmbreJoueur();
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            Debug.Log("[Ennemis] " + n + " ennemis du Tuto corriges.");
+            Debug.Log("[Ennemis] " + n + " ennemis du Tuto corriges (ombre du joueur incluse).");
+        }
+
+        private static void CorrigerOmbreJoueur()
+        {
+            var joueur = GameObject.FindGameObjectWithTag("Player");
+            if (joueur == null) return;
+            var srJoueur = joueur.GetComponent<SpriteRenderer>();
+
+            // Desactive les anciennes ombres ovales flottees sous les pieds (heritees de l'ancien pack).
+            foreach (var s in joueur.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (s == srJoueur || s.name == "Ombre" || s.name == "ContactAO") continue;
+                string nomObj = s.name;
+                string nomSprite = s.sprite != null ? s.sprite.name : "";
+                if (nomObj.StartsWith("Shadow") || nomSprite.StartsWith("TX Shadow") || nomSprite.Contains("Shadow"))
+                {
+                    s.gameObject.SetActive(false);
+                    EditorUtility.SetDirty(s.gameObject);
+                }
+            }
+
+            var ombreSprite = AssetDatabase.LoadAssetAtPath<Sprite>(Persos + "Ombres/hero_bas_1_shadow.png");
+            if (ombreSprite != null)
+            {
+                var porteur = joueur.transform.Find("Ombre");
+                if (porteur == null)
+                {
+                    porteur = new GameObject("Ombre").transform;
+                    porteur.SetParent(joueur.transform, false);
+                }
+                porteur.localPosition = Vector3.zero;
+                porteur.localScale = Vector3.one;
+                porteur.gameObject.layer = joueur.layer;
+                var ombre = porteur.GetComponent<SpriteRenderer>();
+                if (ombre == null) ombre = porteur.gameObject.AddComponent<SpriteRenderer>();
+                ombre.sprite = ombreSprite;
+                ombre.sortingLayerName = "Ombre_Sol";
+                ombre.sortingOrder = 1;
+                ombre.spriteSortPoint = SpriteSortPoint.Pivot;
+                EditorUtility.SetDirty(ombre);
+            }
+            EditorUtility.SetDirty(joueur);
         }
 
         private static void CentrerLeSlime()

@@ -88,7 +88,10 @@ namespace CautionAnomaly.EditorTools
                 if (dial.nameTextTMP != null) dial.nameTextTMP.text = "MARGOT LA MARCHANDE";
                 if (dial.bodyTextTMP != null) dial.bodyTextTMP.text = "BONJOUR ! LES POMMES DU VERGER VIENNENT JUSTE D'ARRIVER CE MATIN. SI TU CHERCHES DES PROVISIONS POUR LA ROUTE, MES PANIERS SONT PLEINS.";
                 if (dial.hintTextTMP != null) dial.hintTextTMP.text = "[E] SUIVANT";
+                var rappel = GameObject.Find("Rappel_Touches");
+                if (rappel != null) rappel.SetActive(false);
                 CapturerVueAvecUi("qa_03_village_dialogue.png", Village25DBuilder.CENTRE + new Vector2(-6.5f, 2.2f), 7.8f, true);
+                if (rappel != null) rappel.SetActive(true);
             }
 
             // 4. TUTO.UNITY
@@ -96,6 +99,11 @@ namespace CautionAnomaly.EditorTools
             var playerT = GameObject.FindGameObjectWithTag("Player");
             Vector2 cibleTuto = playerT != null ? (Vector2)playerT.transform.position : new Vector2(75f, 14f);
             CapturerVueAvecUi("qa_04_tuto_harmonise.png", cibleTuto, 11f, false);
+            var tilemapT = Object.FindObjectsByType<UnityEngine.Tilemaps.Tilemap>(FindObjectsInactive.Include)
+                .FirstOrDefault(t => t.name == "Foret_Collision");
+            Vector2 origT = tilemapT != null ? (Vector2)tilemapT.CellToWorld(Vector3Int.zero) : Vector2.zero;
+            CapturerVueAvecUi("qa_04b_tuto_halte.png", origT + ConstruireLaCarteDuTuto.HALTE.centre, 10f, true);
+            CapturerVueAvecUi("qa_04c_tuto_arene.png", origT + ConstruireLaCarteDuTuto.ARENE.centre, 12f, true);
 
             // 5. FORETPOURPRE.UNITY (depart nord + sanctuaire boss sud)
             AuditerScene("Assets/Scenes/ForetPourpre.unity", erreurs, infos);

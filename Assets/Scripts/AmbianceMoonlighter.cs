@@ -52,7 +52,7 @@ public class AmbianceMoonlighter : MonoBehaviour
                 if (ventArbres != null) sr.sharedMaterial = ventArbres;
             }
             else if (nom.StartsWith("fougere") || nom.StartsWith("ble_dore") || nom.StartsWith("massif_fleurs")
-                     || nom.StartsWith("buisson") || nom.StartsWith("corde_linge"))
+                     || nom.StartsWith("buisson") || nom.StartsWith("corde_linge") || nom.StartsWith("touffe_"))
             {
                 if (ventPlantes != null) sr.sharedMaterial = ventPlantes;
             }
@@ -130,6 +130,9 @@ public class AmbianceMoonlighter : MonoBehaviour
         var couches = SortingLayer.layers;
         rendu.sortingLayerID = couches[couches.Length - 1].id;
         rendu.sortingOrder = 30000;
+        var blocFeuilles = new MaterialPropertyBlock();
+        blocFeuilles.SetFloat("_HorsMasque", 1f);
+        rendu.SetPropertyBlock(blocFeuilles);
 
         systeme.Play();
     }

@@ -38,6 +38,9 @@ public class DialogueUI : MonoBehaviour
     [Tooltip("Conteneur optionnel de l'invite (pilote aussi un bandeau fond + texte).")]
     public GameObject promptRoot;
 
+    [Tooltip("Bandeau de rappel des touches (masque automatiquement pendant un dialogue).")]
+    public GameObject rappelTouches;
+
     [Header("Reglages")]
     [Tooltip("Vitesse d'ecriture du texte, en caracteres par seconde. 0 = instantane.")]
     public float charactersPerSecond = 45f;
@@ -78,6 +81,14 @@ public class DialogueUI : MonoBehaviour
         if (panel != null)
         {
             panel.SetActive(false);
+        }
+
+        if (rappelTouches == null)
+        {
+            Canvas canvasParent = GetComponentInParent<Canvas>(true);
+            Transform racine = canvasParent != null ? canvasParent.transform : transform;
+            Transform trouve = racine.Find("Rappel_Touches");
+            if (trouve != null) rappelTouches = trouve.gameObject;
         }
     }
 
@@ -228,8 +239,9 @@ public class DialogueUI : MonoBehaviour
         IsOpen = true;
         openedFrame = Time.frameCount;
 
-        // L'invite n'a plus de raison d'etre : la conversation est ouverte.
+        // L'invite et le rappel des touches n'ont plus de raison d'etre : la conversation est ouverte.
         AppliquerInvite(false);
+        if (rappelTouches != null) rappelTouches.SetActive(false);
 
         if (panel != null)
         {
@@ -370,6 +382,11 @@ public class DialogueUI : MonoBehaviour
         if (panel != null)
         {
             panel.SetActive(false);
+        }
+
+        if (rappelTouches != null)
+        {
+            rappelTouches.SetActive(true);
         }
     }
 }
