@@ -301,6 +301,141 @@ Toute correction sur les mobs, la musique ou le pipeline de niveau doit aujourd'
 | Orientation du joueur | Le sprite suit la souris (cardinale la plus proche) ; la hitbox vise l'angle exact | **acté** |
 | Épaisseur du mur | **Une cellule** (face 2 + couronnement 1, soit 3 unités). Le « rang intérieur » a été supprimé : il ne pouvait pas donner d'épaisseur | **acté** |
 
+### À reprendre plus tard — la durée du tuto
+
+Demande de l'auteur, **2026-12-19** : le tuto doit être **assez grand, 5 à 10 minutes** de jeu et
+d'apprentissage des mécaniques du jeu. **À faire plus tard**, avec les prochains changements du jeu
+(la refonte du décor ne change pas sa durée).
+
+### La carte du Tuto — plan écrit dans le code, décor dans le style du Village
+
+Décisions de l'auteur, **2026-12-19** : style du Village **sans murailles sur toute la carte**, puis
+plan validé : **un seul chemin** du sud au nord, camp → clairière « frapper » (slimes seuls) →
+« esquiver » (chargeurs) → mélange → ruines → arène, portail derrière les boss.
+
+Deux outils, dans cet ordre (le premier appelle le second) :
+
+| Menu | Fichier | Rôle |
+|---|---|---|
+| 79 | `ConstruireLaCarteDuTuto.cs` | **le plan** : chemin, clairières, ennemis, consignes, arène, collisions |
+| 78 | `RefondreLeDecorDuTuto.cs` | **l'habillage** : sol splatmap, forêt, clôtures, lanternes, ruines, cristal |
+
+**Toute retouche de la carte se fait dans le 79**, jamais à la main dans la scène : il recalcule tout.
+Les anciens outils de forêt (`GenerateurForet`, `PoserLaForet`) écraseraient ce plan.
+
+**Ce qui était cassé avant** : les 16 consignes hors de la carte, la zone de boss à côté du chemin,
+les clôtures du camp sans collision. Vérifié après : tout est atteignable à pied, le portail est
+inaccessible sans déclencher le combat, les 16 consignes se déclenchent sur le parcours.
+
+**Combats joués le 2026-12-19** par un pilote sans esquive : 24 ennemis tués, victoire, portail, Village
+chargé. Vie perdue : 50 (frapper), 50 (esquiver), **80 (mélange, la zone la plus dure)**, 70 (arène) ;
+les montées de niveau soignent. Parcours d'environ 2 minutes, loin des 5 à 10 demandées pour plus tard.
+
+**Peaufinage du même jour** (dans le 78) : le canal A du sol reste à zéro (c'est le sol sous le blé du
+village, il faisait des plaques jaunes), le sous-bois est lu entre les cellules (marches rectangulaires),
+et la prairie ne sème plus `fougere_herbes` (un bac à muret) ni `ble_dore_touffe`. La barre de vie et la
+boîte de dialogue du Tuto sont ancrées en bas : centrées, la barre sortait de l'écran au-delà du 16:9.
+
+> **Piège — tester l'accès avec la forme du joueur, au pas fin.** Des sondes carrées espacées d'une
+> cellule ont déclaré le chemin libre alors que le joueur butait sous la porte nord : l'ancien portail
+> gardait un collider de porte fermée de 1,1 × 0,1, passé entre deux sondes. Suivre `CHEMIN` avec la
+> capsule (0,59 × 0,88) tous les 0,1.
+
+> **Restent hors de la carte**, non traités : `FOWPlane` (brouillard de guerre, donc inactif) et
+> `Brume`. Rebrancher le brouillard demanderait aussi de régénérer la carte FOV.
+
+### Le rendu pixel art — à l'essai sur le Tuto
+
+Retour de l'auteur, **2026-12-19** : « le jeu ne fait pas assez pixel art ». Parmi quatre rendus, il a
+choisi d'**essayer** celui à 16 pixels par case, palette fixe et personnages cernés. **F2** compare avec
+le rendu d'origine. **La palette a été abandonnée** le même jour (voir la section Moonlighter
+ci-dessous) : le menu 80 ne sert plus qu'à revenir à cet ancien rendu.
+
+| Fichier | Rôle |
+|---|---|
+| `Assets/Scripts/RenduPixelArt.cs` | entre la `PixelPerfectCamera` et `PostFX` : réduit de moitié, palette, contour |
+| `Assets/Shader/MasquePersonnage.shader` | second passage qui repère les personnages visibles |
+| `Assets/Editor/InstallerLeRenduPixelArt.cs` | menu **80** : fabrique la palette et pose le composant |
+
+La palette a **48 couleurs + 16 réservées aux teintes rares**, lue en huit points de la carte, comparée
+en **Oklab**. **Relancer le menu 80** quand le décor ou les personnages changent de teintes.
+
+> **Piège — une palette se juge sur les grandes surfaces.** Comparée en RVB, elle donnait au dallage des
+> plaques roses et aux cheveux du héros une teinte rose ; et selon le tirage de départ le dallage se
+> coupait en deux tons. D'où Oklab, plusieurs tirages dont on garde le plus fidèle, et une couleur finale
+> calée sur les pixels réels de chaque groupe.
+
+> **Piège — la couche « interface » n'est pas l'interface.** Les habitants et une partie du décor du Tuto
+> sont sur la couche 5, héritée de la racine du monde nommée `Canvas`. L'exclure du masque les effaçait.
+
+**Demandé ensuite** : regénérer les sprites et les assets à la bonne taille (16 px par case : héros
+17×29, puits 31×33, sapin 32×41). Un petit lot d'essai se valide avant le reste, sans écraser les
+originaux.
+
+**Essai du lot, 2026-12-19** (héros, puits, banc, sapin, tonneaux — rien n'est entré dans le projet) :
+les images FLUX.2 Klein sont fidèles en grand, mais **moins bonnes en jeu** qu'une simple réduction des
+originaux. Leurs couleurs saturées tombent mal sur la palette (toit du puits violet, banc rouge uni) et
+le détail disparaît à 16 px. La réduction directe est instantanée ; en jeu elle diffère surtout des
+images actuelles par le contour des objets. Choix en attente.
+
+### « Le plus beau possible, proche de Moonlighter » — Village, Tuto et Forêt
+
+Objectif donné par l'auteur le **2026-12-19**. Comparé aux captures officielles : Moonlighter rend en
+pixels nets d'environ 480×270 (la même taille que notre rendu à 16 pixels par case), avec une lumière
+dorée, des aplats chauds, des ombres nettes et un décor qui bouge. **La palette réduite à 64 couleurs
+allait à l'encontre** : elle voile les dégradés ; sans elle, les couleurs d'origine tiennent.
+
+Posé sur les trois scènes de jeu par le menu **81** (`InstallerLAmbianceMoonlighter.cs`), à relancer si
+un générateur refait une caméra. Essayé sur le Village, puis étendu **à la demande de l'auteur** :
+
+| Élément | Où |
+|---|---|
+| gros pixels sans palette, lumière dorée, vignette, contour | `RenduPixelArt` (`palette` vide, `chaleur`, `vignette`) |
+| ombres plates qui ne s'additionnent pas (stencil) | `Shader/OmbreNette.shader` |
+| vent sur les arbres et les plantes | `Shader/Vent.shader` |
+| feuilles qui tombent ; pose des deux shaders à l'exécution, d'après le nom des sprites | `Scripts/AmbianceMoonlighter.cs` |
+| plaques d'herbe dorée | `_Automne` du shader de terrain (0 sur le Tuto) |
+
+| Lieu | Ambiance |
+|---|---|
+| Village | dorée, vignette du rendu (il n'a pas de PostFX), feuilles orange |
+| Tuto | dorée, vignette de PostFX, feuilles orange |
+| Forêt Pourpre | crépuscule violet (`teinteClairs` / `teinteOmbres`), teinte de PostFX gardée, pétales violets |
+
+Sans PixelPerfectCamera, la caméra est à **8,4375** (270 pixels de haut, facteur entier en 1080p). Le menu,
+déjà en pixel art, n'est pas touché.
+
+> **Piège — deux étalonnages s'additionnent.** `PostFX` ajoutait saturation et contraste par-dessus les
+> nôtres : l'herbe du Tuto devenait fluo. Le menu 81 les remet à 1 et coupe les lignes de balayage.
+
+> **Piège — ouvrir une scène décharge les matériaux modifiés.** Sans `SaveAssetIfDirty` juste après
+> `SetFloat`, le réglage est perdu sans message.
+
+> **Piège — une couleur passée à un shader sans `Properties` n'est pas convertie.** En espace linéaire,
+> le trait « presque noir » sortait lavande. De même, une branche de shader qui rend une couleur gamma
+> doit la reconvertir, sinon l'image entière est délavée.
+
+### Peaufinage « au max » (2026-12-20)
+
+Demande de l'auteur : « peaufiner au max, tout parfait ». Deux choix lui ont été posés : les boss du Tuto
+à la taille **« comme dans la forêt »**, et le muret de terrasse du Village **cassé en morceaux**.
+
+| Menu | Fait |
+|---|---|
+| 81 `InstallerLAmbianceMoonlighter` | aussi : vie du décor (`PetiteVie` : fumées, braises, papillons, lucioles, poussière, rémanences), barres de vie au pixel (`BarresEnnemis`), décor qui s'efface devant le héros (`VoirDerriere`), flash blanc et éclats (`JuiceCombat` + `SpriteEclat`), PNJ qui respirent, `RafraichirLaVegetation` ; **désactive la PixelPerfectCamera du Tuto** (la vue changeait avec la taille de la fenêtre) |
+| 82 `CorrigerLesEnnemis` | une fois : boss à l'échelle 1 avec les collisions de la forêt, collisions des petits ennemis remontées sur le corps, pivot de `slime_1` / `slime_2` recentré, ombres |
+| 83 `RefaireLInterface` | HUD du Tuto en haut à gauche avec portrait, bandeau des consignes, fond de « [E] PARLER », rappel des touches dessiné (aussi dans `HUD_Jeu`) |
+
+Sol : textures lisses dessinées par `Tools/textures_sol.py`, plantes par `Tools/touffes.py`.
+
+**Après un menu 79 ou 78 (carte du Tuto), relancer 81, 82 et 83.**
+
+> **Piège — tout effet doit passer par `Eclats.HorsMasque`.** Le contour des personnages se lit sur un
+> masque : une particule ou une barre dessinée par-dessus le découpait, et tout avait l'air collé.
+
+> **Piège — une ombre portée est un objet à part.** Le muret cassé sans ses `Ombre_Muret_*` redessinait le
+> même trait continu en travers du village.
+
 ### La carte s'est agrandie — et les ancres se sont décollées
 
 Décision de l'auteur, **2026-09-27**. `GenerateurForet.TAILLE` passe de **150 à 170**.
@@ -648,6 +783,9 @@ Vérifié dans `ProjectSettings/InputManager.asset` : `Horizontal` = `a` négati
 `Vertical` = `s` négatif / `w` positif — ce qui donne exactement le `dir.x = droite - gauche` du
 nouveau code, et confirme que les **flèches** ne déplacent toujours pas le joueur (elles sont
 liées à l'axe, mais le gate ne les lisait pas).
+
+> **Périmé depuis** : `PlayerMovement` lit désormais aussi les flèches (vérifié dans le code le
+> 2026-12-19). La réplique du Sage qui les promet est donc juste.
 
 **Conséquence à connaître** : cet asset (18 axes) n'est désormais **lu par rien**. Il reste en
 place parce que « Both » est actif et que du code tiers le lit encore.

@@ -1039,6 +1039,8 @@ namespace CautionAnomaly.EditorTools
             UnityEventTools.AddPersistentListener(btnGoMenu.onClick, goMgr.MainMenuButton);
             UnityEventTools.AddPersistentListener(btnGoQuitter.onClick, goMgr.QuitButton);
 
+            RefaireLInterface.DessinerLesTouches((RectTransform)rappelTouches.transform);
+
             PrefabUtility.SaveAsPrefabAsset(root, DOSSIER_PREFAB + "/HUD_Jeu.prefab");
             Object.DestroyImmediate(root);
         }

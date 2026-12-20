@@ -110,7 +110,7 @@
   "slime_1": {
     "sprite_rel": "Ennemis/slime_1.png",
     "sprite_pivot": [
-      0.6667,
+      0.5,
       0.0729
     ],
     "shadow_rel": "Ombres/slime_1_shadow.png",
@@ -122,7 +122,7 @@
   "slime_2": {
     "sprite_rel": "Ennemis/slime_2.png",
     "sprite_pivot": [
-      0.6456,
+      0.5,
       0.0875
     ],
     "shadow_rel": "Ombres/slime_2_shadow.png",

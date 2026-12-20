@@ -5,14 +5,20 @@ using UnityEngine;
 /// <summary>
 /// Retour de combat (game feel) centralise : s'abonne aux evenements MobHealth.MobTouche,
 /// MobHealth.MobVaincu et PlayerHealth.Damaged pour declencher hitstop court, flash blanc sur
-/// les ennemis, micro-secousse camera, nombres de degats flottants et SFX d'impact.
+/// les ennemis, etincelles, eclatement a la mort, micro-secousse camera, nombres de degats
+/// flottants et SFX d'impact. Il fete aussi la montee de niveau.
 /// </summary>
 public class JuiceCombat : MonoBehaviour
 {
     public float dureeHitstop = 0.032f;
     public float intensiteSecousseCoup = 0.14f;
     public float intensiteSecousseJoueur = 0.26f;
+    public Shader shaderEclat;
 
+    private Material eclat;
+    private readonly System.Collections.Generic.Dictionary<SpriteRenderer, Material> enFlash =
+        new System.Collections.Generic.Dictionary<SpriteRenderer, Material>();
+    private int niveauVu;
     private bool hitstopEnCours;
     private PlayerHealth phAbonne;
 
@@ -40,6 +46,24 @@ public class JuiceCombat : MonoBehaviour
         {
             AbonnerJoueur();
         }
+
+        var progression = PlayerLevel.instance;
+        if (progression == null) return;
+        if (niveauVu > 0 && progression.Level > niveauVu) Gerbe(progression.transform.position + Vector3.up * 0.6f,
+            24, 4.5f, 0.7f, new Color(1f, 0.95f, 0.55f, 1f), new Color(1f, 0.65f, 0.15f, 0f), 3, 3f);
+        niveauVu = progression.Level;
+    }
+
+    // Une poignee d'eclats qui partent du point dans toutes les directions.
+    private static void Gerbe(Vector3 point, int nombre, float force, float duree, Color debut, Color fin, int taille, float gravite)
+    {
+        var images = new[] { Eclats.Disque(taille), Eclats.Disque(Mathf.Max(1, taille - 1)), Eclats.Disque(1) };
+        for (int i = 0; i < nombre; i++)
+        {
+            Vector2 elan = Random.insideUnitCircle.normalized * force * Random.Range(0.45f, 1f);
+            Eclats.Lancer(images, point, elan, duree * Random.Range(0.7f, 1.2f), debut, fin, "Shadow", 29600,
+                gravite, 3f);
+        }
     }
 
     private void AbonnerJoueur()
@@ -63,6 +87,9 @@ public class JuiceCombat : MonoBehaviour
         }
 
         StartCoroutine(FlashBlancMob(mob));
+        var corps = mob.GetComponent<SpriteRenderer>();
+        Gerbe(corps != null ? corps.bounds.center : mob.transform.position, degats >= 30f ? 14 : 9, 6f, 0.22f,
+            Color.white, new Color(1f, 0.75f, 0.25f, 0f), 2, 0f);
         AfficherNombreDegats(mob.transform.position + Vector3.up * 0.9f, Mathf.RoundToInt(degats), degats >= 30f);
 
         if (!hitstopEnCours && !PauseMenu.gameIsPaused)
@@ -74,6 +101,13 @@ public class JuiceCombat : MonoBehaviour
     private void SurMobVaincu(MobHealth mob)
     {
         SfxProceduraux.JouerMortMob();
+        if (mob != null)
+        {
+            var corps = mob.GetComponent<SpriteRenderer>();
+            Vector3 centre = corps != null ? corps.bounds.center : mob.transform.position;
+            Gerbe(centre, 18, 5f, 0.55f, new Color(0.86f, 0.45f, 1f, 1f), new Color(0.35f, 0.12f, 0.55f, 0f), 3, 8f);
+            Gerbe(centre, 8, 1.6f, 0.6f, new Color(0.95f, 0.92f, 1f, 0.8f), new Color(0.6f, 0.55f, 0.75f, 0f), 6, -0.5f);
+        }
         if (SuiviCamera.instance != null)
         {
             SuiviCamera.instance.Secouer(intensiteSecousseCoup * 1.4f, 0.15f);
@@ -103,18 +137,16 @@ public class JuiceCombat : MonoBehaviour
     private IEnumerator FlashBlancMob(MobHealth mob)
     {
         var sr = mob.GetComponent<SpriteRenderer>();
-        if (sr == null) yield break;
-        Color origine = sr.color;
-        sr.color = new Color(1f, 0.95f, 0.78f, 1f);
+        if (sr == null || shaderEclat == null) yield break;
+        if (eclat == null) eclat = new Material(shaderEclat) { hideFlags = HideFlags.HideAndDontSave };
+        // Le materiau d'origine n'est retenu qu'au premier coup : un second pendant le flash
+        // retiendrait le blanc et l'ennemi le resterait.
+        if (!enFlash.ContainsKey(sr)) enFlash[sr] = sr.sharedMaterial;
+        sr.sharedMaterial = eclat;
         yield return new WaitForSecondsRealtime(0.085f);
-        if (sr != null && !mob.EstMort)
-        {
-            sr.color = origine;
-        }
-        else if (sr != null && mob.EstMort)
-        {
-            sr.color = new Color(0.55f, 0.50f, 0.62f, 0.75f);
-        }
+        if (sr == null) yield break;
+        if (enFlash.TryGetValue(sr, out var origine)) { sr.sharedMaterial = origine; enFlash.Remove(sr); }
+        if (mob != null && mob.EstMort) sr.color = new Color(0.55f, 0.50f, 0.62f, 0.75f);
     }
 
     /// <summary>Affiche un nombre de degats flottant lisible (blanc normal, or gros coup) au-dessus du point d'impact.</summary>

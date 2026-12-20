@@ -543,9 +543,9 @@ namespace CautionAnomaly.EditorTools
             else mat.shader = shader;
 
             mat.SetTexture("_SplatTex", AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_PERSOS + "/ForetPourpre/SplatMap_ForetPourpre.png"));
-            mat.SetTexture("_HerbeTex", AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_VILLAGE + "/Sol/sol_herbe_512.png"));
-            mat.SetTexture("_TerreTex", AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_VILLAGE + "/Sol/sol_terre_512.png"));
-            mat.SetTexture("_PaveTex",  AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_VILLAGE + "/Sol/sol_dalles_512.png"));
+            mat.SetTexture("_HerbeTex", AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_VILLAGE + "/Sol/sol_herbe_lisse_512.png"));
+            mat.SetTexture("_TerreTex", AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_VILLAGE + "/Sol/sol_terre_lisse_512.png"));
+            mat.SetTexture("_PaveTex",  AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_VILLAGE + "/Sol/sol_dalles_irregulieres_512.png"));
             mat.SetVector("_WorldOrigin", new Vector4(-MONDE_LARG * 0.5f, -MONDE_HAUT * 0.5f, MONDE_LARG, MONDE_HAUT));
             EditorUtility.SetDirty(mat);
 

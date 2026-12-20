@@ -24,11 +24,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _HerbeTex:
-        m_Texture: {fileID: 2800000, guid: 42633dec5c4a7ca4085ea0fa5c8e3323, type: 3}
+        m_Texture: {fileID: 2800000, guid: 46dda18c905a27b4abce09d3456b3d79, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _PaveTex:
-        m_Texture: {fileID: 2800000, guid: fe1f3b7c5419e924fbb9f1bc8f4b6a36, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7c9243e9b45c6a8468207ae8fd7b686c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SplatTex:
@@ -36,12 +36,18 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _TerreTex:
-        m_Texture: {fileID: 2800000, guid: 08c344b7086d6e445a47acb315c7172c, type: 3}
+        m_Texture: {fileID: 2800000, guid: d70c9d674ae79344cb50e8d402a84b01, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - _Automne: 1
+    - _Deforme: 1
+    - _Fleurs: 0.55
     m_Colors:
+    - _FleurA: {r: 0.98039216, g: 0.95686275, b: 0.8784314, a: 1}
+    - _FleurB: {r: 0.98039216, g: 0.7764706, b: 0.24313726, a: 1}
+    - _FleurC: {r: 0.9098039, g: 0.4392157, b: 0.50980395, a: 1}
     - _WorldOrigin: {r: 33, g: 107, b: 84, a: 74}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

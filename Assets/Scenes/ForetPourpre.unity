@@ -615,7 +615,7 @@ GameObject:
   - component: {fileID: 15673322}
   - component: {fileID: 15673323}
   m_Layer: 0
-  m_Name: Fougere_Foret_40
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -630,8 +630,8 @@ Transform:
   m_GameObject: {fileID: 15673321}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.168232, y: 20.873392, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -10.168232, y: 20.98373, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -685,9 +685,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -1652,7 +1652,7 @@ GameObject:
   - component: {fileID: 26852041}
   - component: {fileID: 26852042}
   m_Layer: 0
-  m_Name: Fougere_Foret_45
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1667,8 +1667,8 @@ Transform:
   m_GameObject: {fileID: 26852040}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.714556, y: 18.678133, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 17.714556, y: 18.788471, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -1722,9 +1722,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -2006,7 +2006,7 @@ GameObject:
   - component: {fileID: 34309623}
   - component: {fileID: 34309624}
   m_Layer: 0
-  m_Name: Fougere_Foret_24
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2021,8 +2021,8 @@ Transform:
   m_GameObject: {fileID: 34309622}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.766597, y: -9.68012, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 13.766597, y: -9.569784, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -2076,9 +2076,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -3082,7 +3082,7 @@ GameObject:
   - component: {fileID: 62174562}
   - component: {fileID: 62174563}
   m_Layer: 0
-  m_Name: Fougere_Foret_31
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3097,8 +3097,8 @@ Transform:
   m_GameObject: {fileID: 62174561}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18.784718, y: -20.159363, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -18.784718, y: -20.049025, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -3152,9 +3152,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -4250,7 +4250,7 @@ GameObject:
   - component: {fileID: 89818571}
   - component: {fileID: 89818572}
   m_Layer: 0
-  m_Name: Fougere_Foret_8
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4265,8 +4265,8 @@ Transform:
   m_GameObject: {fileID: 89818570}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.120387, y: -5.639468, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 5.120387, y: -5.529131, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -4320,8 +4320,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -9040,7 +9040,7 @@ GameObject:
   - component: {fileID: 166155548}
   - component: {fileID: 166155549}
   m_Layer: 0
-  m_Name: Fougere_Foret_4
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9055,8 +9055,8 @@ Transform:
   m_GameObject: {fileID: 166155547}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.070104, y: 12.23741, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 10.070104, y: 12.347746, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -9110,8 +9110,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -9539,7 +9539,7 @@ GameObject:
   - component: {fileID: 176823682}
   - component: {fileID: 176823683}
   m_Layer: 0
-  m_Name: Fougere_Foret_51
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9554,8 +9554,8 @@ Transform:
   m_GameObject: {fileID: 176823681}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -21.68136, y: -19.327871, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -21.68136, y: -19.217533, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -9609,9 +9609,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -10130,7 +10130,7 @@ GameObject:
   - component: {fileID: 189610908}
   - component: {fileID: 189610909}
   m_Layer: 0
-  m_Name: Fougere_Foret_37
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10145,8 +10145,8 @@ Transform:
   m_GameObject: {fileID: 189610907}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.226409, y: 0.35932463, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 6.226409, y: 0.46966168, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -10200,9 +10200,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -11010,7 +11010,7 @@ GameObject:
   - component: {fileID: 201913440}
   - component: {fileID: 201913441}
   m_Layer: 0
-  m_Name: Fougere_Foret_17
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11025,8 +11025,8 @@ Transform:
   m_GameObject: {fileID: 201913439}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.85097, y: 19.957623, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 18.85097, y: 20.06796, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -11080,9 +11080,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -13739,7 +13739,7 @@ GameObject:
   - component: {fileID: 258171530}
   - component: {fileID: 258171531}
   m_Layer: 0
-  m_Name: Fougere_Foret_27
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13754,8 +13754,8 @@ Transform:
   m_GameObject: {fileID: 258171529}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.692015, y: 17.895817, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -7.692015, y: 18.006155, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -13809,9 +13809,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -14185,7 +14185,7 @@ GameObject:
   - component: {fileID: 264250665}
   - component: {fileID: 264250666}
   m_Layer: 0
-  m_Name: Fougere_Foret_46
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14200,8 +14200,8 @@ Transform:
   m_GameObject: {fileID: 264250664}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -15.585138, y: 5.140481, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -15.585138, y: 5.2508183, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -14255,8 +14255,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -14719,7 +14719,7 @@ GameObject:
   - component: {fileID: 278347197}
   - component: {fileID: 278347198}
   m_Layer: 0
-  m_Name: Fougere_Foret_12
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14734,8 +14734,8 @@ Transform:
   m_GameObject: {fileID: 278347196}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.0318313, y: -6.7270164, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 7.0318313, y: -6.616679, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -14789,8 +14789,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -17724,7 +17724,7 @@ GameObject:
   - component: {fileID: 366064458}
   - component: {fileID: 366064459}
   m_Layer: 0
-  m_Name: Fougere_Foret_0
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17739,8 +17739,8 @@ Transform:
   m_GameObject: {fileID: 366064457}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16.41915, y: 15.644088, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 16.41915, y: 15.754424, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -17794,8 +17794,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -17946,7 +17946,7 @@ GameObject:
   - component: {fileID: 375965717}
   - component: {fileID: 375965718}
   m_Layer: 0
-  m_Name: Fougere_Foret_23
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17961,8 +17961,8 @@ Transform:
   m_GameObject: {fileID: 375965716}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.7274375, y: 14.658062, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -6.7274375, y: 14.768398, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -18016,9 +18016,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -19628,7 +19628,12 @@ GameObject:
   - component: {fileID: 399391120}
   - component: {fileID: 399391119}
   - component: {fileID: 399391118}
+  - component: {fileID: 399391123}
   - component: {fileID: 399391117}
+  - component: {fileID: 399391122}
+  - component: {fileID: 399391124}
+  - component: {fileID: 399391125}
+  - component: {fileID: 399391126}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -19652,13 +19657,13 @@ MonoBehaviour:
   vignetteSoftness: 0.62
   tintColor: {r: 0.84, g: 0.74, b: 1, a: 1}
   tintAmount: 0.16
-  saturation: 1.06
+  saturation: 1
   hueShift: 0
   hueShiftStrength: 0.5
   hueTargetSaturation: 0
-  contrast: 1.06
+  contrast: 1
   aberration: 0.22
-  scanlineIntensity: 0.02
+  scanlineIntensity: 0
   scanlineCount: 540
   damageColor: {r: 0.75, g: 0.05, b: 0.12, a: 0.55}
   damageRise: 0.08
@@ -19729,7 +19734,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 8.4
+  orthographic size: 8.4375
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -19760,6 +19765,96 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &399391122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 399391116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f92ec047f1ce16b4bad2d164eeaa200f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbianceMoonlighter
+  shaderOmbre: {fileID: 4800000, guid: a606a4e3611ee7b429174e67c8a92f87, type: 3}
+  shaderVent: {fileID: 4800000, guid: 0598c36e5e1569445a1da1851b61ce42, type: 3}
+  couleurOmbre: {r: 0.17, g: 0.11, b: 0.27, a: 0.3}
+  forceVentArbres: 0.07
+  forceVentPlantes: 0.05
+  feuilles: 1
+  feuilleSombre: {r: 0.57254905, g: 0.32941177, b: 0.76862746, a: 1}
+  feuilleClaire: {r: 0.8392157, g: 0.4862745, b: 0.78431374, a: 1}
+  feuillesParSeconde: 2
+--- !u!114 &399391123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 399391116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce0e941cc50328347a10f5093f3e40b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RenduPixelArt
+  actif: 1
+  shaderCompose: {fileID: 4800000, guid: 38c36d8160129354c9d568d63e5e3980, type: 3}
+  shaderMasque: {fileID: 4800000, guid: 9ec309d35431e7442adebb764420cfaa, type: 3}
+  palette: {fileID: 0}
+  chaleur: 0.8
+  teinteClairs: {x: 1.03, y: 0.97, z: 1.07}
+  teinteOmbres: {x: 0.91, y: 0.87, z: 1.12}
+  vignette: 0
+  contour: {r: 0.11764706, g: 0.07058824, b: 0.13333334, a: 1}
+  pixelsParCase: 16
+  toucheComparaison: 95
+--- !u!114 &399391124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 399391116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9017f5eb347bde246972c7c648a5ea77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PetiteVie
+  papillons: 0
+  lucioles: 30
+  traces: 1
+--- !u!114 &399391125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 399391116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e72d61a8822e0ee419ce9a5788e4b4a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarresEnnemis
+  vie: {r: 0.89411765, g: 0.24313726, b: 0.2901961, a: 1}
+  vieExaminateur: {r: 0.7764706, g: 0.3764706, b: 0.95686275, a: 1}
+  trainee: {r: 1, g: 0.9254902, b: 0.74509805, a: 1}
+  fond: {r: 0.20392157, g: 0.078431375, b: 0.13333334, a: 1}
+  bord: {r: 0.09411765, g: 0.05490196, b: 0.101960786, a: 1}
+--- !u!114 &399391126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 399391116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 669256db7edc4654f899e6ac0173879c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VoirDerriere
+  transparence: 0.42
+  vitesse: 4
 --- !u!1 &399601857
 GameObject:
   m_ObjectHideFlags: 0
@@ -20677,7 +20772,7 @@ GameObject:
   - component: {fileID: 426534446}
   - component: {fileID: 426534447}
   m_Layer: 0
-  m_Name: Fougere_Foret_44
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20692,8 +20787,8 @@ Transform:
   m_GameObject: {fileID: 426534445}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.183726, y: -20.722466, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 8.183726, y: -20.612127, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -20747,8 +20842,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -21121,7 +21216,7 @@ GameObject:
   - component: {fileID: 431486946}
   - component: {fileID: 431486947}
   m_Layer: 0
-  m_Name: Fougere_Foret_26
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21136,8 +21231,8 @@ Transform:
   m_GameObject: {fileID: 431486945}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.703862, y: 19.871382, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -12.703862, y: 19.98172, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -21191,8 +21286,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -24510,7 +24605,7 @@ GameObject:
   - component: {fileID: 509382757}
   - component: {fileID: 509382758}
   m_Layer: 0
-  m_Name: Fougere_Foret_15
+  m_Name: touffe_fleurie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24525,8 +24620,8 @@ Transform:
   m_GameObject: {fileID: 509382756}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.0965185, y: 5.072667, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 15.0965185, y: 5.1830044, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -24580,8 +24675,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1e53c037e7c8b454995820e8a9781c62, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -24694,7 +24789,7 @@ GameObject:
   - component: {fileID: 515225814}
   - component: {fileID: 515225815}
   m_Layer: 0
-  m_Name: Fougere_Foret_34
+  m_Name: touffe_fleurie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24709,8 +24804,8 @@ Transform:
   m_GameObject: {fileID: 515225813}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.578619, y: 10.155177, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 10.578619, y: 10.265513, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -24764,9 +24859,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1e53c037e7c8b454995820e8a9781c62, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -30147,7 +30242,7 @@ GameObject:
   - component: {fileID: 640513307}
   - component: {fileID: 640513308}
   m_Layer: 0
-  m_Name: Fougere_Foret_1
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30162,8 +30257,8 @@ Transform:
   m_GameObject: {fileID: 640513306}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.867132, y: -1.5783242, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 3.867132, y: -1.4679872, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -30217,8 +30312,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -32690,7 +32785,7 @@ GameObject:
   - component: {fileID: 682104827}
   - component: {fileID: 682104828}
   m_Layer: 0
-  m_Name: Fougere_Foret_52
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32705,8 +32800,8 @@ Transform:
   m_GameObject: {fileID: 682104826}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.373818, y: -14.668497, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 10.373818, y: -14.558161, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -32760,9 +32855,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -32874,7 +32969,7 @@ GameObject:
   - component: {fileID: 693814655}
   - component: {fileID: 693814656}
   m_Layer: 0
-  m_Name: Fougere_Foret_28
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32889,8 +32984,8 @@ Transform:
   m_GameObject: {fileID: 693814654}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.506748, y: 21.988094, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 12.506748, y: 22.098433, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -32944,9 +33039,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -33557,7 +33652,7 @@ GameObject:
   - component: {fileID: 707817047}
   - component: {fileID: 707817048}
   m_Layer: 0
-  m_Name: Fougere_Foret_35
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33572,8 +33667,8 @@ Transform:
   m_GameObject: {fileID: 707817046}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.052575, y: 9.949596, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 15.052575, y: 10.059933, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -33627,9 +33722,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -33741,7 +33836,7 @@ GameObject:
   - component: {fileID: 710880419}
   - component: {fileID: 710880420}
   m_Layer: 0
-  m_Name: Fougere_Foret_32
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33756,8 +33851,8 @@ Transform:
   m_GameObject: {fileID: 710880418}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.631559, y: 10.814458, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -12.631559, y: 10.924794, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -33811,8 +33906,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -35840,7 +35935,7 @@ GameObject:
   - component: {fileID: 738797355}
   - component: {fileID: 738797356}
   m_Layer: 0
-  m_Name: Fougere_Foret_9
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35855,8 +35950,8 @@ Transform:
   m_GameObject: {fileID: 738797354}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.530798, y: -19.258722, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -13.530798, y: -19.148384, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -35910,9 +36005,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -36116,7 +36211,7 @@ GameObject:
   - component: {fileID: 740723048}
   - component: {fileID: 740723049}
   m_Layer: 0
-  m_Name: Fougere_Foret_48
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36131,8 +36226,8 @@ Transform:
   m_GameObject: {fileID: 740723047}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.196914, y: -16.186777, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -11.196914, y: -16.07644, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -36186,8 +36281,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -38975,7 +39070,7 @@ GameObject:
   - component: {fileID: 783587608}
   - component: {fileID: 783587609}
   m_Layer: 0
-  m_Name: Fougere_Foret_14
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -38990,8 +39085,8 @@ Transform:
   m_GameObject: {fileID: 783587607}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.44779, y: 6.314456, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -5.44779, y: 6.4247932, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -39045,9 +39140,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -40853,7 +40948,7 @@ GameObject:
   - component: {fileID: 818294216}
   - component: {fileID: 818294217}
   m_Layer: 0
-  m_Name: Fougere_Foret_22
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -40868,8 +40963,8 @@ Transform:
   m_GameObject: {fileID: 818294215}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.08065, y: -7.9396534, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 9.08065, y: -7.829316, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -40923,8 +41018,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -41168,7 +41263,7 @@ GameObject:
   - component: {fileID: 821348051}
   - component: {fileID: 821348052}
   m_Layer: 0
-  m_Name: Fougere_Foret_30
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -41183,8 +41278,8 @@ Transform:
   m_GameObject: {fileID: 821348050}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.336131, y: -5.7428, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 4.336131, y: -5.632463, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -41238,9 +41333,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -42389,7 +42484,7 @@ GameObject:
   - component: {fileID: 853596712}
   - component: {fileID: 853596713}
   m_Layer: 0
-  m_Name: Fougere_Foret_38
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -42404,8 +42499,8 @@ Transform:
   m_GameObject: {fileID: 853596711}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.991982, y: 18.171915, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -10.991982, y: 18.282253, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -42459,9 +42554,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -45592,7 +45687,7 @@ GameObject:
   - component: {fileID: 919328873}
   - component: {fileID: 919328874}
   m_Layer: 0
-  m_Name: Fougere_Foret_42
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45607,8 +45702,8 @@ Transform:
   m_GameObject: {fileID: 919328872}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.243425, y: 7.3338184, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -6.243425, y: 7.4441557, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -45662,8 +45757,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -46999,7 +47094,7 @@ GameObject:
   - component: {fileID: 942424865}
   - component: {fileID: 942424866}
   m_Layer: 0
-  m_Name: Fougere_Foret_43
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47014,8 +47109,8 @@ Transform:
   m_GameObject: {fileID: 942424864}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.346394, y: -5.962858, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 5.346394, y: -5.852521, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -47069,9 +47164,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -47091,7 +47186,7 @@ GameObject:
   - component: {fileID: 943200290}
   - component: {fileID: 943200291}
   m_Layer: 0
-  m_Name: Fougere_Foret_53
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47106,8 +47201,8 @@ Transform:
   m_GameObject: {fileID: 943200289}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14.219545, y: -7.6506505, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -14.219545, y: -7.5403132, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -47161,8 +47256,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -50612,7 +50707,7 @@ GameObject:
   - component: {fileID: 1012445036}
   - component: {fileID: 1012445037}
   m_Layer: 0
-  m_Name: Fougere_Foret_50
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50627,8 +50722,8 @@ Transform:
   m_GameObject: {fileID: 1012445035}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.070448, y: -4.2864947, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 5.070448, y: -4.1761575, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -50682,9 +50777,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -51738,7 +51833,7 @@ GameObject:
   - component: {fileID: 1024966644}
   - component: {fileID: 1024966645}
   m_Layer: 0
-  m_Name: Fougere_Foret_6
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -51753,8 +51848,8 @@ Transform:
   m_GameObject: {fileID: 1024966643}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.6076326, y: 6.6756115, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -5.6076326, y: 6.7859488, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -51808,9 +51903,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -52145,7 +52240,7 @@ GameObject:
   - component: {fileID: 1033528796}
   - component: {fileID: 1033528797}
   m_Layer: 0
-  m_Name: Fougere_Foret_20
+  m_Name: touffe_fleurie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -52160,8 +52255,8 @@ Transform:
   m_GameObject: {fileID: 1033528795}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.791293, y: 2.0597947, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 8.791293, y: 2.1701317, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -52215,9 +52310,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1e53c037e7c8b454995820e8a9781c62, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -57018,7 +57113,7 @@ GameObject:
   - component: {fileID: 1146700242}
   - component: {fileID: 1146700243}
   m_Layer: 0
-  m_Name: Fougere_Foret_49
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57033,8 +57128,8 @@ Transform:
   m_GameObject: {fileID: 1146700241}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -20.889614, y: -21.145393, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -20.889614, y: -21.035055, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -57088,8 +57183,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -58085,6 +58180,7 @@ MonoBehaviour:
   dureeHitstop: 0.032
   intensiteSecousseCoup: 0.14
   intensiteSecousseJoueur: 0.26
+  shaderEclat: {fileID: 4800000, guid: 1e1fec17e61ea0247afbecd65f97b9b6, type: 3}
 --- !u!4 &1160858004
 Transform:
   m_ObjectHideFlags: 0
@@ -74334,7 +74430,7 @@ GameObject:
   - component: {fileID: 1480785677}
   - component: {fileID: 1480785678}
   m_Layer: 0
-  m_Name: Fougere_Foret_5
+  m_Name: touffe_fleurie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -74349,8 +74445,8 @@ Transform:
   m_GameObject: {fileID: 1480785676}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.7112737, y: -5.9347897, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 4.7112737, y: -5.8244524, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -74404,8 +74500,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1e53c037e7c8b454995820e8a9781c62, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -75371,7 +75467,7 @@ GameObject:
   - component: {fileID: 1509966232}
   - component: {fileID: 1509966233}
   m_Layer: 0
-  m_Name: Fougere_Foret_39
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -75386,8 +75482,8 @@ Transform:
   m_GameObject: {fileID: 1509966231}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.0968747, y: -5.1563363, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -5.0968747, y: -5.045999, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -75441,8 +75537,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -79390,7 +79486,7 @@ GameObject:
   - component: {fileID: 1615073307}
   - component: {fileID: 1615073308}
   m_Layer: 0
-  m_Name: Fougere_Foret_10
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -79405,8 +79501,8 @@ Transform:
   m_GameObject: {fileID: 1615073306}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 22.874039, y: -9.547562, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 22.874039, y: -9.437225, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -79460,8 +79556,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -81201,7 +81297,7 @@ GameObject:
   - component: {fileID: 1657994425}
   - component: {fileID: 1657994426}
   m_Layer: 0
-  m_Name: Fougere_Foret_16
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81216,8 +81312,8 @@ Transform:
   m_GameObject: {fileID: 1657994424}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.303771, y: -4.806813, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -13.303771, y: -4.6964755, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -81271,9 +81367,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -81608,7 +81704,7 @@ GameObject:
   - component: {fileID: 1667266677}
   - component: {fileID: 1667266678}
   m_Layer: 0
-  m_Name: Fougere_Foret_21
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81623,8 +81719,8 @@ Transform:
   m_GameObject: {fileID: 1667266676}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -15.180461, y: 5.230211, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -15.180461, y: 5.340548, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -81678,9 +81774,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -84154,7 +84250,7 @@ GameObject:
   - component: {fileID: 1700084371}
   - component: {fileID: 1700084372}
   m_Layer: 0
-  m_Name: Fougere_Foret_13
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84169,8 +84265,8 @@ Transform:
   m_GameObject: {fileID: 1700084370}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18.75426, y: -10.423351, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -18.75426, y: -10.313015, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -84224,9 +84320,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -87681,7 +87777,7 @@ GameObject:
   - component: {fileID: 1773178705}
   - component: {fileID: 1773178706}
   m_Layer: 0
-  m_Name: Fougere_Foret_3
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -87696,8 +87792,8 @@ Transform:
   m_GameObject: {fileID: 1773178704}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17.998426, y: -20.502354, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -17.998426, y: -20.392015, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -87751,8 +87847,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -87957,7 +88053,7 @@ GameObject:
   - component: {fileID: 1775787443}
   - component: {fileID: 1775787444}
   m_Layer: 0
-  m_Name: Fougere_Foret_2
+  m_Name: touffe_fleurie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -87972,8 +88068,8 @@ Transform:
   m_GameObject: {fileID: 1775787442}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.655727, y: 20.601477, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -11.655727, y: 20.711815, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -88027,8 +88123,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1e53c037e7c8b454995820e8a9781c62, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -88693,7 +88789,7 @@ GameObject:
   - component: {fileID: 1790066811}
   - component: {fileID: 1790066812}
   m_Layer: 0
-  m_Name: Fougere_Foret_11
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -88708,8 +88804,8 @@ Transform:
   m_GameObject: {fileID: 1790066810}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -19.374506, y: 17.10576, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -19.374506, y: 17.216099, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -88763,9 +88859,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -90452,7 +90548,7 @@ GameObject:
   - component: {fileID: 1825276523}
   - component: {fileID: 1825276524}
   m_Layer: 0
-  m_Name: Fougere_Foret_18
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -90467,8 +90563,8 @@ Transform:
   m_GameObject: {fileID: 1825276522}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.725754, y: -3.0832705, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 17.725754, y: -2.9729335, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -90522,9 +90618,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -91213,7 +91309,7 @@ GameObject:
   - component: {fileID: 1835151893}
   - component: {fileID: 1835151894}
   m_Layer: 0
-  m_Name: Fougere_Foret_19
+  m_Name: touffe_fleurie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -91228,8 +91324,8 @@ Transform:
   m_GameObject: {fileID: 1835151892}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.949452, y: 16.212664, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -13.949452, y: 16.323002, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -91283,9 +91379,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1e53c037e7c8b454995820e8a9781c62, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -92448,7 +92544,7 @@ GameObject:
   - component: {fileID: 1868249069}
   - component: {fileID: 1868249070}
   m_Layer: 0
-  m_Name: Fougere_Foret_54
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -92463,8 +92559,8 @@ Transform:
   m_GameObject: {fileID: 1868249068}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -15.096896, y: -7.9814878, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -15.096896, y: -7.8711505, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -92518,8 +92614,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -94794,7 +94890,7 @@ GameObject:
   - component: {fileID: 1919194485}
   - component: {fileID: 1919194486}
   m_Layer: 0
-  m_Name: Fougere_Foret_36
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -94809,8 +94905,8 @@ Transform:
   m_GameObject: {fileID: 1919194484}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.472374, y: 17.123857, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -8.472374, y: 17.234196, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -94864,8 +94960,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -97405,7 +97501,7 @@ GameObject:
   - component: {fileID: 1981476728}
   - component: {fileID: 1981476729}
   m_Layer: 0
-  m_Name: Fougere_Foret_47
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -97420,8 +97516,8 @@ Transform:
   m_GameObject: {fileID: 1981476727}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -20.748343, y: 8.43122, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -20.748343, y: 8.541556, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -97475,9 +97571,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -101578,7 +101674,7 @@ GameObject:
   - component: {fileID: 2051570564}
   - component: {fileID: 2051570565}
   m_Layer: 0
-  m_Name: Fougere_Foret_41
+  m_Name: touffe_fleurie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101593,8 +101689,8 @@ Transform:
   m_GameObject: {fileID: 2051570563}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.087764, y: -18.279234, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 9.087764, y: -18.168896, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -101648,8 +101744,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 1e53c037e7c8b454995820e8a9781c62, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -102300,7 +102396,7 @@ GameObject:
   - component: {fileID: 2058607799}
   - component: {fileID: 2058607800}
   m_Layer: 0
-  m_Name: Fougere_Foret_29
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -102315,8 +102411,8 @@ Transform:
   m_GameObject: {fileID: 2058607798}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18.664806, y: -4.5110044, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: -18.664806, y: -4.400667, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -102370,9 +102466,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -104151,7 +104247,7 @@ GameObject:
   - component: {fileID: 2093406588}
   - component: {fileID: 2093406589}
   m_Layer: 0
-  m_Name: Fougere_Foret_33
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -104166,8 +104262,8 @@ Transform:
   m_GameObject: {fileID: 2093406587}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20.822475, y: -2.330757, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 20.822475, y: -2.2204196, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -104221,8 +104317,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -104335,7 +104431,7 @@ GameObject:
   - component: {fileID: 2098439308}
   - component: {fileID: 2098439309}
   m_Layer: 0
-  m_Name: Fougere_Foret_7
+  m_Name: touffe_herbes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -104350,8 +104446,8 @@ Transform:
   m_GameObject: {fileID: 2098439307}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.599792, y: 9.369167, z: 0}
-  m_LocalScale: {x: 0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 17.599792, y: 9.479504, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -104405,9 +104501,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1ecc3313725ecd944af09c6c18f56398, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}
@@ -104781,7 +104877,7 @@ GameObject:
   - component: {fileID: 2105921038}
   - component: {fileID: 2105921039}
   m_Layer: 0
-  m_Name: Fougere_Foret_25
+  m_Name: touffe_haute
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -104796,8 +104892,8 @@ Transform:
   m_GameObject: {fileID: 2105921037}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.180862, y: -4.6846385, z: 0}
-  m_LocalScale: {x: -0.78, y: 0.78, z: 1}
+  m_LocalPosition: {x: 11.180862, y: -4.5743012, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 939985898}
@@ -104851,9 +104947,9 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57c36b5d580dc434d8f784cce9131d09, type: 3}
-  m_Color: {r: 0.76, g: 0.72, b: 0.9, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: d878cab1b7707ea4bb22bb13a7c85e85, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.4453125, y: 1.2109375}

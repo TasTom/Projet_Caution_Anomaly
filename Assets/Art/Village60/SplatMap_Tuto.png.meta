@@ -1,0 +1,1211 @@
+fileFormatVersion: 2
+guid: c7685f3cdcc753d4fb9ce553b559fb8a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1906146452866726176
+    second: SplatMap_Tuto_0
+  - first:
+      213: -9131205233875985471
+    second: SplatMap_Tuto_1
+  - first:
+      213: 3610963158012625851
+    second: SplatMap_Tuto_2
+  - first:
+      213: 4360600493931326930
+    second: SplatMap_Tuto_3
+  - first:
+      213: -7407333787072271362
+    second: SplatMap_Tuto_4
+  - first:
+      213: 1821022335735933747
+    second: SplatMap_Tuto_5
+  - first:
+      213: -208063477803748827
+    second: SplatMap_Tuto_6
+  - first:
+      213: -370373665947444668
+    second: SplatMap_Tuto_7
+  - first:
+      213: 7877888269827164227
+    second: SplatMap_Tuto_8
+  - first:
+      213: -5662300775467659015
+    second: SplatMap_Tuto_9
+  - first:
+      213: -8118110304828142100
+    second: SplatMap_Tuto_10
+  - first:
+      213: 2860082331559986747
+    second: SplatMap_Tuto_11
+  - first:
+      213: 2965276503607377606
+    second: SplatMap_Tuto_12
+  - first:
+      213: -1490927274947548347
+    second: SplatMap_Tuto_13
+  - first:
+      213: 1647327630088078017
+    second: SplatMap_Tuto_14
+  - first:
+      213: 7231024356893505751
+    second: SplatMap_Tuto_15
+  - first:
+      213: 4287667590785232900
+    second: SplatMap_Tuto_16
+  - first:
+      213: -6585116700134001536
+    second: SplatMap_Tuto_17
+  - first:
+      213: -7748572942754335657
+    second: SplatMap_Tuto_18
+  - first:
+      213: -367945369230289657
+    second: SplatMap_Tuto_19
+  - first:
+      213: 6332324673810285940
+    second: SplatMap_Tuto_20
+  - first:
+      213: -1622196029960811205
+    second: SplatMap_Tuto_21
+  - first:
+      213: 5831234446638296157
+    second: SplatMap_Tuto_22
+  - first:
+      213: 4396850209521018347
+    second: SplatMap_Tuto_23
+  - first:
+      213: -696188195041624050
+    second: SplatMap_Tuto_24
+  - first:
+      213: 3020044992579758755
+    second: SplatMap_Tuto_25
+  - first:
+      213: -2816115872991418692
+    second: SplatMap_Tuto_26
+  - first:
+      213: 5320468956390476621
+    second: SplatMap_Tuto_27
+  - first:
+      213: -4321432963295924402
+    second: SplatMap_Tuto_28
+  - first:
+      213: -2009917698569836082
+    second: SplatMap_Tuto_29
+  - first:
+      213: 3408932927343855763
+    second: SplatMap_Tuto_30
+  - first:
+      213: 3014994802463855378
+    second: SplatMap_Tuto_31
+  - first:
+      213: 6177423726510000742
+    second: SplatMap_Tuto_32
+  - first:
+      213: 3255781324711627354
+    second: SplatMap_Tuto_33
+  - first:
+      213: -4007532542054209321
+    second: SplatMap_Tuto_34
+  - first:
+      213: -3896435000489251393
+    second: SplatMap_Tuto_35
+  - first:
+      213: 8310554225839854640
+    second: SplatMap_Tuto_36
+  - first:
+      213: -5350375155082657063
+    second: SplatMap_Tuto_37
+  - first:
+      213: -8853637552198290571
+    second: SplatMap_Tuto_38
+  - first:
+      213: -5849575913049202602
+    second: SplatMap_Tuto_39
+  - first:
+      213: -4137393996047305770
+    second: SplatMap_Tuto_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SplatMap_Tuto_0
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1012
+        width: 21
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e6020b76e10c85e0800000000000000
+      internalID: -1906146452866726176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_1
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 952
+        width: 155
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb52af0831774180800000000000000
+      internalID: -9131205233875985471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_2
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 1000
+        width: 39
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb38d5a4cd7bc1230800000000000000
+      internalID: 3610963158012625851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_3
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 983
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd6b28bb07f38c30800000000000000
+      internalID: 4360600493931326930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_4
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 953
+        width: 42
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efbeec89a2dd33990800000000000000
+      internalID: -7407333787072271362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_5
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 921
+        width: 12
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ba7998a22954910800000000000000
+      internalID: 1821022335735933747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_6
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 833
+        width: 49
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52276ca8e5fcc1df0800000000000000
+      internalID: -208063477803748827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_7
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 890
+        width: 24
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a1b07fc1b2cdaf0800000000000000
+      internalID: -370373665947444668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_8
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 897
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348c34f74a1e35d60800000000000000
+      internalID: 7877888269827164227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_9
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 892
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0d4d2e1777b61b0800000000000000
+      internalID: -5662300775467659015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_10
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 860
+        width: 51
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cedc74970bda65f80800000000000000
+      internalID: -8118110304828142100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_11
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 872
+        width: 10
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3601092abd01b720800000000000000
+      internalID: 2860082331559986747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_12
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 854
+        width: 96
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce7452f447c62920800000000000000
+      internalID: 2965276503607377606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_13
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 878
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b6fceea892f4be0800000000000000
+      internalID: -1490927274947548347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_14
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 805
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2061c60cb7cd610800000000000000
+      internalID: 1647327630088078017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_15
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 793
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d8b5da4752c95460800000000000000
+      internalID: 7231024356893505751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_16
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 686
+        width: 62
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40075bfe4fad08b30800000000000000
+      internalID: 4287667590785232900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_17
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 702
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084350c2047fc94a0800000000000000
+      internalID: -6585116700134001536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_18
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 704
+        width: 63
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 754bce656f9877490800000000000000
+      internalID: -7748572942754335657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_19
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 644
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705574ad2abc4eaf0800000000000000
+      internalID: -367945369230289657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_20
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 585
+        width: 111
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47547e0adbfe0e750800000000000000
+      internalID: 6332324673810285940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_21
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 550
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3d03263e4dcc79e0800000000000000
+      internalID: -1622196029960811205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_22
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 404
+        width: 59
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5ca5e185d4bce050800000000000000
+      internalID: 5831234446638296157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_23
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 396
+        width: 42
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be52a1558ffb40d30800000000000000
+      internalID: 4396850209521018347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_24
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 450
+        width: 46
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0049b17684a656f0800000000000000
+      internalID: -696188195041624050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_25
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 455
+        width: 135
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aae96c7bea59e920800000000000000
+      internalID: 3020044992579758755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_26
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 436
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6e100b8852be8d0800000000000000
+      internalID: -2816115872991418692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_27
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 351
+        width: 82
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4bc528a35a16d940800000000000000
+      internalID: 5320468956390476621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_28
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 373
+        width: 39
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4f2516ad9f2704c0800000000000000
+      internalID: -4321432963295924402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_29
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 216
+        width: 82
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec969fc80865b14e0800000000000000
+      internalID: -2009917698569836082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_30
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 308
+        width: 51
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3988675af66fe4f20800000000000000
+      internalID: 3408932927343855763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_31
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 196
+        width: 49
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 213d1887cc967d920800000000000000
+      internalID: 3014994802463855378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_32
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 232
+        width: 37
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ac2bd562e9ab550800000000000000
+      internalID: 6177423726510000742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_33
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 212
+        width: 46
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a89cd6ddbde2d20800000000000000
+      internalID: 3255781324711627354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_34
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 205
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d86a05c2626268c0800000000000000
+      internalID: -4007532542054209321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_35
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 97
+        width: 62
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbd6071e2051de9c0800000000000000
+      internalID: -3896435000489251393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_36
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 5
+        width: 129
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0345ec58905055370800000000000000
+      internalID: 8310554225839854640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_37
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 15
+        width: 70
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d2093ad426afb5b0800000000000000
+      internalID: -5350375155082657063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_38
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 53
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573792b0e8f812580800000000000000
+      internalID: -8853637552198290571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_39
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 17
+        width: 55
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650650013b122dea0800000000000000
+      internalID: -5849575913049202602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SplatMap_Tuto_40
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 20
+        width: 27
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d334c9d4160596c0800000000000000
+      internalID: -4137393996047305770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SplatMap_Tuto_0: -1906146452866726176
+      SplatMap_Tuto_1: -9131205233875985471
+      SplatMap_Tuto_10: -8118110304828142100
+      SplatMap_Tuto_11: 2860082331559986747
+      SplatMap_Tuto_12: 2965276503607377606
+      SplatMap_Tuto_13: -1490927274947548347
+      SplatMap_Tuto_14: 1647327630088078017
+      SplatMap_Tuto_15: 7231024356893505751
+      SplatMap_Tuto_16: 4287667590785232900
+      SplatMap_Tuto_17: -6585116700134001536
+      SplatMap_Tuto_18: -7748572942754335657
+      SplatMap_Tuto_19: -367945369230289657
+      SplatMap_Tuto_2: 3610963158012625851
+      SplatMap_Tuto_20: 6332324673810285940
+      SplatMap_Tuto_21: -1622196029960811205
+      SplatMap_Tuto_22: 5831234446638296157
+      SplatMap_Tuto_23: 4396850209521018347
+      SplatMap_Tuto_24: -696188195041624050
+      SplatMap_Tuto_25: 3020044992579758755
+      SplatMap_Tuto_26: -2816115872991418692
+      SplatMap_Tuto_27: 5320468956390476621
+      SplatMap_Tuto_28: -4321432963295924402
+      SplatMap_Tuto_29: -2009917698569836082
+      SplatMap_Tuto_3: 4360600493931326930
+      SplatMap_Tuto_30: 3408932927343855763
+      SplatMap_Tuto_31: 3014994802463855378
+      SplatMap_Tuto_32: 6177423726510000742
+      SplatMap_Tuto_33: 3255781324711627354
+      SplatMap_Tuto_34: -4007532542054209321
+      SplatMap_Tuto_35: -3896435000489251393
+      SplatMap_Tuto_36: 8310554225839854640
+      SplatMap_Tuto_37: -5350375155082657063
+      SplatMap_Tuto_38: -8853637552198290571
+      SplatMap_Tuto_39: -5849575913049202602
+      SplatMap_Tuto_4: -7407333787072271362
+      SplatMap_Tuto_40: -4137393996047305770
+      SplatMap_Tuto_5: 1821022335735933747
+      SplatMap_Tuto_6: -208063477803748827
+      SplatMap_Tuto_7: -370373665947444668
+      SplatMap_Tuto_8: 7877888269827164227
+      SplatMap_Tuto_9: -5662300775467659015
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -70,7 +70,8 @@ namespace CautionAnomaly.EditorTools
         // 1. IMPORTATION DES ASSETS 60° + PIVOTS EXACTS + SOLS 512 + CONTACT AO
         // =========================================================================
 
-        static Dictionary<string, (string spriteRel, Vector2 spPiv, string shRel, Vector2 shPiv)> LireManifest()
+        /// <summary>Visible aussi de <see cref="RefondreLeDecorDuTuto"/>, qui pose les memes assets.</summary>
+        internal static Dictionary<string, (string spriteRel, Vector2 spPiv, string shRel, Vector2 shPiv)> LireManifest()
         {
             string path = DOSSIER_60 + "/pivots_60deg.json";
             if (!File.Exists(path))
@@ -116,7 +117,7 @@ namespace CautionAnomaly.EditorTools
 
             ConfigurerSprite(DOSSIER_60 + "/Ombre_Contact_AO.png", new Vector2(0.5f, 0.5f), FilterMode.Bilinear);
 
-            foreach (string sol in new[] { "sol_herbe_512.png", "sol_terre_512.png", "sol_dalles_512.png" })
+            foreach (string sol in new[] { "sol_herbe_lisse_512.png", "sol_terre_lisse_512.png", "sol_dalles_irregulieres_512.png" })
             {
                 string p = DOSSIER_60 + "/Sol/" + sol;
                 var imp = AssetImporter.GetAtPath(p) as TextureImporter;
@@ -1107,9 +1108,9 @@ namespace CautionAnomaly.EditorTools
             else mat.shader = shader;
 
             mat.SetTexture("_SplatTex", AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_60 + "/SplatMap_Village60.png"));
-            mat.SetTexture("_HerbeTex", AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_60 + "/Sol/sol_herbe_512.png"));
-            mat.SetTexture("_TerreTex", AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_60 + "/Sol/sol_terre_512.png"));
-            mat.SetTexture("_PaveTex",  AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_60 + "/Sol/sol_dalles_512.png"));
+            mat.SetTexture("_HerbeTex", AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_60 + "/Sol/sol_herbe_lisse_512.png"));
+            mat.SetTexture("_TerreTex", AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_60 + "/Sol/sol_terre_lisse_512.png"));
+            mat.SetTexture("_PaveTex",  AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_60 + "/Sol/sol_dalles_irregulieres_512.png"));
             mat.SetVector("_WorldOrigin", new Vector4(CENTRE.x - MONDE_LARG * 0.5f, CENTRE.y - MONDE_HAUT * 0.5f, MONDE_LARG, MONDE_HAUT));
             EditorUtility.SetDirty(mat);
 
