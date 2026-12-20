@@ -430,6 +430,11 @@ Sol : textures lisses dessinées par `Tools/textures_sol.py`, plantes par `Tools
 
 **Après un menu 79 ou 78 (carte du Tuto), relancer 81, 82 et 83.**
 
+> **Piège — aucun effet d'image après la réduction ne doit déplacer les pixels.** L'aberration chromatique
+> de `PostFX` (0,22 sur le Tuto et la Forêt) passait après `RenduPixelArt` : environ la moitié des blocs
+> n'étaient plus unis, et l'auteur voyait des « pixels de tailles différentes ». Sa base est à **0** ; seule
+> la montée près de l'anomalie la rallume, volontairement. Vérifier en mesurant les blocs de 4×4 à 1080p.
+
 > **Piège — tout effet doit passer par `Eclats.HorsMasque`.** Le contour des personnages se lit sur un
 > masque : une particule ou une barre dessinée par-dessus le découpait, et tout avait l'air collé.
 

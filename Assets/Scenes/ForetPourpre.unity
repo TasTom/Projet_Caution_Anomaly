@@ -19662,7 +19662,7 @@ MonoBehaviour:
   hueShiftStrength: 0.5
   hueTargetSaturation: 0
   contrast: 1
-  aberration: 0.22
+  aberration: 0
   scanlineIntensity: 0
   scanlineCount: 540
   damageColor: {r: 0.75, g: 0.05, b: 0.12, a: 0.55}

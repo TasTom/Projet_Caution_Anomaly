@@ -78,7 +78,8 @@ namespace CautionAnomaly.EditorTools
 
             var postFx = camGo.AddComponent<PostFX>();
             postFx.postFxShader = Shader.Find("CautionAnomaly/PostFX");
-            postFx.aberration = 0.22f;
+            // Zero : l'aberration cassait la grille du rendu pixel art (2026-12-20).
+            postFx.aberration = 0f;
             postFx.scanlineIntensity = 0.02f;
             postFx.vignetteIntensity = 0.98f;
             postFx.vignetteSoftness = 0.62f;

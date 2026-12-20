@@ -200,6 +200,8 @@ namespace CautionAnomaly.EditorTools
         /// PostFX etalonnait deja l'image : par-dessus le notre, l'herbe du Tuto devenait fluo. On lui
         /// laisse la vignette, les degats, la teinte violette de la foret et la montee pres de
         /// l'anomalie ; saturation, contraste et lignes de balayage reviennent au neutre.
+        /// L'aberration chromatique de base est a zero : appliquee apres la reduction, elle decalait
+        /// les couleurs d'une fraction de pixel et cassait la grille (2026-12-20).
         /// </summary>
         private static void ReglerPostFX(Camera camera, Lieu lieu)
         {
@@ -208,6 +210,7 @@ namespace CautionAnomaly.EditorTools
             fx.saturation = 1f;
             fx.contrast = 1f;
             fx.scanlineIntensity = 0f;
+            fx.aberration = 0f;
             fx.tintAmount = lieu.teintePostFX;
             EditorUtility.SetDirty(fx);
         }

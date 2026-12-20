@@ -757323,7 +757323,7 @@ MonoBehaviour:
   hueShiftStrength: 0
   hueTargetSaturation: 0
   contrast: 1
-  aberration: 0.22
+  aberration: 0
   scanlineIntensity: 0
   scanlineCount: 540
   damageColor: {r: 0.72, g: 0.04, b: 0.1, a: 0.55}
