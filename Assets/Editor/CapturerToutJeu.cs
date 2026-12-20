@@ -61,7 +61,7 @@ namespace CautionAnomaly.EditorTools
 
             // 1. Verifier Build Settings
             var buildScenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToList();
-            foreach (string req in new[] { "Assets/Scenes/Menu.unity", "Assets/Scenes/Tuto.unity", "Assets/Scenes/Village.unity", "Assets/Scenes/ForetPourpre.unity" })
+            foreach (string req in new[] { "Assets/Scenes/Menu.unity", "Assets/Scenes/Tuto.unity", "Assets/Scenes/Village.unity", "Assets/Scenes/ForetPourpre.unity", "Assets/Scenes/LeBornage.unity" })
             {
                 if (!buildScenes.Contains(req)) erreurs.Add("BuildSettings manque : " + req);
             }
@@ -110,6 +110,12 @@ namespace CautionAnomaly.EditorTools
             SimulerParticules();
             CapturerVueAvecUi("qa_05_foret_depart.png", new Vector2(0f, 16.5f), 8.4f, true);
             CapturerVueAvecUi("qa_06_foret_boss_arene.png", new Vector2(0f, -14.2f), 9.6f, true);
+
+            // 6. LEBORNAGE.UNITY (parvis nord + sanctuaire du Convoi sud)
+            AuditerScene("Assets/Scenes/LeBornage.unity", erreurs, infos);
+            SimulerParticules();
+            CapturerVueAvecUi("qa_07_bornage_entree.png", new Vector2(0f, 22.0f), 9.2f, true);
+            CapturerVueAvecUi("qa_08_bornage_convoi.png", new Vector2(0f, -21.0f), 11.2f, true);
 
             if (erreurs.Count > 0)
                 return "ECHEC QA :\n" + string.Join("\n", erreurs) + "\n---\n" + string.Join("\n", infos);

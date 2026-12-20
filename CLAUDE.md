@@ -50,9 +50,9 @@ version. Les répliques du jeu sont **sans accents** (`REVEILLE`, `FORET`, `ENER
 
 ### État actuel
 
-- **Quatre scènes dans le build** : `Menu` → `Tuto` → `Village` → `ForetPourpre` (portails `PortailScene`,
-  fondu `TransitionScene`). Vérifié le 2026-12-18 : 0 script manquant, 0 référence cassée, tous les
-  portails pointent une scène du build.
+- **Cinq scènes dans le build** : `Menu` → `Tuto` → `Village` → `ForetPourpre` → `LeBornage` (portails
+  `PortailScene`, fondu `TransitionScene`). Vérifié le 2026-12-20 : 0 script manquant, 0 référence
+  cassée, tous les portails pointent une scène du build.
 - **Le build WebGL passe** (0 erreur, ~62 Mo) et a été joué dans un navigateur : Menu, Tuto et Village
   démarrent sans erreur. WebGL n'a **aucun compute shader** : `FOVManager` (brouillard de guerre du
   Tuto) se désactive de lui-même quand `SystemInfo.supportsComputeShaders` est faux.
@@ -331,6 +331,17 @@ mécaniques existantes, dans la carte **170 × 170** grâce à un **grand chemin
   Boss Slime et Boss Chomp = 20 dégâts exacts sans double-touche ni raté avec les collisions du menu 82,
   mort des 2 examinateurs → `IsVictory`, montée niveau 1→3 et activation de `Portail_Vers_Village`, 0 erreur console) +
   **build WebGL** réussi (0 erreur, 61,7 Mo en 106 s).
+
+### Chantier Lore & Cohérence visuelle — PNJ 52°, Plaque, Carnet et Le Bornage (2026-12-20)
+
+Validé par l'auteur le **2026-12-20** :
+
+| Menu / Fichier | Contenu |
+|---|---|
+| `Tools/pnj_et_plaque_52.py` | génère les 4 sprites 52° manquants (`pnj_vieille`, `pnj_mineur`, `pnj_femme`, `pnj_capuche`) + `plaque_consignat` et leurs ombres dans `Village60/`, met à jour `pivots_60deg.json` |
+| 84 `PoserLoreEtPnj52Tuto.cs` | passe les 7 PNJ du Tuto en 52° (avec `pnj_sage`, `pnj_enfant`, `pnj_chien` déjà prêts) et pose la **Plaque du Consignat** (`LORE.md` §6) près de la Rose |
+| `Scripts/CarnetVeilleur.cs` | **Carnet du Veilleur** (`[J]`, rappelé dans `Rappel_Touches`, persistant `PlayerPrefs`) : première page déjà écrite, plaque du Consignat, bestiaire (`MobVaincu`) et lexique de Vaudreuse par zone (`LORE.md` §12A) |
+| 85 `ConstruireLeBornage.cs` | **2e zone d'expédition : `Assets/Scenes/LeBornage.unity`** (5e scène du build, reliée depuis la victoire de `ForetPourpre`, borne de rappel vers `Village`, stèle `SUPERPOSITION`, 14 tombes, 14 ennemis spectraux et boss **Le Convoi** — `Le_Convoi_Suite` + `Le_Convoi_Tete`), habillée par le menu **81** (crépuscule argent-lilas, 36 lucioles) |
 
 ### La carte du Tuto — plan écrit dans le code, décor dans le style du Village
 

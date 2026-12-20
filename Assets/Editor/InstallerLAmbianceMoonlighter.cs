@@ -56,6 +56,16 @@ namespace CautionAnomaly.EditorTools
                 // Crepuscule violet : une lumiere doree se battrait avec la teinte de la foret.
                 clairs = new Vector3(1.03f, 0.97f, 1.07f), ombres = new Vector3(0.91f, 0.87f, 1.12f),
                 feuilleSombre = new Color32(146, 84, 196, 255), feuilleClaire = new Color32(214, 124, 200, 255)
+            },
+            new Lieu
+            {
+                scene = "Assets/Scenes/LeBornage.unity", sol = "Assets/Art/Personnages52/LeBornage/Mat_LeBornageTerrain.mat",
+                herbeDoree = 0f, vignette = 0f, feuillesParSeconde = 1.6f, teintePostFX = 0.14f, lucioles = 36,
+                fleurs = 0.22f, fleurA = new Color32(210, 204, 244, 255), fleurB = new Color32(166, 150, 224, 255),
+                fleurC = new Color32(236, 236, 252, 255),
+                // Veilee morte : crepuscule argent-lilas, deux plans superposes.
+                clairs = new Vector3(0.98f, 0.97f, 1.09f), ombres = new Vector3(0.86f, 0.86f, 1.14f),
+                feuilleSombre = new Color32(136, 120, 188, 255), feuilleClaire = new Color32(216, 206, 242, 255)
             }
         };
 

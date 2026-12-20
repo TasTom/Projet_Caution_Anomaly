@@ -211,11 +211,14 @@ namespace CautionAnomaly.EditorTools
             postFx.cibleAnomalie = cristal.transform;
             PoserHalo("Halo_Anomalie_Coeur", new Vector2(0f, -16.8f), 5.6f, new Color(0.76f, 0.26f, 0.98f, 0.88f), 4);
 
-            // Portail de victoire (active apres mort des 2 boss a cote du cristal)
-            var borneVictoire = PoserProp(decorsGrp, "Portail_Victoire_Village",
+            // Sorties de victoire (activees ensemble apres mort des 2 boss a cote du cristal) :
+            // retour au Village OU descente vers la 2e strate (Le Bornage).
+            var sortiesVictoire = Creer("Sorties_Victoire", decorsGrp);
+
+            var borneVictoire = PoserProp(sortiesVictoire.transform, "Portail_Victoire_Village",
                 DOSSIER_PERSOS + "/ForetPourpre/borne_rappel_52.png",
                 DOSSIER_PERSOS + "/Ombres/borne_rappel_52_shadow.png",
-                new Vector2(4.4f, -16.6f), 1.0f, false, 0f, -1, null, new Vector2(2.2f, 1.0f));
+                new Vector2(-4.4f, -16.6f), 1.0f, false, 0f, -1, null, new Vector2(2.2f, 1.0f));
             var colVic = borneVictoire.AddComponent<BoxCollider2D>();
             colVic.isTrigger = true;
             colVic.size = new Vector2(3.2f, 2.4f);
@@ -226,7 +229,23 @@ namespace CautionAnomaly.EditorTools
             portailVic.conserverProgression = true;
             portailVic.demanderToucheE = true;
             portailVic.libelleDestination = "RENTRER VICTORIEUX AU BOURG";
-            borneVictoire.SetActive(false);
+
+            var borneBornage = PoserProp(sortiesVictoire.transform, "Portail_Vers_Bornage",
+                DOSSIER_PERSOS + "/ForetPourpre/borne_rappel_52.png",
+                DOSSIER_PERSOS + "/Ombres/borne_rappel_52_shadow.png",
+                new Vector2(4.4f, -16.6f), 1.0f, false, 0f, -1, new Color(0.84f, 0.78f, 1.00f, 1f), new Vector2(2.2f, 1.0f));
+            var colBorn = borneBornage.AddComponent<BoxCollider2D>();
+            colBorn.isTrigger = true;
+            colBorn.size = new Vector2(3.2f, 2.4f);
+            colBorn.offset = new Vector2(0f, 0.7f);
+            var portailBorn = borneBornage.AddComponent<PortailScene>();
+            portailBorn.sceneDestination = "LeBornage";
+            portailBorn.pointApparition = "Nord";
+            portailBorn.conserverProgression = true;
+            portailBorn.demanderToucheE = true;
+            portailBorn.libelleDestination = "DESCENDRE AU BORNAGE";
+
+            sortiesVictoire.SetActive(false);
 
             // 5. Piliers de ruines anciennes jalonnant le sentier et l'arene sud
             Vector2[] ruinesPos =
@@ -406,8 +425,8 @@ namespace CautionAnomaly.EditorTools
             bm.victoryMusic = CreerPiste("Musique_Victoire", "Assets/Musique/Victory.mp3", false, false, 0.55f);
             bm.arenaMessage = "LES GARDIENS DE LA FORET POURPRE S'EVEILLENT !";
             bm.victoryMessage = "ANOMALIE DE LA FORET NEUTRALISEE !";
-            bm.messageSortie = "LA BORNE DE RETOUR VERS LE BOURG EST OUVERTE";
-            bm.portailVictoire = borneVictoire;
+            bm.messageSortie = "LES BORNES VERS LE BOURG ET LE BORNAGE SONT OUVERTES";
+            bm.portailVictoire = sortiesVictoire;
 
             var arenaGo = Creer("Trigger_Arene_Boss", gm.transform);
             arenaGo.transform.position = new Vector3(0f, -8.8f, 0f);
