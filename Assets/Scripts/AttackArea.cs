@@ -27,6 +27,11 @@ public class AttackArea : MonoBehaviour
     /// </summary>
     private readonly HashSet<MobHealth> dejaTouches = new HashSet<MobHealth>();
 
+    private float multiplicateurCourant = 1f;
+    private float forceReculCourante = 2.6f;
+    private Vector2 directionCourante = Vector2.right;
+    private bool estCoupSpecial = false;
+
     private void Awake()
     {
         // Corrige : les degats venaient d'un 20 code en dur, alors que
@@ -35,14 +40,23 @@ public class AttackArea : MonoBehaviour
     }
 
     /// <summary>
-    /// Ouvre un nouveau coup. Appele par PlayerAttack.Attack() a chaque attaque.
-    ///
-    /// Sans cet appel, un mob touche par le coup precedent resterait dans `dejaTouches` et
-    /// serait ignore POUR TOUJOURS : il ne prendrait plus jamais de degats.
+    /// Ouvre un nouveau coup standard. Conserve pour compatibilite avec les anciens appels.
     /// </summary>
     public void NouveauCoup()
     {
+        NouveauCoup(1f, 2.6f, Vector2.right, false);
+    }
+
+    /// <summary>
+    /// Ouvre un nouveau coup parametre (combo 1-2-3 ou fente post-esquive).
+    /// </summary>
+    public void NouveauCoup(float multiplicateurDegats, float forceRecul, Vector2 directionCoup, bool special)
+    {
         dejaTouches.Clear();
+        multiplicateurCourant = Mathf.Max(0.1f, multiplicateurDegats);
+        forceReculCourante = Mathf.Max(0f, forceRecul);
+        directionCourante = directionCoup.sqrMagnitude > 0.001f ? directionCoup.normalized : Vector2.right;
+        estCoupSpecial = special;
     }
 
     private void OnTriggerEnter2D(Collider2D collider)
@@ -60,7 +74,13 @@ public class AttackArea : MonoBehaviour
             return;
         }
 
-        float appliedDamage = playerAttack != null ? playerAttack.attackDamage : damage;
+        float baseDamage = playerAttack != null ? playerAttack.attackDamage : damage;
+        float appliedDamage = Mathf.Round(baseDamage * multiplicateurCourant);
         mobHealthInstance.TakeDamage(appliedDamage);
+        mobHealthInstance.RecevoirRecul(directionCourante, forceReculCourante);
+        if (estCoupSpecial)
+        {
+            mobHealthInstance.NotifierEtat("FENTE !");
+        }
     }
 }

@@ -21,8 +21,14 @@ public class MobHealth : MonoBehaviour
              "jete en silence et le DPS reel plafonne a degats / immunite.")]
     public float hitImmunityDuration = 0.3f;
 
+    [Tooltip("Multiplicateur de degats recus (1 = normal, < 1 = dephase, > 1 = convergence).")]
+    public float multiplicateurDegatsRecus = 1f;
+
     /// <summary>Declenche a chaque coup encaisse par ce mob (degats, position monde). Point d'accroche unique pour VFX/SFX/hitstop/nombres.</summary>
     public static event System.Action<MobHealth, float> MobTouche;
+
+    /// <summary>Declenche pour afficher un retour textuel de combat (ex. DEPHASE, FENTE !, CONVERGENCE).</summary>
+    public static event System.Action<MobHealth, string> MobEtatTexte;
 
     /// <summary>Declenche a la mort de ce mob.</summary>
     public static event System.Action<MobHealth> MobVaincu;
@@ -31,12 +37,13 @@ public class MobHealth : MonoBehaviour
     public bool EstMort { get { return estMort; } }
 
     private bool estMort = false;
-
-    // Corrige : le singleton statique etait faux avec plusieurs mobs par scene (seule la
-    // premiere instance s'enregistrait) et n'etait lu nulle part. Il est supprime.
+    private Rigidbody2D rbCache;
+    private Vector2 reculVelocite;
+    private float reculTimer;
 
     void Start()
     {
+        rbCache = GetComponent<Rigidbody2D>();
         currentHealth = maxHealth;
         if (mobBar != null)
         {
@@ -44,14 +51,38 @@ public class MobHealth : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void FixedUpdate()
     {
         if (OnHitTime > 0)
         {
             OnHitTime -= Time.deltaTime;
         }
-        
+
+        if (!estMort && reculTimer > 0f && rbCache != null && rbCache.simulated)
+        {
+            rbCache.MovePosition(rbCache.position + reculVelocite * Time.fixedDeltaTime);
+            reculVelocite *= 0.80f;
+            reculTimer -= Time.fixedDeltaTime;
+        }
+    }
+
+    /// <summary>Applique un court recul physique lorsqu'un coup d'epee touche cet ennemi.</summary>
+    public void RecevoirRecul(Vector2 direction, float force)
+    {
+        if (estMort || force <= 0f || direction.sqrMagnitude < 0.001f) return;
+        // Les boss lourds (>= 300 PV) resistent davantage au recul pour garder leur presence.
+        float resistance = maxHealth >= 300f ? 0.35f : 1f;
+        reculVelocite = direction.normalized * (force * resistance);
+        reculTimer = 0.14f;
+    }
+
+    /// <summary>Emet une courte etiquette de combat flottante au-dessus de ce mob.</summary>
+    public void NotifierEtat(string libelle)
+    {
+        if (!string.IsNullOrEmpty(libelle) && MobEtatTexte != null)
+        {
+            MobEtatTexte(this, libelle);
+        }
     }
 
     public void TakeDamage(float damage)
@@ -61,7 +92,18 @@ public class MobHealth : MonoBehaviour
             return;
         }
 
-        currentHealth = Mathf.Max(0f, currentHealth - damage);
+        float mult = Mathf.Max(0f, multiplicateurDegatsRecus);
+        float degatsReels = Mathf.Max(1f, Mathf.Round(damage * mult));
+        if (mult <= 0.45f)
+        {
+            NotifierEtat("DEPHASE");
+        }
+        else if (mult >= 1.2f)
+        {
+            NotifierEtat("CONVERGENCE");
+        }
+
+        currentHealth = Mathf.Max(0f, currentHealth - degatsReels);
         if (mobBar != null)
         {
             mobBar.SetHealth(currentHealth);
@@ -70,7 +112,7 @@ public class MobHealth : MonoBehaviour
 
         if (MobTouche != null)
         {
-            MobTouche(this, damage);
+            MobTouche(this, degatsReels);
         }
 
         if (currentHealth <= 0)

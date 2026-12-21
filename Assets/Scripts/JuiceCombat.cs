@@ -25,6 +25,7 @@ public class JuiceCombat : MonoBehaviour
     private void OnEnable()
     {
         MobHealth.MobTouche += SurMobTouche;
+        MobHealth.MobEtatTexte += SurMobEtatTexte;
         MobHealth.MobVaincu += SurMobVaincu;
         AbonnerJoueur();
     }
@@ -32,6 +33,7 @@ public class JuiceCombat : MonoBehaviour
     private void OnDisable()
     {
         MobHealth.MobTouche -= SurMobTouche;
+        MobHealth.MobEtatTexte -= SurMobEtatTexte;
         MobHealth.MobVaincu -= SurMobVaincu;
         if (phAbonne != null)
         {
@@ -149,6 +151,17 @@ public class JuiceCombat : MonoBehaviour
         if (mob != null && mob.EstMort) sr.color = new Color(0.55f, 0.50f, 0.62f, 0.75f);
     }
 
+    private void SurMobEtatTexte(MobHealth mob, string libelle)
+    {
+        if (mob == null || string.IsNullOrEmpty(libelle)) return;
+        Color c = libelle == "DEPHASE"
+            ? new Color(0.68f, 0.86f, 1.00f, 1f)
+            : (libelle == "CONVERGENCE"
+                ? new Color(1.00f, 0.90f, 0.36f, 1f)
+                : new Color(0.56f, 0.98f, 1.00f, 1f));
+        AfficherEtiquette(mob.transform.position + Vector3.up * 1.45f, libelle, c);
+    }
+
     /// <summary>Affiche un nombre de degats flottant lisible (blanc normal, or gros coup) au-dessus du point d'impact.</summary>
     private void AfficherNombreDegats(Vector3 posMonde, int valeur, bool grosCoup)
     {
@@ -164,6 +177,24 @@ public class JuiceCombat : MonoBehaviour
         tmp.outlineColor = new Color32(28, 18, 36, 255);
         tmp.sortingLayerID = SortingLayer.NameToID("Props");
         tmp.sortingOrder = 120;
+
+        StartCoroutine(AnimerNombre(go, tmp));
+    }
+
+    private void AfficherEtiquette(Vector3 posMonde, string texte, Color couleur)
+    {
+        var go = new GameObject("Etat_" + texte);
+        go.transform.position = posMonde;
+        var tmp = go.AddComponent<TextMeshPro>();
+        tmp.text = texte;
+        tmp.fontSize = 3.2f;
+        tmp.fontStyle = FontStyles.Bold;
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.color = couleur;
+        tmp.outlineWidth = 0.30f;
+        tmp.outlineColor = new Color32(18, 14, 28, 255);
+        tmp.sortingLayerID = SortingLayer.NameToID("Props");
+        tmp.sortingOrder = 122;
 
         StartCoroutine(AnimerNombre(go, tmp));
     }

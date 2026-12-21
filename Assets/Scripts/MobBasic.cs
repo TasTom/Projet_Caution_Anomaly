@@ -37,6 +37,8 @@ public class MobBasic : MonoBehaviour
 
     //Parameter pour OnHit
     public float damageCollision = 10;
+    public float multiplicateurVitesse = 1f;
+    public Color teinteRepos = Color.white;
     SpriteRenderer Sprite;
     private MobHealth mobHealth;
 
@@ -54,6 +56,7 @@ public class MobBasic : MonoBehaviour
         }
         initialSpeed = speed;
         Sprite = GetComponent<SpriteRenderer>();
+        if (Sprite != null) teinteRepos = Sprite.color;
     }
 
     // Update is called once per frame
@@ -86,7 +89,7 @@ public class MobBasic : MonoBehaviour
         if (bounceTimer <= 0 && (Vector2.Distance(transform.position, Target.transform.position) < 8f))
         {
             dir = new Vector2(Target.transform.position.x - transform.position.x, Target.transform.position.y - transform.position.y);
-            rb.MovePosition(rb.position + dir.normalized * speed * Time.deltaTime);
+            rb.MovePosition(rb.position + dir.normalized * (speed * multiplicateurVitesse) * Time.deltaTime);
             
         }
         
@@ -121,7 +124,7 @@ public class MobBasic : MonoBehaviour
         }
         else
         {
-            Sprite.color = Color.white;
+            if (Sprite != null) Sprite.color = teinteRepos;
             bounceSpeed = initialSpeed;
             bounceCooldownTimer -= Time.deltaTime;
             bounceTimer -= Time.deltaTime;

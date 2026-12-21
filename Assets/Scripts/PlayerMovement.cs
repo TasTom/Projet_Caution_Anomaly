@@ -29,9 +29,34 @@ namespace Cainos.PixelArtTopDown_Basic
         private Vector2 dodgeDirection; // Direction de l'esquive
         private float dodgeTimer; // Temps restant pour l'esquive
         private float dodgeCooldownTimer;// Temps de récupération restant
+        private float tempsFinEsquive = -10f;
+        private bool etaitEnEsquive = false;
+        private bool fenteEsquiveConsommee = true;
 
         /// <summary>Vrai pendant la glissade d'esquive active.</summary>
         public bool EstEnEsquive => dodgeTimer > 0f;
+
+        /// <summary>Temps ecoule depuis la fin de la derniere esquive (permet la fente post-esquive).</summary>
+        public float TempsDepuisFinEsquive => EstEnEsquive ? 0f : (Time.time - tempsFinEsquive);
+
+        /// <summary>
+        /// Vrai une seule fois dans la fenetre qui suit une esquive, pour declencher une
+        /// fente critique recompense par le bon timing d'esquive.
+        /// </summary>
+        public bool ConsommerFenteEsquive(float fenetreSecondes)
+        {
+            if (EstEnEsquive || fenteEsquiveConsommee) return false;
+            if (Time.time - tempsFinEsquive > fenetreSecondes) return false;
+            fenteEsquiveConsommee = true;
+            return true;
+        }
+
+        /// <summary>Petit pas en avant lors d'un coup d'epee (sans traverser les murs).</summary>
+        public void ImpulsionAttaque(Vector2 direction, float distance)
+        {
+            if (rb == null || dodgeTimer > 0f || bounceTimer > 0f || direction.sqrMagnitude < 0.001f) return;
+            rb.MovePosition(rb.position + direction.normalized * distance);
+        }
 
         /// <summary>
         /// Etat de disponibilite de l'esquive pour le HUD : 0 pendant l'esquive,
@@ -301,6 +326,12 @@ namespace Cainos.PixelArtTopDown_Basic
                 }
             // Invulnerabilite aux mobs pendant l'esquive tout en restant bloque par les murs/batiments.
             bool enEsquive = animator != null ? animator.GetBool("IsDodge") : (dodgeTimer > 0f);
+            if (etaitEnEsquive && !enEsquive)
+            {
+                tempsFinEsquive = Time.time;
+                fenteEsquiveConsommee = false;
+            }
+            etaitEnEsquive = enEsquive;
             AppliquerCollisionEsquive(enEsquive);
 
 

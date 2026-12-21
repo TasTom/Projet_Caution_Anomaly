@@ -30,17 +30,23 @@ public class MobChomp : MonoBehaviour
     Vector2 dirCharge;
 
     //Parameter pour OnHit
+    public float multiplicateurVitesse = 1f;
+    public Color teinteRepos = Color.white;
     SpriteRenderer Sprite;
 
     //Parameter pour Charge/attaque
     private bool charge = false;
+    private bool enTelegraphe = false;
+    private float telegrapheTimer = 0f;
+    public float telegrapheDuration = 0.36f;
     public float chargeTimer;
     public float chargeDuration = 1f;
-    // Note : chargeCooldown demarre a 0 (comportement d'origine conserve) : le mob peut donc
-    // charger des sa premiere frame. La charge se declenche a moins de 5 unites du joueur.
+    // Note : chargeCooldown demarre a 0 : le mob prepare sa charge des qu'il arrive a portee,
+    // precedee d'un court telegraphe visuel lisible (0,36 s) permettant au joueur d'esquiver.
     private float chargeCooldown = 0f;
     public float damageCollision = 10;
     private MobHealth mobHealth;
+    private Vector3 echelleBase = Vector3.one;
 
 
     // Start is called before the first frame update
@@ -56,6 +62,8 @@ public class MobChomp : MonoBehaviour
         }
         initialSpeed = speed;
         Sprite = GetComponent<SpriteRenderer>();
+        if (Sprite != null) teinteRepos = Sprite.color;
+        echelleBase = transform.localScale;
     }
 
     // Update is called once per frame
@@ -84,36 +92,51 @@ public class MobChomp : MonoBehaviour
 
         Vector2 dir = Vector2.zero;
 
-        //transform.Translate(dir.normalized * speed * Time.deltaTime, Space.World);
-        if ((bounceTimer <= 0) && Vector2.Distance(transform.position, Target.transform.position) < 8f && Vector2.Distance(transform.position, Target.transform.position) > 5f)
+        float distCible = Vector2.Distance(transform.position, Target.transform.position);
+        float vitEff = speed * multiplicateurVitesse;
+
+        if (!enTelegraphe && !charge && bounceTimer <= 0 && distCible < 8f && distCible > 5f)
         {
             dir = new Vector2(Target.transform.position.x - transform.position.x, Target.transform.position.y - transform.position.y);
-            rb.MovePosition(rb.position + dir.normalized * speed * Time.deltaTime);
+            rb.MovePosition(rb.position + dir.normalized * vitEff * Time.deltaTime);
+        }
 
-        }
-        if (bounceTimer <= 0 && chargeCooldown <= 0 && (Vector2.Distance(transform.position, Target.transform.position)) <= 5f )
+        if (!enTelegraphe && !charge && bounceTimer <= 0 && chargeCooldown <= 0 && distCible <= 5f)
         {
-            charge = true;
+            enTelegraphe = true;
+            telegrapheTimer = telegrapheDuration / Mathf.Max(1f, multiplicateurVitesse);
             dirCharge = new Vector2(Target.transform.position.x - transform.position.x, Target.transform.position.y - transform.position.y);
-            //rb.MovePosition(rb.position + dir.normalized * (3 * speed) * Time.deltaTime);
-            chargeTimer = chargeDuration;
-            chargeCooldown = chargeDuration;
+            if (dirCharge.sqrMagnitude < 0.001f) dirCharge = Vector2.down;
         }
-        else 
+
+        if (enTelegraphe)
         {
-            chargeTimer -= Time.deltaTime;
-            
+            telegrapheTimer -= Time.deltaTime;
+            dir = dirCharge;
+            // Leger recul d'elan + ecrasement squash-stretch pour annoncer la charge
+            float u = 1f - Mathf.Clamp01(telegrapheTimer / Mathf.Max(0.05f, telegrapheDuration));
+            transform.localScale = new Vector3(echelleBase.x * (1f + 0.14f * u), echelleBase.y * (1f - 0.12f * u), echelleBase.z);
+            if (telegrapheTimer <= 0f)
+            {
+                enTelegraphe = false;
+                charge = true;
+                chargeTimer = chargeDuration;
+                chargeCooldown = chargeDuration;
+                transform.localScale = echelleBase;
+            }
         }
-        
-        if (charge == true && chargeTimer > 0)
+        else if (charge && chargeTimer > 0f)
         {
             dir = dirCharge;
-            rb.MovePosition(rb.position + dirCharge.normalized * (3 * speed) * Time.deltaTime);
+            rb.MovePosition(rb.position + dirCharge.normalized * (3f * vitEff) * Time.deltaTime);
+            chargeTimer -= Time.deltaTime;
         }
-        if (chargeTimer <= 0)
+        else
         {
             charge = false;
+            chargeTimer -= Time.deltaTime;
             chargeCooldown -= Time.deltaTime;
+            transform.localScale = echelleBase;
         }
 
 
@@ -154,7 +177,20 @@ public class MobChomp : MonoBehaviour
         }
         else
         {
-            Sprite.color = Color.white;
+            if (Sprite != null)
+            {
+                if (enTelegraphe)
+                {
+                    float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 28f);
+                    Color alerte = Color.Lerp(teinteRepos, new Color(1f, 0.44f, 0.22f, teinteRepos.a), 0.35f + 0.55f * pulse);
+                    alerte.a = teinteRepos.a;
+                    Sprite.color = alerte;
+                }
+                else
+                {
+                    Sprite.color = teinteRepos;
+                }
+            }
             bounceSpeed = initialSpeed;
             bounceCooldownTimer -= Time.deltaTime;
             bounceTimer -= Time.deltaTime;
