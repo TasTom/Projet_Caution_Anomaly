@@ -36,7 +36,36 @@ public class PlayerAttack : MonoBehaviour
     private float tamponClicTimer = 0f;
     private SpriteRenderer slashVisual;
     private Vector3 slashEchelleBase = Vector3.one;
+    private Vector3 attackAreaEchelleBase = Vector3.one;
+    private float initialTimeAttackBase = -1f;
+    private float bonusDegatsApplique = 0f;
     private PlayerMovement playerMovement;
+
+    /// <summary>Synchronise les degats hors bonus de run (appele par PlayerLevel au chargement de scene).</summary>
+    public void DefinirDegatsDeBase(float degatsBase)
+    {
+        attackDamage = Mathf.Max(1f, degatsBase) + EtatRunJoueur.BonusDegats;
+        bonusDegatsApplique = EtatRunJoueur.BonusDegats;
+    }
+
+    /// <summary>Applique de maniere idempotente les Marques de Veillee de la run courante.</summary>
+    public void AppliquerModificateursRun()
+    {
+        if (initialTimeAttackBase < 0f) initialTimeAttackBase = initialTimeAttack;
+        initialTimeAttack = Mathf.Max(0.18f, initialTimeAttackBase * EtatRunJoueur.MultCadenceAttaque);
+
+        float deltaDegats = EtatRunJoueur.BonusDegats - bonusDegatsApplique;
+        if (Mathf.Abs(deltaDegats) > 0.001f)
+        {
+            attackDamage += deltaDegats;
+            bonusDegatsApplique = EtatRunJoueur.BonusDegats;
+        }
+
+        if (attackArea != null)
+        {
+            attackArea.transform.localScale = attackAreaEchelleBase * EtatRunJoueur.MultPorteeEpee;
+        }
+    }
 
     void Start()
     {
@@ -49,6 +78,7 @@ public class PlayerAttack : MonoBehaviour
 
         if (attackArea != null)
         {
+            attackAreaEchelleBase = attackArea.transform.localScale;
             Transform sv = attackArea.transform.Find("SlashVisual");
             if (sv != null)
             {
@@ -60,11 +90,12 @@ public class PlayerAttack : MonoBehaviour
         if (animator == null) animator = GetComponent<Animator>();
         if (orientationSouris == null) orientationSouris = GetComponent<OrientationSouris>();
         playerMovement = GetComponent<PlayerMovement>();
+        AppliquerModificateursRun();
     }
 
     void Update()
     {
-        bool peutAgir = !DialogueUI.IsOpen && !PauseMenu.gameIsPaused
+        bool peutAgir = !DialogueUI.IsOpen && !PauseMenu.gameIsPaused && !ChoixAmeliorationUI.EstOuvert
             && (PlayerHealth.instance == null || !PlayerHealth.instance.EstMort);
 
         if (!peutAgir)
@@ -139,7 +170,7 @@ public class PlayerAttack : MonoBehaviour
         if (estFente)
         {
             etapeCombo = 0;
-            multDegats = 1.45f;
+            multDegats = 1.45f * EtatRunJoueur.MultFenteEsquive;
             multDelai = 0.88f;
             forceRecul = 5.0f;
             pasEnAvant = 0.34f;

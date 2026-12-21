@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine;
 
@@ -61,6 +62,24 @@ public class GameOverManager : MonoBehaviour
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(true);
+
+            // En expedition (repriseAutorisee == false), la mort declenche le Rappel vers le Bourg
+            // (LORE.md §7) : on met a jour le libelle du bouton principal sans casser les bindings.
+            if (!repriseAutorisee)
+            {
+                Transform btnRelancer = gameOverUI.transform.Find("Carte_GameOver/Btn_Go_Relancer");
+                if (btnRelancer != null)
+                {
+                    var tmp = btnRelancer.GetComponentInChildren<TMP_Text>(true);
+                    if (tmp != null) tmp.text = "RAPPEL AU BOURG";
+                }
+                Transform titreGo = gameOverUI.transform.Find("Carte_GameOver/Titre_GameOver");
+                if (titreGo != null)
+                {
+                    var tmpTitre = titreGo.GetComponent<TMP_Text>();
+                    if (tmpTitre != null) tmpTitre.text = "LE BOURG TE RAPPELLE";
+                }
+            }
         }
 
         // Le bouton « Reprendre » n'a de sens que la ou la reprise en place est permise.
@@ -111,13 +130,22 @@ public class GameOverManager : MonoBehaviour
         }
 
         ResetGlobalState();
-        EtatRunJoueur.Reinitialiser();
 
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(false);
         }
 
+        // En expedition (reprise interdite), on revient au Bourg via le Rappel (LORE.md §7) :
+        // les acquis temporaires de la run s'effacent, mais le Carnet du Veilleur survit.
+        if (!repriseAutorisee)
+        {
+            EtatRunJoueur.DeclencherRappelAuBourg();
+            TransitionScene.ChargerScene("Village", "Sud", false);
+            return;
+        }
+
+        EtatRunJoueur.Reinitialiser();
         TransitionScene.ChargerScene(SceneManager.GetActiveScene().name);
     }
 

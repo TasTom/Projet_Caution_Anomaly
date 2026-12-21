@@ -82,7 +82,7 @@ public class PlayerLevel : MonoBehaviour
             Level = Mathf.Max(1, EtatRunJoueur.Niveau);
             CurrentXp = Mathf.Max(0, EtatRunJoueur.XpCourante);
             XpToNextLevel = XpRequiredFor(Level);
-            if (attack != null) attack.attackDamage = EtatRunJoueur.DegatsAttaque;
+            if (attack != null) attack.DefinirDegatsDeBase(EtatRunJoueur.DegatsAttaque);
         }
         else
         {

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Gere l'affrontement final : musique du boss puis victoire.
@@ -147,6 +148,22 @@ public class BossManager : MonoBehaviour
 
         AudioSource playing = fightStarted ? bossMusic : ambientMusic;
         StartCoroutine(Crossfade(victoryMusic, playing));
+
+        // En expedition (hors Tuto), propose une Marque de Veillee apres la fanfare de victoire.
+        string nomScene = SceneManager.GetActiveScene().name;
+        if (nomScene != "Tuto")
+        {
+            StartCoroutine(ProposerMarqueApresDelai(1.35f));
+        }
+    }
+
+    private IEnumerator ProposerMarqueApresDelai(float delai)
+    {
+        yield return new WaitForSecondsRealtime(delai);
+        if (PlayerHealth.instance == null || !PlayerHealth.instance.EstMort)
+        {
+            ChoixAmeliorationUI.ProposerTirage(3);
+        }
     }
 
     /// <summary>

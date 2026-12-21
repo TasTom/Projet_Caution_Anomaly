@@ -26,6 +26,7 @@ public class PlayerHealth : MonoBehaviour
 
     // Corrige : empeche Die() de s'executer deux fois (degats multiples sur un joueur deja mort).
     private bool isDead = false;
+    public float VieMaxDeBase { get; private set; } = 100f;
 
     /// <summary>
     /// Vrai entre la mort et la reapparition. Lecture seule, exposee pour que les scripts de
@@ -59,6 +60,7 @@ public class PlayerHealth : MonoBehaviour
 
     void Start()
     {
+        VieMaxDeBase = maxHealth;
         if (PlayerMovementAnimator == null)
         {
             PlayerMovementAnimator = GetComponent<Animator>();
@@ -78,6 +80,13 @@ public class PlayerHealth : MonoBehaviour
         {
             healthBar.SetMaxHealth(maxHealth);
             healthBar.SetHealth(currentHealth);
+        }
+
+        if (!string.IsNullOrEmpty(EtatRunJoueur.MessageArrivee))
+        {
+            string msg = EtatRunJoueur.MessageArrivee;
+            EtatRunJoueur.MessageArrivee = "";
+            MessageDisplay.Show(msg, 3.6f);
         }
     }
 

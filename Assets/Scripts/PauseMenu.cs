@@ -27,6 +27,11 @@ public class PauseMenu : MonoBehaviour
                 return;
             }
 
+            if (ChoixAmeliorationUI.EstOuvert)
+            {
+                return;
+            }
+
             if (CarnetVeilleur.EstOuvert)
             {
                 CarnetVeilleur.Instance.Fermer();

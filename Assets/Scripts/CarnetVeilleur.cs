@@ -263,7 +263,7 @@ public class CarnetVeilleur : MonoBehaviour
     {
         string scene = SceneManager.GetActiveScene().name;
         if (scene == "Menu") return;
-        if (DialogueUI.IsOpen) return;
+        if (DialogueUI.IsOpen || ChoixAmeliorationUI.EstOuvert) return;
         if (GameOverManager.instance != null && GameOverManager.instance.EcranDeMortAffiche) return;
 
         if (TouchesClavier.Enfoncee(UnityEngine.InputSystem.Key.J))

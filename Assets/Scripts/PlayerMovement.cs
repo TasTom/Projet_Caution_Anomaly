@@ -32,6 +32,14 @@ namespace Cainos.PixelArtTopDown_Basic
         private float tempsFinEsquive = -10f;
         private bool etaitEnEsquive = false;
         private bool fenteEsquiveConsommee = true;
+        private float dodgeCooldownBase = -1f;
+
+        /// <summary>Applique les modificateurs de run (Marques de Veillee) de maniere idempotente.</summary>
+        public void AppliquerModificateursRun()
+        {
+            if (dodgeCooldownBase < 0f) dodgeCooldownBase = dodgeCooldown;
+            dodgeCooldown = Mathf.Max(0.25f, dodgeCooldownBase * EtatRunJoueur.MultRechargeEsquive);
+        }
 
         /// <summary>Vrai pendant la glissade d'esquive active.</summary>
         public bool EstEnEsquive => dodgeTimer > 0f;
@@ -128,6 +136,7 @@ namespace Cainos.PixelArtTopDown_Basic
             coucheMob = LayerMask.NameToLayer("Mob");
             initialSpeed = speed;
             Sprite = GetComponent<SpriteRenderer>();
+            AppliquerModificateursRun();
         }
 
         /// <summary>
@@ -156,7 +165,7 @@ namespace Cainos.PixelArtTopDown_Basic
             // Le joueur n'a la main sur ses actions ni pendant un dialogue, ni une fois mort.
             // Les deux cas se traitent pareil : animation au repos, esquive abandonnee, et
             // collider rendu au joueur.
-            bool mainRendue = DialogueUI.IsOpen
+            bool mainRendue = DialogueUI.IsOpen || ChoixAmeliorationUI.EstOuvert
                 || (PlayerHealth.instance != null && PlayerHealth.instance.EstMort);
 
             if (mainRendue)
