@@ -83,6 +83,13 @@ public class CarnetVeilleur : MonoBehaviour
             corps = "PROCESSION FUNERAIRE QUI N'EST JAMAIS ARRIVEE, AGGLUTINEE ENTRE DEUX PLANS.\n" +
                     "SES COUPS FRAPPENT PLUS FORT QUAND LES TOMBES SUPERPOSEES VIBRENT."
         },
+        new Entree
+        {
+            id = "mob_place_vide", categorie = "BETE",
+            titre = "LA PLACE VIDE — MIREVAUX",
+            corps = "LE CENTRE DU HAMEAU EFFACE, OCCUPE PAR LA FORME DE SES HABITANTS.\n" +
+                    "ON NE LA TUE PAS : ON TIENT LE SOL JUSQU'A CE QUE LA VEILLEE REPRENNE."
+        },
 
         // Lexique de Vaudreuse — divulgation stricte par zone (LORE.md §12A)
         new Entree
@@ -111,6 +118,13 @@ public class CarnetVeilleur : MonoBehaviour
             titre = "SUPERPOSITION (LE BORNAGE)",
             corps = "UNE VEILLEE MORTE OU LES DALLES DE VAUDREUSE PERCENT A TRAVERS LE VAL.\n" +
                     "LES DEUX MONDES SE VOIENT SUR LE MEME SOL."
+        },
+        new Entree
+        {
+            id = "mot_recenser", categorie = "MOT",
+            titre = "RECENSER (MIREVAUX)",
+            corps = "FERMER UN LIEU EN L'ARCHIVANT. PERRINE VAUX A RECENSE MIREVAUX\n" +
+                    "IL Y A QUARANTE ANS : LES FACADES TIENNENT ENCORE, MAIS IL N'Y A PLUS RIEN DERRIERE."
         },
     };
 
@@ -181,6 +195,10 @@ public class CarnetVeilleur : MonoBehaviour
         else if (nomScene == "LeBornage")
         {
             Debloquer("mot_superposition", silencieux);
+        }
+        else if (nomScene == "Mirevaux")
+        {
+            Debloquer("mot_recenser", silencieux);
         }
     }
 

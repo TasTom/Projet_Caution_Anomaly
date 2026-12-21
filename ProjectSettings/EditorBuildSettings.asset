@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/LeBornage.unity
     guid: bcf1b430c5d330e4cbb41c54298499f4
+  - enabled: 1
+    path: Assets/Scenes/Mirevaux.unity
+    guid: 9c96a4bd26d96554e854140d58924997
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

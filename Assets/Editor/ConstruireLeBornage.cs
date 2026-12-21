@@ -270,10 +270,14 @@ namespace CautionAnomaly.EditorTools
             postFx.cibleAnomalie = cristal.transform;
             PoserHalo("Halo_Monolithe", new Vector2(0f, -24.8f), 6.0f, new Color(0.68f, 0.44f, 1.00f, 0.82f), 4);
 
-            var borneVictoire = PoserProp(decorsGrp, "Portail_Victoire_Village",
+            // Sorties de victoire (desactivees jusqu'a la chute du Convoi) :
+            // retour victorieux au Village OU descente vers la 3e strate (Mirevaux).
+            var sortiesVictoire = Creer("Sorties_Victoire", decorsGrp);
+
+            var borneVictoire = PoserProp(sortiesVictoire.transform, "Portail_Victoire_Village",
                 DOSSIER_PERSOS + "/ForetPourpre/borne_rappel_52.png",
                 DOSSIER_PERSOS + "/Ombres/borne_rappel_52_shadow.png",
-                new Vector2(0f, -21.8f), 1.0f, false, 0f, -1, null, new Vector2(2.2f, 1.0f));
+                new Vector2(-4.4f, -21.8f), 1.0f, false, 0f, -1, null, new Vector2(2.2f, 1.0f));
             var colVic = borneVictoire.AddComponent<BoxCollider2D>();
             colVic.isTrigger = true;
             colVic.size = new Vector2(3.4f, 2.6f);
@@ -284,7 +288,23 @@ namespace CautionAnomaly.EditorTools
             portailVic.conserverProgression = true;
             portailVic.demanderToucheE = true;
             portailVic.libelleDestination = "RENTRER VICTORIEUX AU BOURG";
-            borneVictoire.SetActive(false);
+
+            var borneMirevaux = PoserProp(sortiesVictoire.transform, "Portail_Vers_Mirevaux",
+                DOSSIER_PERSOS + "/ForetPourpre/borne_rappel_52.png",
+                DOSSIER_PERSOS + "/Ombres/borne_rappel_52_shadow.png",
+                new Vector2(4.4f, -21.8f), 1.0f, true, 0f, -1, new Color(0.84f, 0.72f, 1.00f, 1f), new Vector2(2.2f, 1.0f));
+            var colMir = borneMirevaux.AddComponent<BoxCollider2D>();
+            colMir.isTrigger = true;
+            colMir.size = new Vector2(3.4f, 2.6f);
+            colMir.offset = new Vector2(0f, 0.7f);
+            var portailMir = borneMirevaux.AddComponent<PortailScene>();
+            portailMir.sceneDestination = "Mirevaux";
+            portailMir.pointApparition = "Nord";
+            portailMir.conserverProgression = true;
+            portailMir.demanderToucheE = true;
+            portailMir.libelleDestination = "ENTRER DANS MIREVAUX";
+
+            sortiesVictoire.SetActive(false);
 
             // 5. Foret brumeuse dense en peripherie (teintes argent-ardoise-violet)
             var rng = new System.Random(20261220);
@@ -497,8 +517,8 @@ namespace CautionAnomaly.EditorTools
             bm.victoryMusic = CreerPiste("Musique_Victoire", "Assets/Musique/Victory.mp3", false, false, 0.55f);
             bm.arenaMessage = "LE CONVOI — LES DEUX PLANS SE SUPERPOSENT";
             bm.victoryMessage = "VEILLEE DU BORNAGE TENUE";
-            bm.messageSortie = "LA BORNE DE RAPPEL VERS LE BOURG EST OUVERTE";
-            bm.portailVictoire = borneVictoire;
+            bm.messageSortie = "LES BORNES VERS LE BOURG ET MIREVAUX SONT OUVERTES";
+            bm.portailVictoire = sortiesVictoire;
 
             var arenaGo = Creer("Trigger_Arene_Convoi", gm.transform);
             arenaGo.transform.position = new Vector3(0f, -12.2f, 0f);

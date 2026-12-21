@@ -77,6 +77,19 @@ namespace CautionAnomaly.EditorTools
                 // Veilee morte : crepuscule argent-lilas, deux plans superposes.
                 clairs = new Vector3(0.98f, 0.97f, 1.09f), ombres = new Vector3(0.86f, 0.86f, 1.14f),
                 feuilleSombre = new Color32(136, 120, 188, 255), feuilleClaire = new Color32(216, 206, 242, 255)
+            },
+            new Lieu
+            {
+                scene = "Assets/Scenes/Mirevaux.unity", sol = "Assets/Art/Personnages52/Mirevaux/Mat_MirevauxTerrain.mat",
+                herbeDoree = 0f, vignette = 0f, feuillesParSeconde = 1.4f, teintePostFX = 0.14f, lucioles = 40,
+                fleurs = 0.08f, fleurA = new Color32(224, 214, 234, 255), fleurB = new Color32(158, 114, 214, 255),
+                fleurC = new Color32(240, 234, 244, 255),
+                // Hameau recense et efface (LORE.md §8, §12D) : herbe cendree-parchemin, rue craie, dalles violettes.
+                teinteHerbe = new Color(0.48f, 0.46f, 0.54f, 1f),
+                teinteTerre = new Color(0.76f, 0.72f, 0.68f, 1f),
+                teinteDalles = new Color(0.64f, 0.52f, 0.82f, 1f),
+                clairs = new Vector3(0.98f, 0.94f, 1.04f), ombres = new Vector3(0.80f, 0.76f, 1.06f),
+                feuilleSombre = new Color32(132, 108, 168, 255), feuilleClaire = new Color32(224, 214, 232, 255)
             }
         };
 
