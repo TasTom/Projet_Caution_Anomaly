@@ -35,6 +35,45 @@ namespace CautionAnomaly.EditorTools
         {
             string chemin = ConstruirePrefabsEtUi.DOSSIER_PREFAB + "/HUD_Jeu.prefab";
             var racine = PrefabUtility.LoadPrefabContents(chemin);
+
+            var bloc = racine.transform.Find("Bloc_Statut_Joueur") as RectTransform;
+            if (bloc != null)
+            {
+                bloc.sizeDelta = new Vector2(456f, 132f);
+                var med = bloc.Find("Medaillon_Hero") as RectTransform;
+                if (med != null) med.sizeDelta = new Vector2(96f, 96f);
+
+                var lvl = bloc.Find("Texte_Niveau") as RectTransform;
+                if (lvl != null) { lvl.anchoredPosition = new Vector2(118f, -10f); lvl.sizeDelta = new Vector2(110f, 28f); }
+
+                var pv = bloc.Find("PointDeVie") as RectTransform;
+                if (pv != null) { pv.anchoredPosition = new Vector2(-18f, -12f); pv.sizeDelta = new Vector2(180f, 26f); }
+
+                var vie = bloc.Find("Barre_Vie") as RectTransform;
+                if (vie != null)
+                {
+                    vie.anchoredPosition = new Vector2(118f, -42f);
+                    vie.sizeDelta = new Vector2(320f, 24f);
+                    HabillerPisteBarre(vie, new Color(0.24f, 0.08f, 0.10f, 1f), Color.white);
+                }
+
+                var police = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
+                    "Assets/Assets Market/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Oswald Bold SDF.asset")
+                    ?? TMP_Settings.defaultFontAsset;
+
+                AssurerEtiquette(bloc, "Label_XP", "XP", police, new Vector2(118f, -72f), new Vector2(66f, 18f), new Color(0.88f, 0.76f, 0.48f, 1f));
+                var xp = bloc.Find("Barre_XP") as RectTransform;
+                if (xp != null)
+                {
+                    xp.anchoredPosition = new Vector2(190f, -74f);
+                    xp.sizeDelta = new Vector2(248f, 15f);
+                    HabillerPisteBarre(xp, new Color(0.18f, 0.15f, 0.22f, 1f), new Color(0.96f, 0.86f, 0.64f, 1f));
+                }
+
+                PoserJaugeEsquive(bloc, police, new Vector2(118f, -97f), new Vector2(190f, -99f), new Vector2(248f, 15f));
+                EditorUtility.SetDirty(bloc);
+            }
+
             var rappel = racine.transform.Find("Rappel_Touches");
             if (rappel != null) DessinerLesTouches((RectTransform)rappel);
             PrefabUtility.SaveAsPrefabAsset(racine, chemin);
@@ -78,10 +117,10 @@ namespace CautionAnomaly.EditorTools
             if (barre == null) { Debug.LogError("[Interface] PlayerBar introuvable dans le Tuto."); return; }
             var canvas = (RectTransform)barre.GetComponentInParent<Canvas>(true).transform;
 
-            // Cadre du statut : memes mesures que Bloc_Statut_Joueur du HUD du Village.
-            var cadre = Panneau(canvas, "Cadre_Statut", new Vector2(0f, 1f), new Vector2(52f, -44f), new Vector2(456f, 118f));
+            // Cadre du statut : memes mesures que Bloc_Statut_Joueur du HUD du Village (456 x 132).
+            var cadre = Panneau(canvas, "Cadre_Statut", new Vector2(0f, 1f), new Vector2(52f, -44f), new Vector2(456f, 132f));
             cadre.SetAsFirstSibling();
-            var medaillon = Panneau(cadre, "Medaillon_Hero", new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(92f, 92f));
+            var medaillon = Panneau(cadre, "Medaillon_Hero", new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(96f, 96f));
             var portrait = Image("Portrait_Hero", medaillon,
                 AssetDatabase.LoadAssetAtPath<Sprite>(ConstruirePrefabsEtUi.DOSSIER_UI + "/Portraits/portrait_hero.png"), Color.white);
             portrait.type = UnityEngine.UI.Image.Type.Simple;
@@ -89,35 +128,51 @@ namespace CautionAnomaly.EditorTools
             Etirer(portrait.rectTransform, 6f);
 
             var vie = (RectTransform)barre.transform;
-            Ancrer(vie, new Vector2(0f, 1f), new Vector2(170f, -96f), new Vector2(320f, 26f));
+            Ancrer(vie, new Vector2(0f, 1f), new Vector2(170f, -86f), new Vector2(320f, 24f));
             Remplir(vie, "Background", "Fill Area", 3f);
 
             var niveau = vie.Find("text_level");
             var nombre = vie.Find("level_player");
             if (niveau != null)
             {
-                Ancrer((RectTransform)niveau, new Vector2(0f, 1f), new Vector2(0f, 40f), new Vector2(40f, 34f));
+                Ancrer((RectTransform)niveau, new Vector2(0f, 1f), new Vector2(0f, 34f), new Vector2(40f, 30f));
                 Legende(niveau.GetComponent<Text>(), "NV.", TextAnchor.MiddleLeft, 24, Or);
             }
             if (nombre != null)
             {
-                Ancrer((RectTransform)nombre, new Vector2(0f, 1f), new Vector2(42f, 40f), new Vector2(60f, 34f));
+                Ancrer((RectTransform)nombre, new Vector2(0f, 1f), new Vector2(42f, 34f), new Vector2(60f, 30f));
                 Legende(nombre.GetComponent<Text>(), null, TextAnchor.MiddleLeft, 24, Or);
             }
 
+            var police = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
+                "Assets/Assets Market/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Oswald Bold SDF.asset")
+                ?? TMP_Settings.defaultFontAsset;
+
+            AssurerEtiquette(cadre, "Label_XP", "XP", police, new Vector2(118f, -72f), new Vector2(66f, 18f), new Color(0.88f, 0.76f, 0.48f, 1f));
             var xp = vie.Find("XpBar") as RectTransform;
             if (xp != null)
             {
-                Ancrer(xp, new Vector2(0f, 1f), new Vector2(0f, -34f), new Vector2(320f, 14f));
-                Remplir(xp, "Background_xp", "Fill Area", 2f);
+                Ancrer(xp, new Vector2(0f, 1f), new Vector2(72f, -32f), new Vector2(248f, 15f));
+                Remplir(xp, "Background_xp", "Fill Area", 3f);
+                var bgXp = xp.Find("Background_xp")?.GetComponent<Image>();
+                if (bgXp != null)
+                {
+                    bgXp.sprite = Sprite("ui_barre_cadre");
+                    bgXp.type = UnityEngine.UI.Image.Type.Sliced;
+                    bgXp.color = new Color(0.96f, 0.86f, 0.64f, 1f);
+                    EditorUtility.SetDirty(bgXp);
+                }
+                HabillerPisteBarre(xp, new Color(0.18f, 0.15f, 0.22f, 1f), null, insererApres: "Background_xp");
             }
+
+            PoserJaugeEsquive(cadre, police, new Vector2(118f, -97f), new Vector2(190f, -99f), new Vector2(248f, 15f));
 
             var pdv = canvas.Find("PointDeVie") as RectTransform;
             if (pdv != null)
             {
-                Ancrer(pdv, new Vector2(0f, 1f), new Vector2(490f, -60f), new Vector2(180f, 30f));
+                Ancrer(pdv, new Vector2(0f, 1f), new Vector2(490f, -54f), new Vector2(180f, 28f));
                 pdv.pivot = new Vector2(1f, 1f);
-                pdv.anchoredPosition = new Vector2(490f, -60f);
+                pdv.anchoredPosition = new Vector2(490f, -54f);
                 Legende(pdv.GetComponent<Text>(), null, TextAnchor.MiddleRight, 22, Ivoire);
             }
 
@@ -192,6 +247,80 @@ namespace CautionAnomaly.EditorTools
             fond.gameObject.SetActive(false);
             dialogue.promptRoot = fond.gameObject;
             EditorUtility.SetDirty(dialogue);
+        }
+
+        private static void AssurerEtiquette(RectTransform parent, string nom, string texte, TMP_FontAsset police,
+            Vector2 pos, Vector2 taille, Color couleur)
+        {
+            var existant = parent.Find(nom);
+            if (existant != null) Object.DestroyImmediate(existant.gameObject);
+            var tmp = Ecrire(nom, parent, texte, police, 15f, couleur, TextAlignmentOptions.Left);
+            Ancrer(tmp.rectTransform, new Vector2(0f, 1f), pos, taille);
+            EditorUtility.SetDirty(tmp);
+        }
+
+        private static void HabillerPisteBarre(RectTransform barre, Color colPiste, Color? colCadre, string insererApres = null)
+        {
+            if (colCadre.HasValue)
+            {
+                var bg = barre.GetComponent<Image>();
+                if (bg != null)
+                {
+                    bg.color = colCadre.Value;
+                    EditorUtility.SetDirty(bg);
+                }
+            }
+
+            var piste = barre.Find("Piste_Fond") as RectTransform;
+            var imgPiste = piste != null
+                ? piste.GetComponent<Image>()
+                : Image("Piste_Fond", barre, Sprite("ui_blanc"), colPiste);
+            imgPiste.sprite = Sprite("ui_blanc");
+            imgPiste.type = UnityEngine.UI.Image.Type.Simple;
+            imgPiste.color = colPiste;
+            Etirer(imgPiste.rectTransform, 3f);
+
+            int idx = 0;
+            if (!string.IsNullOrEmpty(insererApres))
+            {
+                var cible = barre.Find(insererApres);
+                if (cible != null) idx = cible.GetSiblingIndex() + 1;
+            }
+            imgPiste.transform.SetSiblingIndex(idx);
+            EditorUtility.SetDirty(imgPiste);
+        }
+
+        private static void PoserJaugeEsquive(RectTransform parent, TMP_FontAsset police, Vector2 posLabel, Vector2 posBarre, Vector2 tailleBarre)
+        {
+            var oldLbl = parent.Find("Label_Esquive");
+            if (oldLbl != null) Object.DestroyImmediate(oldLbl.gameObject);
+            var oldBar = parent.Find("Jauge_Esquive");
+            if (oldBar != null) Object.DestroyImmediate(oldBar.gameObject);
+
+            var lbl = Ecrire("Label_Esquive", parent, "ESQUIVE", police, 15f, new Color(0.82f, 0.95f, 0.98f, 1f), TextAlignmentOptions.Left);
+            Ancrer(lbl.rectTransform, new Vector2(0f, 1f), posLabel, new Vector2(68f, 18f));
+
+            var cadre = Image("Jauge_Esquive", parent, Sprite("ui_barre_cadre"), new Color(0.76f, 0.92f, 0.98f, 1f));
+            Ancrer(cadre.rectTransform, new Vector2(0f, 1f), posBarre, tailleBarre);
+
+            var piste = Image("Piste_Fond", cadre.rectTransform, Sprite("ui_blanc"), new Color(0.12f, 0.16f, 0.22f, 1f));
+            piste.type = UnityEngine.UI.Image.Type.Simple;
+            Etirer(piste.rectTransform, 3f);
+
+            var zone = new GameObject("FillArea", typeof(RectTransform));
+            zone.layer = parent.gameObject.layer;
+            zone.transform.SetParent(cadre.transform, false);
+            Etirer((RectTransform)zone.transform, 4f);
+
+            var fill = Image("Fill", (RectTransform)zone.transform, Sprite("ui_blanc"), new Color(0.42f, 0.88f, 0.94f, 1f));
+            fill.type = UnityEngine.UI.Image.Type.Simple;
+            Etirer(fill.rectTransform, 0f);
+
+            var hud = cadre.gameObject.AddComponent<HudEsquive>();
+            hud.fillRect = fill.rectTransform;
+            hud.fillImage = fill;
+            hud.labelTMP = lbl;
+            EditorUtility.SetDirty(hud);
         }
 
         private static Sprite Sprite(string nom)

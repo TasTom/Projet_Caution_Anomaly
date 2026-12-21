@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using CautionAnomaly.Effets;
 using UnityEditor;
+using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -390,15 +391,63 @@ namespace CautionAnomaly.EditorTools
                 if (ai != null) ai.Target = hero;
             }
 
-            // Boss de fin de strate : LE CONVOI (duo synchronise)
+            // Boss de fin de strate : LE CONVOI (duo synchronise aux sprites spectraux dedies + lien EffetConvoi)
+            ImporterSpritesConvoi();
+            var acConvoiSuite = ConstruireAnimatorConvoi("Le_Convoi_Suite",
+                DOSSIER_BORNAGE + "/convoi_suite_52.png", DOSSIER_BORNAGE + "/convoi_suite_52_2.png");
+            var acConvoiTete = ConstruireAnimatorConvoi("Le_Convoi_Tete",
+                DOSSIER_BORNAGE + "/convoi_tete_52.png", DOSSIER_BORNAGE + "/convoi_tete_52_2.png");
+            var spSceau = AssetDatabase.LoadAssetAtPath<Sprite>(DOSSIER_BORNAGE + "/sceau_convoi_52.png");
+
+            (Transform sceau, SpriteRenderer halo) HabillerBossConvoi(GameObject boss, float echelleSceau, float tailleHalo, float yHalo)
+            {
+                Transform sceauRot = null;
+                if (spSceau != null)
+                {
+                    // Parent aplati a 52 degres pour que la rotation locale Z de l'enfant reste en ellipse au sol.
+                    var piv = Creer("Sceau_Pivot", boss.transform);
+                    piv.transform.localPosition = new Vector3(0f, 0.12f, 0f);
+                    piv.transform.localScale = new Vector3(echelleSceau, echelleSceau * 0.58f, 1f);
+                    var anneau = Creer("Sceau_Anneau", piv.transform);
+                    var srS = anneau.AddComponent<SpriteRenderer>();
+                    srS.sprite = spSceau;
+                    srS.sortingLayerName = "Ombre_Sol";
+                    srS.sortingOrder = 3;
+                    srS.color = new Color(0.44f, 0.94f, 1.00f, 0.68f);
+                    sceauRot = anneau.transform;
+                }
+
+                SpriteRenderer srHalo = null;
+                if (matHalo != null && spBlanc != null)
+                {
+                    var h = Creer("Halo_Convoi", boss.transform);
+                    h.transform.localPosition = new Vector3(0f, yHalo, 0f);
+                    h.transform.localScale = new Vector3(tailleHalo, tailleHalo, 1f);
+                    srHalo = h.AddComponent<SpriteRenderer>();
+                    srHalo.sprite = spBlanc;
+                    srHalo.sharedMaterial = matHalo;
+                    srHalo.color = new Color(0.52f, 0.90f, 1.00f, 0.56f);
+                    srHalo.sortingLayerName = "Props";
+                    srHalo.sortingOrder = 14;
+                }
+                return (sceauRot, srHalo);
+            }
+
             var convoiSuite = (GameObject)PrefabUtility.InstantiatePrefab(pfBossSlime, ennemisGrp);
             convoiSuite.name = "Le_Convoi_Suite";
             convoiSuite.transform.position = new Vector3(-4.2f, -20.5f, 0f);
             var mhSuite = convoiSuite.GetComponent<MobHealth>();
             if (mhSuite != null) { mhSuite.maxHealth = 480f; mhSuite.xpReward = 180; }
             var srSuite = convoiSuite.GetComponent<SpriteRenderer>();
-            if (srSuite != null) srSuite.color = new Color(0.86f, 0.78f, 1.00f, 1f);
+            if (srSuite != null)
+            {
+                srSuite.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(DOSSIER_BORNAGE + "/convoi_suite_52.png");
+                srSuite.color = Color.white;
+            }
+            var animSuite = convoiSuite.GetComponent<Animator>();
+            if (animSuite != null && acConvoiSuite != null) animSuite.runtimeAnimatorController = acConvoiSuite;
             if (convoiSuite.GetComponent<MobBasic>() != null) convoiSuite.GetComponent<MobBasic>().Target = hero;
+            var (sceauSuite, haloSuite) = HabillerBossConvoi(convoiSuite, 1.55f, 3.2f, 0.85f);
 
             var convoiTete = (GameObject)PrefabUtility.InstantiatePrefab(pfBossChomp, ennemisGrp);
             convoiTete.name = "Le_Convoi_Tete";
@@ -406,12 +455,26 @@ namespace CautionAnomaly.EditorTools
             var mhTete = convoiTete.GetComponent<MobHealth>();
             if (mhTete != null) { mhTete.maxHealth = 560f; mhTete.xpReward = 200; }
             var srTete = convoiTete.GetComponent<SpriteRenderer>();
-            if (srTete != null) srTete.color = new Color(0.84f, 0.80f, 1.00f, 1f);
+            if (srTete != null)
+            {
+                srTete.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(DOSSIER_BORNAGE + "/convoi_tete_52.png");
+                srTete.color = Color.white;
+            }
+            var animTete = convoiTete.GetComponent<Animator>();
+            if (animTete != null && acConvoiTete != null) animTete.runtimeAnimatorController = acConvoiTete;
             if (convoiTete.GetComponent<MobChomp>() != null) convoiTete.GetComponent<MobChomp>().Target = hero;
+            var (sceauTete, haloTete) = HabillerBossConvoi(convoiTete, 1.48f, 3.4f, 0.95f);
 
-            // 8. GameManager + BossManager + Musiques + ArenaTrigger
+            // 8. GameManager + BossManager + EffetConvoi + Musiques + ArenaTrigger
             var gm = new GameObject("GameManager_LeBornage");
             gm.AddComponent<JuiceCombat>();
+            var effetConvoi = gm.AddComponent<EffetConvoi>();
+            effetConvoi.tete = mhTete;
+            effetConvoi.suite = mhSuite;
+            effetConvoi.sceauTete = sceauTete;
+            effetConvoi.sceauSuite = sceauSuite;
+            effetConvoi.haloTete = haloTete;
+            effetConvoi.haloSuite = haloSuite;
             var mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>("Assets/Musique/MainMixer.mixer");
             AudioMixerGroup masterGrp = mixer != null ? mixer.FindMatchingGroups("Master").FirstOrDefault() : null;
 
@@ -592,6 +655,9 @@ namespace CautionAnomaly.EditorTools
             mat.SetTexture("_TerreTex", AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_VILLAGE + "/Sol/sol_terre_lisse_512.png"));
             mat.SetTexture("_PaveTex",  AssetDatabase.LoadAssetAtPath<Texture2D>(DOSSIER_VILLAGE + "/Sol/sol_dalles_irregulieres_512.png"));
             mat.SetVector("_WorldOrigin", new Vector4(-MONDE_LARG * 0.5f, -MONDE_HAUT * 0.5f, MONDE_LARG, MONDE_HAUT));
+            mat.SetColor("_TeinteHerbe", new Color(0.50f, 0.57f, 0.68f, 1f));
+            mat.SetColor("_TeinteTerre", new Color(0.70f, 0.73f, 0.84f, 1f));
+            mat.SetColor("_TeinteDalles", new Color(0.75f, 0.73f, 0.94f, 1f));
             EditorUtility.SetDirty(mat);
 
             var go = Creer("Sol_LeBornage", parent);
@@ -615,6 +681,113 @@ namespace CautionAnomaly.EditorTools
             if (layer >= 0) go.layer = layer;
             var col = go.AddComponent<BoxCollider2D>();
             col.size = size;
+        }
+
+        static void ImporterSpritesConvoi()
+        {
+            ConfigurerSpriteConvoi(DOSSIER_BORNAGE + "/convoi_suite_52.png", new Vector2(0.5053f, 0.0236f), 128f);
+            ConfigurerSpriteConvoi(DOSSIER_BORNAGE + "/convoi_suite_52_2.png", new Vector2(0.5053f, 0.0236f), 128f);
+            ConfigurerSpriteConvoi(DOSSIER_BORNAGE + "/convoi_tete_52.png", new Vector2(0.4875f, 0.0207f), 128f);
+            ConfigurerSpriteConvoi(DOSSIER_BORNAGE + "/convoi_tete_52_2.png", new Vector2(0.4875f, 0.0207f), 128f);
+            ConfigurerSpriteConvoi(DOSSIER_BORNAGE + "/sceau_convoi_52.png", new Vector2(0.5f, 0.5f), 64f);
+        }
+
+        static void ConfigurerSpriteConvoi(string chemin, Vector2 pivot, float ppu)
+        {
+            var imp = AssetImporter.GetAtPath(chemin) as TextureImporter;
+            if (imp == null) return;
+            imp.textureType = TextureImporterType.Sprite;
+            imp.spriteImportMode = SpriteImportMode.Single;
+            imp.spritePixelsPerUnit = ppu;
+            imp.filterMode = FilterMode.Point;
+            imp.mipmapEnabled = false;
+            imp.textureCompression = TextureImporterCompression.Uncompressed;
+            imp.maxTextureSize = 2048;
+            imp.npotScale = TextureImporterNPOTScale.None;
+            imp.alphaIsTransparency = true;
+            imp.wrapMode = TextureWrapMode.Clamp;
+
+            var st = new TextureImporterSettings();
+            imp.ReadTextureSettings(st);
+            st.spriteMeshType = SpriteMeshType.FullRect;
+            st.spriteAlignment = (int)SpriteAlignment.Custom;
+            st.spritePivot = pivot;
+            imp.SetTextureSettings(st);
+            imp.SaveAndReimport();
+        }
+
+        static AnimatorController ConstruireAnimatorConvoi(string nom, string path1, string path2)
+        {
+            var sp1 = AssetDatabase.LoadAssetAtPath<Sprite>(path1);
+            var sp2 = AssetDatabase.LoadAssetAtPath<Sprite>(path2) ?? sp1;
+            if (sp1 == null) return null;
+
+            string dir = ConstruirePrefabsEtUi.DOSSIER_ANIM;
+            Directory.CreateDirectory(dir);
+            string ctrlPath = dir + "/AC_" + nom + ".controller";
+            if (AssetDatabase.LoadAssetAtPath<AnimatorController>(ctrlPath) != null)
+                AssetDatabase.DeleteAsset(ctrlPath);
+
+            AnimationClip CreerClip(string assetPath, Sprite[] frames, float fps)
+            {
+                if (AssetDatabase.LoadAssetAtPath<AnimationClip>(assetPath) != null)
+                    AssetDatabase.DeleteAsset(assetPath);
+                var clip = new AnimationClip { frameRate = fps };
+                var binding = EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite");
+                var keys = new ObjectReferenceKeyframe[frames.Length + 1];
+                for (int i = 0; i < frames.Length; i++)
+                    keys[i] = new ObjectReferenceKeyframe { time = i / fps, value = frames[i] };
+                keys[frames.Length] = new ObjectReferenceKeyframe { time = frames.Length / fps, value = frames[0] };
+                AnimationUtility.SetObjectReferenceCurve(clip, binding, keys);
+                var s = AnimationUtility.GetAnimationClipSettings(clip);
+                s.loopTime = true;
+                AnimationUtility.SetAnimationClipSettings(clip, s);
+                AssetDatabase.CreateAsset(clip, assetPath);
+                return clip;
+            }
+
+            AnimationClip CreerMort(string assetPath, Sprite frame)
+            {
+                if (AssetDatabase.LoadAssetAtPath<AnimationClip>(assetPath) != null)
+                    AssetDatabase.DeleteAsset(assetPath);
+                var clip = new AnimationClip { frameRate = 12f };
+                var binding = EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite");
+                AnimationUtility.SetObjectReferenceCurve(clip, binding, new[] { new ObjectReferenceKeyframe { time = 0f, value = frame } });
+                clip.SetCurve("", typeof(SpriteRenderer), "m_Color.a", AnimationCurve.Linear(0f, 0.85f, 0.25f, 0.18f));
+                clip.SetCurve("", typeof(Transform), "localScale.y", AnimationCurve.Linear(0f, 1f, 0.25f, 0.45f));
+                var s = AnimationUtility.GetAnimationClipSettings(clip);
+                s.loopTime = false;
+                AnimationUtility.SetAnimationClipSettings(clip, s);
+                AssetDatabase.CreateAsset(clip, assetPath);
+                return clip;
+            }
+
+            var cIdle = CreerClip(dir + "/" + nom + "_idle.anim", new[] { sp1, sp2 }, 2.6f);
+            var cMove = CreerClip(dir + "/" + nom + "_move.anim", new[] { sp1, sp2 }, 4.5f);
+            var cDead = CreerMort(dir + "/" + nom + "_dead.anim", sp1);
+
+            var ctrl = AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);
+            ctrl.AddParameter("Horizontal", AnimatorControllerParameterType.Float);
+            ctrl.AddParameter("Vertical", AnimatorControllerParameterType.Float);
+            ctrl.AddParameter("IsMoving", AnimatorControllerParameterType.Bool);
+            ctrl.AddParameter("IsDead", AnimatorControllerParameterType.Bool);
+
+            var sm = ctrl.layers[0].stateMachine;
+            var stIdle = sm.AddState("Idle"); stIdle.motion = cIdle; sm.defaultState = stIdle;
+            var stMove = sm.AddState("Move"); stMove.motion = cMove;
+            var stDead = sm.AddState("Dead"); stDead.motion = cDead;
+
+            var tIM = stIdle.AddTransition(stMove); tIM.hasExitTime = false; tIM.duration = 0f;
+            tIM.AddCondition(AnimatorConditionMode.If, 0, "IsMoving");
+            var tMI = stMove.AddTransition(stIdle); tMI.hasExitTime = false; tMI.duration = 0f;
+            tMI.AddCondition(AnimatorConditionMode.IfNot, 0, "IsMoving");
+            var tAD = sm.AddAnyStateTransition(stDead); tAD.hasExitTime = false; tAD.duration = 0f; tAD.canTransitionToSelf = false;
+            tAD.AddCondition(AnimatorConditionMode.If, 0, "IsDead");
+            var tDI = stDead.AddTransition(stIdle); tDI.hasExitTime = false; tDI.duration = 0f;
+            tDI.AddCondition(AnimatorConditionMode.IfNot, 0, "IsDead");
+
+            EditorUtility.SetDirty(ctrl);
+            return ctrl;
         }
 
         static GameObject Creer(string nom, Transform parent)

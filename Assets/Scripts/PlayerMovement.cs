@@ -29,6 +29,23 @@ namespace Cainos.PixelArtTopDown_Basic
         private Vector2 dodgeDirection; // Direction de l'esquive
         private float dodgeTimer; // Temps restant pour l'esquive
         private float dodgeCooldownTimer;// Temps de récupération restant
+
+        /// <summary>Vrai pendant la glissade d'esquive active.</summary>
+        public bool EstEnEsquive => dodgeTimer > 0f;
+
+        /// <summary>
+        /// Etat de disponibilite de l'esquive pour le HUD : 0 pendant l'esquive,
+        /// monte lineairement de 0 a 1 pendant la recuperation, 1 lorsque prete.
+        /// </summary>
+        public float FractionEsquivePrete
+        {
+            get
+            {
+                if (dodgeTimer > 0f) return 0f;
+                if (dodgeCooldown <= 0.001f || dodgeCooldownTimer <= 0f) return 1f;
+                return Mathf.Clamp01(1f - dodgeCooldownTimer / dodgeCooldown);
+            }
+        }
         //Parameter pour Bounce
 
         public float bounceSpeed;

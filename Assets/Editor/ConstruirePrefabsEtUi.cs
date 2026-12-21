@@ -836,12 +836,12 @@ namespace CautionAnomaly.EditorTools
             // -----------------------------------------------------------------
             var blocStatut = CreerPanneau("Bloc_Statut_Joueur", root.transform, spPanneau, Color.white,
                 new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                new Vector2(52f, -44f), new Vector2(456f, 118f));
+                new Vector2(52f, -44f), new Vector2(456f, 132f));
 
             // Medaillon Portrait Heros
             var cadrePort = CreerPanneau("Medaillon_Hero", blocStatut.transform, spPanneau, Color.white,
                 new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
-                new Vector2(14f, 0f), new Vector2(92f, 92f));
+                new Vector2(14f, 0f), new Vector2(96f, 96f));
             var imgHero = CreerImage("Portrait_Hero", cadrePort.transform, spHeroPortrait ?? spBlanc, Color.white, false);
             var imgHeroRt = imgHero.rectTransform;
             imgHeroRt.anchorMin = Vector2.zero; imgHeroRt.anchorMax = Vector2.one;
@@ -850,16 +850,16 @@ namespace CautionAnomaly.EditorTools
 
             // Ligne 1 : Badge Niveau + texte PV
             var txtLvl = CreerTmp("Texte_Niveau", blocStatut.transform, "NV. 1", fontTitre, 24f, COL_OR_BORD, TextAlignmentOptions.Left);
-            PosRect(txtLvl.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(118f, -14f), new Vector2(110f, 30f));
+            PosRect(txtLvl.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(118f, -10f), new Vector2(110f, 28f));
 
             var txtPv = CreerTmp("PointDeVie", blocStatut.transform, "100 / 100", fontCorps, 21f, COL_IVOIRE, TextAlignmentOptions.Right);
             txtPv.fontStyle = FontStyles.Bold;
-            PosRect(txtPv.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-18f, -16f), new Vector2(180f, 28f));
+            PosRect(txtPv.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-18f, -12f), new Vector2(180f, 26f));
 
             // Ligne 2 : Barre de Vie rubis (Slider + PlayerBar)
             var (hpSlider, hpFill) = CreerBarreJauge("Barre_Vie", blocStatut.transform, spBarreCadre, spBlanc,
                 COL_VIE_FOND, new Color(0.86f, 0.22f, 0.26f, 1f),
-                new Vector2(118f, -52f), new Vector2(320f, 26f));
+                new Vector2(118f, -42f), new Vector2(320f, 24f));
 
             var gradVie = new Gradient();
             gradVie.SetKeys(
@@ -877,11 +877,26 @@ namespace CautionAnomaly.EditorTools
             playerBar.PointDeVie = txtPv.gameObject;
             playerBar.pdvTextTMP = txtPv;
 
-            // Ligne 3 : Barre d'Experience or
+            // Ligne 3 : Etiquette XP + Barre d'Experience or sur piste lisible
+            var lblXp = CreerTmp("Label_XP", blocStatut.transform, "XP", fontTitre, 15f, COL_MIEL, TextAlignmentOptions.Left);
+            PosRect(lblXp.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(118f, -72f), new Vector2(66f, 18f));
+
             var (xpSlider, _) = CreerBarreJauge("Barre_XP", blocStatut.transform, spBarreCadre, spBlanc,
-                COL_XP_FOND, COL_XP_FILL,
-                new Vector2(118f, -86f), new Vector2(320f, 14f));
+                new Color(0.18f, 0.15f, 0.22f, 1f), COL_XP_FILL,
+                new Vector2(190f, -74f), new Vector2(248f, 15f), cadreTeinte: new Color(0.96f, 0.86f, 0.64f, 1f));
             xpSlider.value = 0f;
+
+            // Ligne 4 : Indicateur de cooldown d'esquive (HudEsquive)
+            var lblEsq = CreerTmp("Label_Esquive", blocStatut.transform, "ESQUIVE", fontTitre, 15f, new Color(0.82f, 0.95f, 0.98f, 1f), TextAlignmentOptions.Left);
+            PosRect(lblEsq.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(118f, -97f), new Vector2(68f, 18f));
+
+            var (_, esqFill) = CreerBarreJauge("Jauge_Esquive", blocStatut.transform, spBarreCadre, spBlanc,
+                new Color(0.12f, 0.16f, 0.22f, 1f), new Color(0.42f, 0.88f, 0.94f, 1f),
+                new Vector2(190f, -99f), new Vector2(248f, 15f), cadreTeinte: new Color(0.76f, 0.92f, 0.98f, 1f), ajouterSlider: false);
+            var hudEsq = esqFill.transform.parent.parent.gameObject.AddComponent<HudEsquive>();
+            hudEsq.fillRect = esqFill.rectTransform;
+            hudEsq.fillImage = esqFill;
+            hudEsq.labelTMP = lblEsq;
 
             // -----------------------------------------------------------------
             // B. RAPPEL DISCRET DES TOUCHES EN BAS A GAUCHE (non bloquant)
@@ -1136,7 +1151,7 @@ namespace CautionAnomaly.EditorTools
         }
 
         static (Slider slider, Image fillImg) CreerBarreJauge(string nom, Transform parent, Sprite spCadre, Sprite spBlanc,
-            Color colFond, Color colFill, Vector2 pos, Vector2 taille)
+            Color colFond, Color colFill, Vector2 pos, Vector2 taille, Color? cadreTeinte = null, bool ajouterSlider = true)
         {
             var go = new GameObject(nom);
             go.transform.SetParent(parent, false);
@@ -1144,7 +1159,13 @@ namespace CautionAnomaly.EditorTools
             PosRect(rt, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), pos, taille);
 
             var bgImg = go.AddComponent<Image>();
-            bgImg.sprite = spCadre; bgImg.type = Image.Type.Sliced; bgImg.color = colFond; bgImg.raycastTarget = false;
+            bgImg.sprite = spCadre; bgImg.type = Image.Type.Sliced;
+            bgImg.color = cadreTeinte ?? Color.white;
+            bgImg.raycastTarget = false;
+
+            // Piste interieure sombre distincte du cadre dore : la bordure reste lisible meme a 0%.
+            var piste = CreerImage("Piste_Fond", go.transform, spBlanc, colFond, false);
+            Etirer(piste.rectTransform, 3f, 3f);
 
             var fa = new GameObject("FillArea");
             fa.transform.SetParent(go.transform, false);
@@ -1154,11 +1175,15 @@ namespace CautionAnomaly.EditorTools
             var fill = CreerImage("Fill", fa.transform, spBlanc, colFill, false);
             Etirer(fill.rectTransform, 0f, 0f);
 
-            var slider = go.AddComponent<Slider>();
-            slider.interactable = false;
-            slider.transition = Selectable.Transition.None;
-            slider.fillRect = fill.rectTransform;
-            slider.minValue = 0f; slider.maxValue = 100f; slider.value = 100f;
+            Slider slider = null;
+            if (ajouterSlider)
+            {
+                slider = go.AddComponent<Slider>();
+                slider.interactable = false;
+                slider.transition = Selectable.Transition.None;
+                slider.fillRect = fill.rectTransform;
+                slider.minValue = 0f; slider.maxValue = 100f; slider.value = 100f;
+            }
             return (slider, fill);
         }
 

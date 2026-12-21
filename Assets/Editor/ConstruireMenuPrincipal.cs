@@ -135,15 +135,56 @@ namespace CautionAnomaly.EditorTools
             ConstruirePrefabsEtUi.PosRect(sousTitre.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
                 new Vector2(0f, 14f), new Vector2(960f, 44f));
 
-            // 3. Panneau central des boutons principaux
+            // 3. Panneau central des boutons principaux (hierarchie CTA : Primaire > Secondaire > Quitter)
             var carteMenu = ConstruirePrefabsEtUi.CreerPanneau("Carte_Menu_Principal", canvasGo.transform, spPanneau, Color.white,
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(0f, -128f), new Vector2(460f, 386f));
+                new Vector2(0f, -124f), new Vector2(468f, 404f));
 
-            var btnJouer = ConstruirePrefabsEtUi.CreerBoutonMoonlighter("Btn_Jouer", carteMenu.transform, "NOUVELLE PARTIE", spBouton, fontTitre, new Vector2(0f, 118f), new Vector2(368f, 64f));
-            var btnVillage = ConstruirePrefabsEtUi.CreerBoutonMoonlighter("Btn_Village", carteMenu.transform, "EXPLORER LE BOURG", spBouton, fontTitre, new Vector2(0f, 38f), new Vector2(368f, 64f));
-            var btnParams = ConstruirePrefabsEtUi.CreerBoutonMoonlighter("Btn_Parametres", carteMenu.transform, "PARAMETRES", spBouton, fontTitre, new Vector2(0f, -42f), new Vector2(368f, 64f));
-            var btnQuitter = ConstruirePrefabsEtUi.CreerBoutonMoonlighter("Btn_Quitter", carteMenu.transform, "QUITTER", spBouton, fontTitre, new Vector2(0f, -122f), new Vector2(368f, 64f));
+            var btnJouer = ConstruirePrefabsEtUi.CreerBoutonMoonlighter("Btn_Jouer", carteMenu.transform, "NOUVELLE PARTIE",
+                spBouton, fontTitre, new Vector2(0f, 130f), new Vector2(384f, 70f));
+            var cbJouer = btnJouer.colors;
+            cbJouer.normalColor = new Color(0.64f, 0.44f, 0.14f, 1f);
+            cbJouer.highlightedColor = new Color(0.82f, 0.58f, 0.20f, 1f);
+            cbJouer.pressedColor = new Color(0.46f, 0.31f, 0.10f, 1f);
+            cbJouer.selectedColor = cbJouer.highlightedColor;
+            btnJouer.colors = cbJouer;
+            var txtJouer = btnJouer.GetComponentInChildren<TMP_Text>();
+            if (txtJouer != null)
+            {
+                txtJouer.fontSize = 30f;
+                txtJouer.color = new Color(1.00f, 0.97f, 0.88f, 1f);
+                txtJouer.characterSpacing = 2.5f;
+            }
+
+            // Filet dore de separation sous le bouton principal
+            var sep = ConstruirePrefabsEtUi.CreerImage("Separateur_CTA", carteMenu.transform, spBlanc,
+                new Color(0.84f, 0.66f, 0.30f, 0.55f), false);
+            ConstruirePrefabsEtUi.PosRect(sep.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                new Vector2(0f, 76f), new Vector2(340f, 2f));
+
+            var btnVillage = ConstruirePrefabsEtUi.CreerBoutonMoonlighter("Btn_Village", carteMenu.transform, "EXPLORER LE BOURG",
+                spBouton, fontTitre, new Vector2(0f, 26f), new Vector2(360f, 56f));
+            var btnParams = ConstruirePrefabsEtUi.CreerBoutonMoonlighter("Btn_Parametres", carteMenu.transform, "PARAMETRES",
+                spBouton, fontTitre, new Vector2(0f, -46f), new Vector2(360f, 56f));
+            var btnQuitter = ConstruirePrefabsEtUi.CreerBoutonMoonlighter("Btn_Quitter", carteMenu.transform, "QUITTER",
+                spBouton, fontTitre, new Vector2(0f, -122f), new Vector2(360f, 52f));
+
+            foreach (var b in new[] { btnVillage, btnParams })
+            {
+                var t = b.GetComponentInChildren<TMP_Text>();
+                if (t != null) t.fontSize = 24f;
+            }
+            var cbQuit = btnQuitter.colors;
+            cbQuit.normalColor = new Color(0.16f, 0.12f, 0.10f, 0.95f);
+            cbQuit.highlightedColor = new Color(0.28f, 0.18f, 0.14f, 1f);
+            cbQuit.pressedColor = new Color(0.11f, 0.08f, 0.07f, 1f);
+            btnQuitter.colors = cbQuit;
+            var txtQuit = btnQuitter.GetComponentInChildren<TMP_Text>();
+            if (txtQuit != null)
+            {
+                txtQuit.fontSize = 22f;
+                txtQuit.color = new Color(0.84f, 0.78f, 0.68f, 0.94f);
+            }
 
             // 4. Fenetre Parametres (masquee par defaut)
             var fenParams = ConstruirePrefabsEtUi.CreerPanneau("Fenetre_Parametres", canvasGo.transform, spPanneau, Color.white,
@@ -170,12 +211,17 @@ namespace CautionAnomaly.EditorTools
                 spBouton, fontTitre, new Vector2(0f, -132f), new Vector2(280f, 58f));
             fenParams.SetActive(false);
 
-            // Pied de page discret
-            var footer = ConstruirePrefabsEtUi.CreerTmp("Version_Footer", canvasGo.transform,
-                "EDITION 2.5D HD  —  ZQSD / CLIC / ESPACE / E", fontCorps, 17f,
-                new Color(0.95f, 0.90f, 0.78f, 0.80f), TextAlignmentOptions.Right);
-            ConstruirePrefabsEtUi.PosRect(footer.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
-                new Vector2(-46f, 26f), new Vector2(560f, 30f));
+            // Pied de page epure dans un cartouche discret avec rappel [J] CARNET (1 ligne nette)
+            var fondFooter = ConstruirePrefabsEtUi.CreerPanneau("Fond_Footer", canvasGo.transform, spPanneau,
+                new Color(1f, 1f, 1f, 0.84f),
+                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
+                new Vector2(-42f, 24f), new Vector2(860f, 40f));
+            var footer = ConstruirePrefabsEtUi.CreerTmp("Version_Footer", fondFooter.transform,
+                "<color=#F0C860>ZQSD</color> BOUGER   |   <color=#F0C860>CLIC</color> EPEE   |   <color=#F0C860>ESPACE</color> ESQUIVE   |   <color=#F0C860>E</color> INTERAGIR   |   <color=#F0C860>J</color> CARNET",
+                fontCorps, 15.5f, new Color(0.96f, 0.92f, 0.84f, 0.96f), TextAlignmentOptions.Center);
+            footer.fontStyle = FontStyles.Bold;
+            footer.textWrappingMode = TextWrappingModes.NoWrap;
+            ConstruirePrefabsEtUi.Etirer(footer.rectTransform, 14f, 4f);
 
             // Scripts MainMenu + SettingsMenu
             var mainMenu = canvasGo.AddComponent<MainMenu>();
